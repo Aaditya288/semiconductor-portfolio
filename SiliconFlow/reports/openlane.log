@@ -1,0 +1,1712 @@
+[16:05:04] INFO     Starting a new run of the 'Classic' flow with    flow.py:628
+                    the tag 'RUN_2026-12-21_16-05-04'.                          
+[16:05:04] INFO     Starting…                                  sequential.py:294
+──────────────────────────────── Verilator Lint ────────────────────────────────
+[16:05:04] VERBOSE  Running 'Verilator.Lint' at                     step.py:1122
+                    'openlane/runs/RUN_2026-12-21_16-05-04/01-veril             
+                    ator-lint'…                                                 
+[16:05:05] VERBOSE  Logging subprocess to                           step.py:1318
+                    'openlane/runs/RUN_2026-12-21_16-05-04/01-veril             
+                    ator-lint/verilator-lint.log'…                              
+%Warning-UNUSEDSIGNAL:                                                          
+/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:18:21: Bits of signal are
+not used: 'product'[63:32]                                                      
+: ... note: In instance 'alu'                                                   
+18 |  wire signed [63:0] product = $signed(x)*$signed(y);                       
+|                     ^~~~~~~                                                   
+... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.054 
+... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to    
+disable this message.                                                           
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev             
+vUNKNOWN-built20261210-bbb60a4 (mod)                                            
+- Verilator: Built from 0.410 MB sources in 444 modules, into 0.031 MB in 3 C++ 
+files needing 0.000 MB                                                          
+- Verilator: Walltime 0.126 s (elab=0.027, cvt=0.002, bld=0.000); cpu 0.027 s on
+1 threads; allocated 22.160 MB                                                  
+────────────────────────── Lint Timing Errors Checker ──────────────────────────
+[16:05:06] VERBOSE  Running 'Checker.LintTimingConstructs' at       step.py:1122
+                    'openlane/runs/RUN_2026-12-21_16-05-04/02-check             
+                    er-linttimingconstructs'…                                   
+[16:05:06] INFO     Check for Lint Timing Errors clear.           checker.py:404
+───────────────────────────── Lint Errors Checker ──────────────────────────────
+[16:05:06] VERBOSE  Running 'Checker.LintErrors' at                 step.py:1122
+                    'openlane/runs/RUN_2026-12-21_16-05-04/03-check             
+                    er-linterrors'…                                             
+[16:05:06] INFO     Check for Lint errors clear.                  checker.py:132
+──────────────────────────── Lint Warnings Checker ─────────────────────────────
+[16:05:06] VERBOSE  Running 'Checker.LintWarnings' at               step.py:1122
+                    'openlane/runs/RUN_2026-12-21_16-05-04/04-check             
+                    er-lintwarnings'…                                           
+[16:05:06] WARNING  1 Lint warnings found.                        checker.py:123
+───────────────────────────── Generate JSON Header ─────────────────────────────
+[16:05:06] VERBOSE  Running 'Yosys.JsonHeader' at                   step.py:1122
+                    'openlane/runs/RUN_2026-12-21_16-05-04/05-yosys             
+                    -jsonheader'…                                               
+[16:05:06] VERBOSE  Logging subprocess to                           step.py:1318
+                    'openlane/runs/RUN_2026-12-21_16-05-04/05-yosys             
+                    -jsonheader/yosys-jsonheader.log'…                          
+                                                                                
+                                                                                
+1. Executing Verilog-2005 frontend:                                             
+/workspace/scratch/bc1f39a42cf9/SiliconFlow/openlane/runs/RUN_2026-12-21_16-05-0
+4/tmp/1373fedc66dd4707847cded03b2ccf37.bb.v                                     
+Parsing SystemVerilog input from                                                
+`/workspace/scratch/bc1f39a42cf9/SiliconFlow/openlane/runs/RUN_2026-12-21_16-05-
+04/tmp/1373fedc66dd4707847cded03b2ccf37.bb.v' to AST representation.            
+verilog frontend filename                                                       
+/workspace/scratch/bc1f39a42cf9/SiliconFlow/openlane/runs/RUN_2026-12-21_16-05-0
+4/tmp/1373fedc66dd4707847cded03b2ccf37.bb.v                                     
+Generating RTLIL representation for module `\sky130_ef_sc_hd__decap_12'.        
+Generating RTLIL representation for module `\sky130_ef_sc_hd__fill_12'.         
+Generating RTLIL representation for module `\sky130_ef_sc_hd__fill_4'.          
+Generating RTLIL representation for module `\sky130_ef_sc_hd__fill_8'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111o_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111o_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111o_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111oi_0'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111oi_1'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111oi_2'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111oi_4'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a211o_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a211o_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a211o_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a211oi_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a211oi_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a211oi_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21bo_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21bo_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21bo_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21boi_0'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21boi_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21boi_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21boi_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21o_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21o_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21o_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21oi_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21oi_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21oi_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a221o_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a221o_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a221o_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a221oi_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a221oi_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a221oi_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a222oi_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a22o_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a22o_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a22o_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a22oi_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a22oi_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a22oi_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2bb2o_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2bb2o_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2bb2o_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2bb2oi_1'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2bb2oi_2'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2bb2oi_4'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a311o_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a311o_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a311o_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a311oi_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a311oi_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a311oi_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a31o_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a31o_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a31o_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a31oi_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a31oi_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a31oi_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a32o_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a32o_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a32o_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a32oi_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a32oi_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a32oi_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a41o_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a41o_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a41o_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a41oi_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a41oi_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a41oi_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2_0'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2b_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2b_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2b_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and3_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and3_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and3_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and3b_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and3b_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and3b_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4b_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4b_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4b_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4bb_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4bb_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4bb_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__buf_1'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__buf_12'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__buf_16'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__buf_2'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__buf_4'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__buf_6'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__buf_8'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__bufbuf_16'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__bufbuf_8'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__bufinv_16'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__bufinv_8'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkbuf_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkbuf_16'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkbuf_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkbuf_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkbuf_8'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s15_1'. 
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s15_2'. 
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s18_1'. 
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s18_2'. 
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s25_1'. 
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s25_2'. 
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s50_1'. 
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s50_2'. 
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkinv_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkinv_16'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkinv_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkinv_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkinv_8'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkinvlp_2'.      
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkinvlp_4'.      
+Generating RTLIL representation for module `\sky130_fd_sc_hd__conb_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__decap_12'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__decap_3'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__decap_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__decap_6'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__decap_8'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfbbn_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfbbn_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfbbp_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfrbp_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfrbp_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfrtn_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfrtp_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfrtp_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfrtp_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfsbp_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfsbp_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfstp_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfstp_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfstp_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfxbp_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfxbp_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfxtp_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfxtp_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfxtp_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__diode_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlclkp_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlclkp_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlclkp_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrbn_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrbn_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrbp_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrbp_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrtn_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrtn_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrtn_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrtp_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrtp_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrtp_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlxbn_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlxbn_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlxbp_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlxtn_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlxtn_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlxtn_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlxtp_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlygate4sd1_1'.   
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlygate4sd2_1'.   
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlygate4sd3_1'.   
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlymetal6s2s_1'.  
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlymetal6s4s_1'.  
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlymetal6s6s_1'.  
+Generating RTLIL representation for module `\sky130_fd_sc_hd__ebufn_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__ebufn_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__ebufn_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__ebufn_8'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__edfxbp_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__edfxtp_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvn_0'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvn_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvn_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvn_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvn_8'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvp_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvp_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvp_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvp_8'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fa_1'.            
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fa_2'.            
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fa_4'.            
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fah_1'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fahcin_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fahcon_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fill_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fill_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fill_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fill_8'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__ha_1'.            
+Generating RTLIL representation for module `\sky130_fd_sc_hd__ha_2'.            
+Generating RTLIL representation for module `\sky130_fd_sc_hd__ha_4'.            
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_1'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_12'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_16'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_2'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_4'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_6'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_8'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_bleeder_1'.
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_clkbufkapwr_1'.                                       
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_clkbufkapwr_16'.                                      
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_clkbufkapwr_2'.                                       
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_clkbufkapwr_4'.                                       
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_clkbufkapwr_8'.                                       
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_clkinvkapwr_1'.                                       
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_clkinvkapwr_16'.                                      
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_clkinvkapwr_2'.                                       
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_clkinvkapwr_4'.                                       
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_clkinvkapwr_8'.                                       
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_decapkapwr_12'.                                       
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_decapkapwr_3'.                                        
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_decapkapwr_4'.                                        
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_decapkapwr_6'.                                        
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_decapkapwr_8'.                                        
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_inputiso0n_1'.                                        
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_inputiso0p_1'.                                        
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_inputiso1n_1'.                                        
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_inputiso1p_1'.                                        
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_inputisolatch_1'.                                     
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_isobufsrc_1'.                                         
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_isobufsrc_16'.                                        
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_isobufsrc_2'.                                         
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_isobufsrc_4'.                                         
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_isobufsrc_8'.                                         
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_isobufsrckapwr_16'.                                   
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1'.                           
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2'.                           
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4'.                           
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4'.                                  
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1'.                              
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2'.                              
+Generating RTLIL representation for module                                      
+`\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4'.                              
+Generating RTLIL representation for module `\sky130_fd_sc_hd__macro_sparecell'. 
+Generating RTLIL representation for module `\sky130_fd_sc_hd__maj3_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__maj3_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__maj3_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux2_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux2_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux2_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux2_8'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux2i_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux2i_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux2i_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux4_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux4_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux4_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2_8'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2b_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2b_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2b_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand3_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand3_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand3_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand3b_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand3b_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand3b_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4b_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4b_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4b_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4bb_1'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4bb_2'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4bb_4'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2_8'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2b_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2b_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2b_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor3_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor3_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor3_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor3b_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor3b_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor3b_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4b_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4b_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4b_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4bb_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4bb_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4bb_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2111a_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2111a_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2111a_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2111ai_1'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2111ai_2'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2111ai_4'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o211a_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o211a_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o211a_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o211ai_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o211ai_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o211ai_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21a_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21a_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21a_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ai_0'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ai_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ai_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ai_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ba_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ba_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ba_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21bai_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21bai_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21bai_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o221a_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o221a_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o221a_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o221ai_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o221ai_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o221ai_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o22a_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o22a_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o22a_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o22ai_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o22ai_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o22ai_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2bb2a_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2bb2a_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2bb2a_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2bb2ai_1'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2bb2ai_2'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2bb2ai_4'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o311a_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o311a_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o311a_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o311ai_0'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o311ai_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o311ai_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o311ai_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o31a_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o31a_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o31a_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o31ai_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o31ai_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o31ai_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o32a_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o32a_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o32a_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o32ai_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o32ai_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o32ai_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o41a_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o41a_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o41a_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o41ai_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o41ai_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o41ai_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2_0'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2_1'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2_2'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2_4'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2b_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2b_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2b_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or3_1'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or3_2'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or3_4'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or3b_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or3b_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or3b_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4_1'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4_2'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4_4'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4b_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4b_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4b_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4bb_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4bb_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4bb_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__probe_p_8'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__probec_p_8'.      
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfbbn_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfbbn_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfbbp_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfrbp_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfrbp_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfrtn_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfrtp_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfrtp_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfrtp_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfsbp_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfsbp_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfstp_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfstp_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfstp_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfxbp_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfxbp_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfxtp_1'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfxtp_2'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfxtp_4'.        
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdlclkp_1'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdlclkp_2'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdlclkp_4'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sedfxbp_1'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sedfxbp_2'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sedfxtp_1'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sedfxtp_2'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sedfxtp_4'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__tap_1'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__tap_2'.           
+Generating RTLIL representation for module `\sky130_fd_sc_hd__tapvgnd2_1'.      
+Generating RTLIL representation for module `\sky130_fd_sc_hd__tapvgnd_1'.       
+Generating RTLIL representation for module `\sky130_fd_sc_hd__tapvpwrvgnd_1'.   
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xnor2_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xnor2_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xnor2_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xnor3_1'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xnor3_2'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xnor3_4'.         
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xor2_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xor2_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xor2_4'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xor3_1'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xor3_2'.          
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xor3_4'.          
+Successfully finished Verilog frontend.                                         
+                                                                                
+2. Executing Verilog-2005 frontend:                                             
+/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv                          
+Parsing SystemVerilog input from                                                
+`/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv' to AST representation. 
+verilog frontend filename /workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv
+Storing AST representation for module `$abstract\alu'.                          
+Successfully finished Verilog frontend.                                         
+                                                                                
+3. Executing HIERARCHY pass (managing design hierarchy).                        
+                                                                                
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\alu'.
+Generating RTLIL representation for module `\alu'.                              
+                                                                                
+4.1. Analyzing design hierarchy..                                               
+Top module:  \alu                                                               
+                                                                                
+4.2. Analyzing design hierarchy..                                               
+Top module:  \alu                                                               
+Removing unused module `$abstract\alu'.                                         
+Removed 1 unused modules.                                                       
+Renaming module alu to alu.                                                     
+                                                                                
+5. Executing PROC pass (convert processes to netlists).                         
+                                                                                
+5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).     
+Cleaned up 0 empty switches.                                                    
+                                                                                
+5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).     
+Marked 1 switch rules as full_case in process                                   
+$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:19$5 in module alu.
+Removed a total of 0 dead cases.                                                
+                                                                                
+5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).     
+Removed 0 redundant assignments.                                                
+Promoted 12 assignments to connections.                                         
+                                                                                
+5.4. Executing PROC_INIT pass (extract init attributes).                        
+                                                                                
+5.5. Executing PROC_ARST pass (detect async resets in processes).               
+                                                                                
+5.6. Executing PROC_ROM pass (convert switches to ROMs).                        
+Converted 0 switches.                                                           
+<suppressed ~1 debug messages>                                                  
+                                                                                
+5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).          
+Creating decoders for process                                                   
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:62$23'.      
+Creating decoders for process                                                   
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:19$5'.       
+1/3: $1\c[0:0]                                                                  
+2/3: $1\r[31:0]                                                                 
+3/3: $1\v[0:0]                                                                  
+Creating decoders for process                                                   
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:11$1'.       
+                                                                                
+5.8. Executing PROC_DLATCH pass (convert process syncs to latches).             
+No latch inferred for signal `\alu.\c' from process                             
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:19$5'.       
+No latch inferred for signal `\alu.\r' from process                             
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:19$5'.       
+No latch inferred for signal `\alu.\v' from process                             
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:19$5'.       
+                                                                                
+5.9. Executing PROC_DFF pass (convert process syncs to FFs).                    
+Creating register for signal `\alu.\out_valid' using process                    
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:62$23'.      
+created $dff cell `$procdff$78' with positive edge clock.                       
+Creating register for signal `\alu.\zero' using process                         
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:62$23'.      
+created $dff cell `$procdff$79' with positive edge clock.                       
+Creating register for signal `\alu.\carry' using process                        
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:62$23'.      
+created $dff cell `$procdff$80' with positive edge clock.                       
+Creating register for signal `\alu.\overflow' using process                     
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:62$23'.      
+created $dff cell `$procdff$81' with positive edge clock.                       
+Creating register for signal `\alu.\result' using process                       
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:62$23'.      
+created $dff cell `$procdff$82' with positive edge clock.                       
+Creating register for signal `\alu.\y' using process                            
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:11$1'.       
+created $dff cell `$procdff$83' with positive edge clock.                       
+Creating register for signal `\alu.\x' using process                            
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:11$1'.       
+created $dff cell `$procdff$84' with positive edge clock.                       
+Creating register for signal `\alu.\code' using process                         
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:11$1'.       
+created $dff cell `$procdff$85' with positive edge clock.                       
+Creating register for signal `\alu.\active' using process                       
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:11$1'.       
+created $dff cell `$procdff$86' with positive edge clock.                       
+                                                                                
+5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).       
+                                                                                
+5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).    
+Removing empty process                                                          
+`alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:62$23'.       
+Found and cleaned up 1 empty switch in                                          
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:19$5'.       
+Removing empty process                                                          
+`alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:19$5'.        
+Removing empty process                                                          
+`alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:11$1'.        
+Cleaned up 1 empty switch.                                                      
+                                                                                
+5.12. Executing OPT_EXPR pass (perform const folding).                          
+Optimizing module alu.                                                          
+<suppressed ~4 debug messages>                                                  
+                                                                                
+6. Executing FLATTEN pass (flatten design).                                     
+                                                                                
+7. Executing OPT_CLEAN pass (remove unused cells and wires).                    
+Finding unused cells or wires in module \alu..                                  
+Removed 0 unused cells and 23 unused wires.                                     
+<suppressed ~5 debug messages>                                                  
+────────────────────────────────── Synthesis ───────────────────────────────────
+[16:05:07] VERBOSE  Running 'Yosys.Synthesis' at                    step.py:1122
+                    'openlane/runs/RUN_2026-12-21_16-05-04/06-yosys             
+                    -synthesis'…                                                
+[16:05:07] VERBOSE  Logging subprocess to                           step.py:1318
+                    'openlane/runs/RUN_2026-12-21_16-05-04/06-yosys             
+                    -synthesis/yosys-synthesis.log'…                            
+                                                                                
+                                                                                
+1. Executing Liberty frontend:                                                  
+/home/agent/.volare/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025
+C_1v80.lib                                                                      
+Imported 428 cell types from liberty file.                                      
+[INFO] Using SDC file                                                           
+'/workspace/scratch/bc1f39a42cf9/SiliconFlow/openlane/runs/RUN_2026-12-21_16-05-
+04/06-yosys-synthesis/synthesis.abc.sdc' for ABC…                               
+                                                                                
+2. Executing Verilog-2005 frontend:                                             
+/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv                          
+Parsing SystemVerilog input from                                                
+`/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv' to AST representation. 
+verilog frontend filename /workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv
+Storing AST representation for module `$abstract\alu'.                          
+Successfully finished Verilog frontend.                                         
+                                                                                
+3. Executing HIERARCHY pass (managing design hierarchy).                        
+                                                                                
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\alu'.
+Generating RTLIL representation for module `\alu'.                              
+                                                                                
+4.1. Analyzing design hierarchy..                                               
+Top module:  \alu                                                               
+                                                                                
+4.2. Analyzing design hierarchy..                                               
+Top module:  \alu                                                               
+Removing unused module `$abstract\alu'.                                         
+Removed 1 unused modules.                                                       
+Renaming module alu to alu.                                                     
+                                                                                
+5. Generating Graphviz representation of design.                                
+Writing dot description to                                                      
+`/workspace/scratch/bc1f39a42cf9/SiliconFlow/openlane/runs/RUN_2026-12-21_16-05-
+04/06-yosys-synthesis/hierarchy.dot'.                                           
+Dumping module alu to page 1.                                                   
+                                                                                
+6. Executing TRIBUF pass.                                                       
+                                                                                
+7. Executing HIERARCHY pass (managing design hierarchy).                        
+                                                                                
+7.1. Analyzing design hierarchy..                                               
+Top module:  \alu                                                               
+                                                                                
+7.2. Analyzing design hierarchy..                                               
+Top module:  \alu                                                               
+Removed 0 unused modules.                                                       
+                                                                                
+8. Executing PROC_CLEAN pass (remove empty switches from decision trees).       
+Cleaned up 0 empty switches.                                                    
+                                                                                
+9. Executing PROC_RMDEAD pass (remove dead branches from decision trees).       
+Marked 1 switch rules as full_case in process                                   
+$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:19$5 in module alu.
+Removed a total of 0 dead cases.                                                
+                                                                                
+10. Executing PROC_PRUNE pass (remove redundant assignments in processes).      
+Removed 0 redundant assignments.                                                
+Promoted 12 assignments to connections.                                         
+                                                                                
+11. Executing PROC_INIT pass (extract init attributes).                         
+                                                                                
+12. Executing PROC_ARST pass (detect async resets in processes).                
+                                                                                
+13. Executing PROC_ROM pass (convert switches to ROMs).                         
+Converted 0 switches.                                                           
+<suppressed ~1 debug messages>                                                  
+                                                                                
+14. Executing PROC_MUX pass (convert decision trees to multiplexers).           
+Creating decoders for process                                                   
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:62$23'.      
+Creating decoders for process                                                   
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:19$5'.       
+1/3: $1\c[0:0]                                                                  
+2/3: $1\r[31:0]                                                                 
+3/3: $1\v[0:0]                                                                  
+Creating decoders for process                                                   
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:11$1'.       
+                                                                                
+15. Executing PROC_DLATCH pass (convert process syncs to latches).              
+No latch inferred for signal `\alu.\c' from process                             
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:19$5'.       
+No latch inferred for signal `\alu.\r' from process                             
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:19$5'.       
+No latch inferred for signal `\alu.\v' from process                             
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:19$5'.       
+                                                                                
+16. Executing PROC_DFF pass (convert process syncs to FFs).                     
+Creating register for signal `\alu.\out_valid' using process                    
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:62$23'.      
+created $dff cell `$procdff$78' with positive edge clock.                       
+Creating register for signal `\alu.\zero' using process                         
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:62$23'.      
+created $dff cell `$procdff$79' with positive edge clock.                       
+Creating register for signal `\alu.\carry' using process                        
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:62$23'.      
+created $dff cell `$procdff$80' with positive edge clock.                       
+Creating register for signal `\alu.\overflow' using process                     
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:62$23'.      
+created $dff cell `$procdff$81' with positive edge clock.                       
+Creating register for signal `\alu.\result' using process                       
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:62$23'.      
+created $dff cell `$procdff$82' with positive edge clock.                       
+Creating register for signal `\alu.\y' using process                            
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:11$1'.       
+created $dff cell `$procdff$83' with positive edge clock.                       
+Creating register for signal `\alu.\x' using process                            
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:11$1'.       
+created $dff cell `$procdff$84' with positive edge clock.                       
+Creating register for signal `\alu.\code' using process                         
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:11$1'.       
+created $dff cell `$procdff$85' with positive edge clock.                       
+Creating register for signal `\alu.\active' using process                       
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:11$1'.       
+created $dff cell `$procdff$86' with positive edge clock.                       
+                                                                                
+17. Executing PROC_MEMWR pass (convert process memory writes to cells).         
+                                                                                
+18. Executing PROC_CLEAN pass (remove empty switches from decision trees).      
+Removing empty process                                                          
+`alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:62$23'.       
+Found and cleaned up 1 empty switch in                                          
+`\alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:19$5'.       
+Removing empty process                                                          
+`alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:19$5'.        
+Removing empty process                                                          
+`alu.$proc$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:11$1'.        
+Cleaned up 1 empty switch.                                                      
+                                                                                
+19. Executing CHECK pass (checking for obvious problems).                       
+Checking module alu...                                                          
+Found and reported 0 problems.                                                  
+                                                                                
+20. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+<suppressed ~4 debug messages>                                                  
+                                                                                
+21. Executing FLATTEN pass (flatten design).                                    
+                                                                                
+22. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+                                                                                
+23. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \alu..                                  
+Removed 0 unused cells and 19 unused wires.                                     
+<suppressed ~1 debug messages>                                                  
+                                                                                
+24. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+                                                                                
+25. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\alu'.                                       
+<suppressed ~39 debug messages>                                                 
+Removed a total of 13 cells.                                                    
+                                                                                
+26. Executing OPT_MUXTREE pass (detect dead branches in mux trees).             
+Running muxtree optimizer on module \alu..                                      
+Creating internal representation of mux trees.                                  
+Evaluating internal representation of mux trees.                                
+Analyzing evaluation results.                                                   
+Removed 0 multiplexer ports.                                                    
+<suppressed ~8 debug messages>                                                  
+                                                                                
+27. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).         
+Optimizing cells in module \alu.                                                
+Performed a total of 0 changes.                                                 
+                                                                                
+28. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+29. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+30. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \alu..                                  
+Removed 0 unused cells and 13 unused wires.                                     
+<suppressed ~1 debug messages>                                                  
+                                                                                
+31. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+                                                                                
+32. Rerunning OPT passes. (Maybe there is more to do…)                          
+                                                                                
+33. Executing OPT_MUXTREE pass (detect dead branches in mux trees).             
+Running muxtree optimizer on module \alu..                                      
+Creating internal representation of mux trees.                                  
+Evaluating internal representation of mux trees.                                
+Analyzing evaluation results.                                                   
+Removed 0 multiplexer ports.                                                    
+<suppressed ~8 debug messages>                                                  
+                                                                                
+34. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).         
+Optimizing cells in module \alu.                                                
+Performed a total of 0 changes.                                                 
+                                                                                
+35. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+36. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+37. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \alu..                                  
+                                                                                
+38. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+                                                                                
+39. Executing FSM pass (extract and optimize FSM).                              
+                                                                                
+39.1. Executing FSM_DETECT pass (finding FSMs in design).                       
+                                                                                
+39.2. Executing FSM_EXTRACT pass (extracting FSM from design).                  
+                                                                                
+39.3. Executing FSM_OPT pass (simple optimizations of FSMs).                    
+                                                                                
+39.4. Executing OPT_CLEAN pass (remove unused cells and wires).                 
+Finding unused cells or wires in module \alu..                                  
+                                                                                
+39.5. Executing FSM_OPT pass (simple optimizations of FSMs).                    
+                                                                                
+39.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).              
+                                                                                
+39.7. Executing FSM_INFO pass (dumping all available information on FSM cells). 
+                                                                                
+39.8. Executing FSM_MAP pass (mapping FSMs to basic logic).                     
+                                                                                
+40. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+                                                                                
+41. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+42. Executing OPT_MUXTREE pass (detect dead branches in mux trees).             
+Running muxtree optimizer on module \alu..                                      
+Creating internal representation of mux trees.                                  
+Evaluating internal representation of mux trees.                                
+Analyzing evaluation results.                                                   
+Removed 0 multiplexer ports.                                                    
+<suppressed ~8 debug messages>                                                  
+                                                                                
+43. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).         
+Optimizing cells in module \alu.                                                
+Performed a total of 0 changes.                                                 
+                                                                                
+44. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+45. Executing OPT_DFF pass (perform DFF optimizations).                         
+Adding SRST signal on $procdff$82 ($dff) from module alu (D = \value, Q =       
+\result, rval = 0).                                                             
+                                                                                
+46. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \alu..                                  
+Removed 1 unused cells and 1 unused wires.                                      
+<suppressed ~2 debug messages>                                                  
+                                                                                
+47. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+                                                                                
+48. Rerunning OPT passes. (Maybe there is more to do…)                          
+                                                                                
+49. Executing OPT_MUXTREE pass (detect dead branches in mux trees).             
+Running muxtree optimizer on module \alu..                                      
+Creating internal representation of mux trees.                                  
+Evaluating internal representation of mux trees.                                
+Analyzing evaluation results.                                                   
+Removed 0 multiplexer ports.                                                    
+<suppressed ~6 debug messages>                                                  
+                                                                                
+50. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).         
+Optimizing cells in module \alu.                                                
+Performed a total of 0 changes.                                                 
+                                                                                
+51. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+52. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+53. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \alu..                                  
+                                                                                
+54. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+                                                                                
+55. Executing WREDUCE pass (reducing word size of cells).                       
+Converting cell                                                                 
+alu.$mul$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:18$4 ($mul) from
+unsigned to signed.                                                             
+Removed top 32 bits (of 64) from port A of cell                                 
+alu.$mul$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:18$4 ($mul).    
+Removed top 32 bits (of 64) from port B of cell                                 
+alu.$mul$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:18$4 ($mul).    
+Removed top 32 bits (of 64) from port Y of cell                                 
+alu.$mul$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:18$4 ($mul).    
+Removed top 1 bits (of 33) from port A of cell                                  
+alu.$add$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:23$6 ($add).    
+Removed top 1 bits (of 33) from port B of cell                                  
+alu.$add$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:23$6 ($add).    
+Removed top 3 bits (of 4) from port B of cell alu.$procmux$50_CMP0 ($eq).       
+Removed top 1 bits (of 4) from port B of cell alu.$procmux$57_CMP0 ($eq).       
+Removed top 1 bits (of 4) from port B of cell alu.$procmux$58_CMP0 ($eq).       
+Removed top 1 bits (of 4) from port B of cell alu.$procmux$59_CMP0 ($eq).       
+Removed top 1 bits (of 4) from port B of cell alu.$procmux$60_CMP0 ($eq).       
+Removed top 2 bits (of 4) from port B of cell alu.$procmux$61_CMP0 ($eq).       
+Removed top 2 bits (of 4) from port B of cell alu.$procmux$62_CMP0 ($eq).       
+Removed top 32 bits (of 64) from wire alu.product.                              
+                                                                                
+56. Executing PEEPOPT pass (run peephole optimizers).                           
+                                                                                
+57. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \alu..                                  
+Removed 0 unused cells and 1 unused wires.                                      
+<suppressed ~1 debug messages>                                                  
+                                                                                
+58. Executing ALUMACC pass (create $alu and $macc cells).                       
+Extracting $alu and $macc cells in module alu:                                  
+creating $macc model for                                                        
+$add$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:23$6 ($add).        
+creating $macc model for                                                        
+$mul$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:18$4 ($mul).        
+creating $macc model for                                                        
+$sub$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:27$10 ($sub).       
+creating $alu model for $macc                                                   
+$sub$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:27$10.              
+creating $alu model for $macc                                                   
+$add$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:23$6.               
+creating $macc cell for                                                         
+$mul$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:18$4:               
+$auto$alumacc.cc:365:replace_macc$89                                            
+creating $alu model for                                                         
+$ge$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:27$11 ($ge): merged  
+with $sub$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:27$10.         
+creating $alu model for                                                         
+$lt$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:30$15 ($lt): new $alu
+creating $alu model for                                                         
+$lt$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:31$16 ($lt): merged  
+with $sub$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:27$10.         
+creating $alu cell for                                                          
+$lt$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:30$15:               
+$auto$alumacc.cc:495:replace_alu$91                                             
+creating $alu cell for                                                          
+$add$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:23$6:               
+$auto$alumacc.cc:495:replace_alu$98                                             
+creating $alu cell for                                                          
+$sub$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:27$10,              
+$ge$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:27$11,               
+$lt$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:31$16:               
+$auto$alumacc.cc:495:replace_alu$101                                            
+created 3 $alu and 1 $macc cells.                                               
+                                                                                
+59. Executing SHARE pass (SAT-based resource sharing).                          
+Found 3 cells in module alu that may be considered for resource sharing.        
+Analyzing resource sharing options for                                          
+$sshr$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:37$22 ($sshr):     
+Found 1 activation_patterns using ctrl signal $procmux$55_CMP.                  
+No candidates found.                                                            
+Analyzing resource sharing options for                                          
+$shr$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:36$21 ($shr):       
+Found 1 activation_patterns using ctrl signal $procmux$56_CMP.                  
+No candidates found.                                                            
+Analyzing resource sharing options for                                          
+$shl$/workspace/scratch/bc1f39a42cf9/SiliconFlow/rtl/alu.sv:35$20 ($shl):       
+Found 1 activation_patterns using ctrl signal $procmux$57_CMP.                  
+No candidates found.                                                            
+                                                                                
+60. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+                                                                                
+61. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+62. Executing OPT_MUXTREE pass (detect dead branches in mux trees).             
+Running muxtree optimizer on module \alu..                                      
+Creating internal representation of mux trees.                                  
+Evaluating internal representation of mux trees.                                
+Analyzing evaluation results.                                                   
+Removed 0 multiplexer ports.                                                    
+<suppressed ~6 debug messages>                                                  
+                                                                                
+63. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).         
+Optimizing cells in module \alu.                                                
+Performed a total of 0 changes.                                                 
+                                                                                
+64. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+65. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+66. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \alu..                                  
+Removed 0 unused cells and 3 unused wires.                                      
+<suppressed ~1 debug messages>                                                  
+                                                                                
+67. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+                                                                                
+68. Rerunning OPT passes. (Maybe there is more to do…)                          
+                                                                                
+69. Executing OPT_MUXTREE pass (detect dead branches in mux trees).             
+Running muxtree optimizer on module \alu..                                      
+Creating internal representation of mux trees.                                  
+Evaluating internal representation of mux trees.                                
+Analyzing evaluation results.                                                   
+Removed 0 multiplexer ports.                                                    
+<suppressed ~6 debug messages>                                                  
+                                                                                
+70. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).         
+Optimizing cells in module \alu.                                                
+Performed a total of 0 changes.                                                 
+                                                                                
+71. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+72. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+73. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \alu..                                  
+                                                                                
+74. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+                                                                                
+75. Executing MEMORY pass.                                                      
+                                                                                
+75.1. Executing OPT_MEM pass (optimize memories).                               
+Performed a total of 0 transformations.                                         
+                                                                                
+75.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write        
+priority relations).                                                            
+Performed a total of 0 transformations.                                         
+                                                                                
+75.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback    
+paths).                                                                         
+                                                                                
+75.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).                
+                                                                                
+75.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).                 
+                                                                                
+75.6. Executing OPT_CLEAN pass (remove unused cells and wires).                 
+Finding unused cells or wires in module \alu..                                  
+                                                                                
+75.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).          
+                                                                                
+75.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.                                         
+                                                                                
+75.9. Executing OPT_CLEAN pass (remove unused cells and wires).                 
+Finding unused cells or wires in module \alu..                                  
+                                                                                
+75.10. Executing MEMORY_COLLECT pass (generating $mem cells).                   
+                                                                                
+76. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \alu..                                  
+                                                                                
+77. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+                                                                                
+78. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+79. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+80. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \alu..                                  
+                                                                                
+81. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).    
+                                                                                
+82. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+                                                                                
+83. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+84. Executing OPT_MUXTREE pass (detect dead branches in mux trees).             
+Running muxtree optimizer on module \alu..                                      
+Creating internal representation of mux trees.                                  
+Evaluating internal representation of mux trees.                                
+Analyzing evaluation results.                                                   
+Removed 0 multiplexer ports.                                                    
+<suppressed ~6 debug messages>                                                  
+                                                                                
+85. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).         
+Optimizing cells in module \alu.                                                
+Performed a total of 0 changes.                                                 
+                                                                                
+86. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+87. Executing OPT_SHARE pass.                                                   
+                                                                                
+88. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+89. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \alu..                                  
+                                                                                
+90. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+                                                                                
+91. Executing TECHMAP pass (map to technology primitives).                      
+                                                                                
+91.1. Executing Verilog-2005 frontend:                                          
+/home/agent/.local/lib/python3.12/site-packages/pyosys/share/techmap.v          
+Parsing Verilog input from                                                      
+`/home/agent/.local/lib/python3.12/site-packages/pyosys/share/techmap.v' to AST 
+representation.                                                                 
+verilog frontend filename                                                       
+/home/agent/.local/lib/python3.12/site-packages/pyosys/share/techmap.v          
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.           
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.         
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.          
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.        
+Generating RTLIL representation for module `\_90_simplemap_various'.            
+Generating RTLIL representation for module `\_90_simplemap_registers'.          
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.  
+Generating RTLIL representation for module `\_90_shift_shiftx'.                 
+Generating RTLIL representation for module `\_90_fa'.                           
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.               
+Generating RTLIL representation for module `\_90_alu'.                          
+Generating RTLIL representation for module `\_90_macc'.                         
+Generating RTLIL representation for module `\_90_alumacc'.                      
+Generating RTLIL representation for module `\$__div_mod_u'.                     
+Generating RTLIL representation for module `\$__div_mod_trunc'.                 
+Generating RTLIL representation for module `\_90_div'.                          
+Generating RTLIL representation for module `\_90_mod'.                          
+Generating RTLIL representation for module `\$__div_mod_floor'.                 
+Generating RTLIL representation for module `\_90_divfloor'.                     
+Generating RTLIL representation for module `\_90_modfloor'.                     
+Generating RTLIL representation for module `\_90_pow'.                          
+Generating RTLIL representation for module `\_90_pmux'.                         
+Generating RTLIL representation for module `\_90_demux'.                        
+Generating RTLIL representation for module `\_90_lut'.                          
+Generating RTLIL representation for module `\$connect'.                         
+Generating RTLIL representation for module `\$input_port'.                      
+Successfully finished Verilog frontend.                                         
+                                                                                
+91.2. Continuing TECHMAP pass.                                                  
+Using extmapper simplemap for cells of type $logic_not.                         
+Using extmapper simplemap for cells of type $logic_and.                         
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for    
+cells of type $alu.                                                             
+Using extmapper simplemap for cells of type $eq.                                
+Using extmapper simplemap for cells of type $ne.                                
+Using template $paramod$857150d3a9b7fb38b73bbaa31ff652415e553f98\_90_alu for    
+cells of type $alu.                                                             
+Using extmapper simplemap for cells of type $and.                               
+Using extmapper simplemap for cells of type $or.                                
+Using extmapper simplemap for cells of type $xor.                               
+Using template                                                                  
+$paramod$constmap:4621fcf06a436d1e2a4080e2ed9866a7d07a6e07$paramod$335cfd09f1afa
+8139c4aafcbbe5f361887b79c5e\_90_shift_ops_shr_shl_sshl_sshr for cells of type   
+$shl.                                                                           
+Using template                                                                  
+$paramod$constmap:4621fcf06a436d1e2a4080e2ed9866a7d07a6e07$paramod$feecc7a0dbd01
+2970970f2858f15e786e251f677\_90_shift_ops_shr_shl_sshl_sshr for cells of type   
+$shr.                                                                           
+Using template                                                                  
+$paramod$constmap:4621fcf06a436d1e2a4080e2ed9866a7d07a6e07$paramod$e765c459d3029
+c22a22a27989e94858fd9ebfa9c\_90_shift_ops_shr_shl_sshl_sshr for cells of type   
+$sshr.                                                                          
+Using extmapper maccmap for cells of type $macc_v2.                             
+add \x * \y (32x32 bits, signed)                                                
+Using extmapper simplemap for cells of type $sdff.                              
+Using template $paramod$2653f68ddb8eab7b1907b4a20767b72a824a7a36\_90_alu for    
+cells of type $alu.                                                             
+Using extmapper simplemap for cells of type $not.                               
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for   
+cells of type $pmux.                                                            
+Using template $paramod$a5f0941832cc861549e29ccafffe20bfdf2e5528\_90_pmux for   
+cells of type $pmux.                                                            
+Using extmapper simplemap for cells of type $reduce_or.                         
+Using extmapper simplemap for cells of type $reduce_and.                        
+Using extmapper simplemap for cells of type $dff.                               
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for    
+cells of type $fa.                                                              
+Using template                                                                  
+$paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells 
+of type $lcu.                                                                   
+Using extmapper simplemap for cells of type $pos.                               
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100001 for    
+cells of type $fa.                                                              
+Using template                                                                  
+$paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells 
+of type $lcu.                                                                   
+No more expansions possible.                                                    
+<suppressed ~2619 debug messages>                                               
+                                                                                
+92. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+<suppressed ~3817 debug messages>                                               
+                                                                                
+93. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\alu'.                                       
+<suppressed ~1623 debug messages>                                               
+Removed a total of 541 cells.                                                   
+                                                                                
+94. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+95. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \alu..                                  
+Removed 136 unused cells and 876 unused wires.                                  
+<suppressed ~137 debug messages>                                                
+                                                                                
+96. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module alu.                                                          
+                                                                                
+97. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+98. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+99. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \alu..                                  
+                                                                                
+100. Executing ABC pass (technology mapping using ABC).                         
+                                                                                
+100.1. Extracting gate netlist of module `\alu' to `<abc-temp-dir>/input.blif'..
+                                                                                
+100.1.1. Executed ABC.                                                          
+Extracted 4577 gates and 4649 wires to a netlist network with 71 inputs and 37  
+outputs.                                                                        
+Running ABC script: <abc-temp-dir>/abc.script                                   
+ABC: UC Berkeley, ABC 1.01 (compiled Oct  8 2025 07:29:42)                      
+ABC: abc 01> abc 01> + read_blif <abc-temp-dir>/input.blif                      
+ABC: + read_library /tmp/yosys-abc-UPYwL6/stdcells.genlib                       
+ABC: + strash                                                                   
+ABC: + dretime                                                                  
+ABC: + map                                                                      
+ABC: + write_blif <abc-temp-dir>/output.blif                                    
+                                                                                
+100.1.2. Re-integrating ABC results.                                            
+ABC RESULTS:               AND cells:      482                                  
+ABC RESULTS:            ANDNOT cells:     1479                                  
+ABC RESULTS:               MUX cells:      310                                  
+ABC RESULTS:              NAND cells:      267                                  
+ABC RESULTS:               NOR cells:      183                                  
+ABC RESULTS:               NOT cells:      101                                  
+ABC RESULTS:                OR cells:      578                                  
+ABC RESULTS:             ORNOT cells:       97                                  
+ABC RESULTS:              XNOR cells:      254                                  
+ABC RESULTS:               XOR cells:      870                                  
+ABC RESULTS:        internal signals:     4541                                  
+ABC RESULTS:           input signals:       71                                  
+ABC RESULTS:          output signals:       37                                  
+Removing temp directory.                                                        
+** cmd error: unknown command 'abc'                                             
+(this is likely caused by using an alias defined in "abc.rc"                    
+without having this file in the current or parent directory)                    
+Removing global temp directory.                                                 
+                                                                                
+101. Executing OPT pass (performing simple optimizations).                      
+                                                                                
+101.1. Executing OPT_EXPR pass (perform const folding).                         
+Optimizing module alu.                                                          
+<suppressed ~120 debug messages>                                                
+                                                                                
+101.2. Executing OPT_MERGE pass (detect identical cells).                       
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+101.3. Executing OPT_DFF pass (perform DFF optimizations).                      
+                                                                                
+101.4. Executing OPT_CLEAN pass (remove unused cells and wires).                
+Finding unused cells or wires in module \alu..                                  
+Removed 3 unused cells and 729 unused wires.                                    
+<suppressed ~9 debug messages>                                                  
+                                                                                
+101.5. Finished fast OPT passes.                                                
+                                                                                
+102. Executing HIERARCHY pass (managing design hierarchy).                      
+                                                                                
+102.1. Analyzing design hierarchy..                                             
+Top module:  \alu                                                               
+                                                                                
+102.2. Analyzing design hierarchy..                                             
+Top module:  \alu                                                               
+Removed 0 unused modules.                                                       
+                                                                                
+103. Executing CHECK pass (checking for obvious problems).                      
+Checking module alu...                                                          
+Found and reported 0 problems.                                                  
+                                                                                
+104. Printing statistics.                                                       
+                                                                                
+=== alu ===                                                                     
+                                                                                
++----------Local Count, excluding submodules.                                   
+|                                                                               
+4604 wires                                                                      
+4827 wire bits                                                                  
+18 public wires                                                                 
+241 public wire bits                                                            
+11 ports                                                                        
+107 port bits                                                                   
+4723 cells                                                                      
+1479   $_ANDNOT_                                                                
+482   $_AND_                                                                    
+73   $_DFF_P_                                                                   
+310   $_MUX_                                                                    
+267   $_NAND_                                                                   
+183   $_NOR_                                                                    
+98   $_NOT_                                                                     
+97   $_ORNOT_                                                                   
+578   $_OR_                                                                     
+32   $_SDFF_PN0_                                                                
+254   $_XNOR_                                                                   
+870   $_XOR_                                                                    
+                                                                                
+105. Generating Graphviz representation of design.                              
+Writing dot description to                                                      
+`/workspace/scratch/bc1f39a42cf9/SiliconFlow/openlane/runs/RUN_2026-12-21_16-05-
+04/06-yosys-synthesis/primitive_techmap.dot'.                                   
+Dumping module alu to page 1.                                                   
+                                                                                
+106. Executing OPT pass (performing simple optimizations).                      
+                                                                                
+106.1. Executing OPT_EXPR pass (perform const folding).                         
+Optimizing module alu.                                                          
+                                                                                
+106.2. Executing OPT_MERGE pass (detect identical cells).                       
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+106.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).          
+Running muxtree optimizer on module \alu..                                      
+Creating internal representation of mux trees.                                  
+No muxes found in this module.                                                  
+Removed 0 multiplexer ports.                                                    
+                                                                                
+106.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).      
+Optimizing cells in module \alu.                                                
+Performed a total of 0 changes.                                                 
+                                                                                
+106.5. Executing OPT_MERGE pass (detect identical cells).                       
+Finding identical cells in module `\alu'.                                       
+Removed a total of 0 cells.                                                     
+                                                                                
+106.6. Executing OPT_DFF pass (perform DFF optimizations).                      
+                                                                                
+106.7. Executing OPT_CLEAN pass (remove unused cells and wires).                
+Finding unused cells or wires in module \alu..                                  
+                                                                                
+106.8. Executing OPT_EXPR pass (perform const folding).                         
+Optimizing module alu.                                                          
+                                                                                
+106.9. Finished fast OPT passes. (There is nothing left to do.)                 
+                                                                                
+107. Executing OPT_CLEAN pass (remove unused cells and wires).                  
+Finding unused cells or wires in module \alu..                                  
+Removed 0 unused cells and 2 unused wires.                                      
+<suppressed ~2 debug messages>                                                  
+{                                                                               
+"creator": "Yosys 0.58 (git sha1 157aabb58, g++ 12.2.1 -fPIC -O3)",             
+"invocation": "stat -json -liberty                                              
+/workspace/scratch/bc1f39a42cf9/SiliconFlow/openlane/runs/RUN_2026-12-21_16-05-0
+4/tmp/c08a6b9bcadf41958e63bf5883d5a510.lib ",                                   
+"modules": {                                                                    
+"\\alu": {                                                                      
+"num_wires":         4602,                                                      
+"num_wire_bits":     4794,                                                      
+"num_pub_wires":     16,                                                        
+"num_pub_wire_bits": 208,                                                       
+"num_ports":         11,                                                        
+"num_port_bits":     107,                                                       
+"num_memories":      0,                                                         
+"num_memory_bits":   0,                                                         
+"num_processes":     0,                                                         
+"num_cells":         4723,                                                      
+"num_submodules":       0,                                                      
+"num_cells_by_type": {                                                          
+"$_ANDNOT_": 1479,                                                              
+"$_AND_": 482,                                                                  
+"$_DFF_P_": 73,                                                                 
+"$_MUX_": 310,                                                                  
+"$_NAND_": 267,                                                                 
+"$_NOR_": 183,                                                                  
+"$_NOT_": 98,                                                                   
+"$_ORNOT_": 97,                                                                 
+"$_OR_": 578,                                                                   
+"$_SDFF_PN0_": 32,                                                              
+"$_XNOR_": 254,                                                                 
+"$_XOR_": 870                                                                   
+}                                                                               
+}                                                                               
+},                                                                              
+"design": {                                                                     
+"num_wires":         4602,                                                      
+"num_wire_bits":     4794,                                                      
+"num_pub_wires":     16,                                                        
+"num_pub_wire_bits": 208,                                                       
+"num_ports":         11,                                                        
+"num_port_bits":     107,                                                       
+"num_memories":      0,                                                         
+"num_memory_bits":   0,                                                         
+"num_processes":     0,                                                         
+"num_cells":         4723,                                                      
+"num_submodules":       0,                                                      
+"num_cells_by_type": {                                                          
+"$_ANDNOT_": 1479,                                                              
+"$_AND_": 482,                                                                  
+"$_DFF_P_": 73,                                                                 
+"$_MUX_": 310,                                                                  
+"$_NAND_": 267,                                                                 
+"$_NOR_": 183,                                                                  
+"$_NOT_": 98,                                                                   
+"$_ORNOT_": 97,                                                                 
+"$_OR_": 578,                                                                   
+"$_SDFF_PN0_": 32,                                                              
+"$_XNOR_": 254,                                                                 
+"$_XOR_": 870                                                                   
+}                                                                               
+}                                                                               
+}                                                                               
+                                                                                
+108. Printing statistics.                                                       
+                                                                                
+=== alu ===                                                                     
+                                                                                
++----------Local Count, excluding submodules.                                   
+|                                                                               
+4602 wires                                                                      
+4794 wire bits                                                                  
+16 public wires                                                                 
+208 public wire bits                                                            
+11 ports                                                                        
+107 port bits                                                                   
+4723 cells                                                                      
+1479   $_ANDNOT_                                                                
+482   $_AND_                                                                    
+73   $_DFF_P_                                                                   
+310   $_MUX_                                                                    
+267   $_NAND_                                                                   
+183   $_NOR_                                                                    
+98   $_NOT_                                                                     
+97   $_ORNOT_                                                                   
+578   $_OR_                                                                     
+32   $_SDFF_PN0_                                                                
+254   $_XNOR_                                                                   
+870   $_XOR_                                                                    
+                                                                                
+Area for cell type $_ANDNOT_ is unknown!                                        
+Area for cell type $_AND_ is unknown!                                           
+Area for cell type $_DFF_P_ is unknown!                                         
+Area for cell type $_MUX_ is unknown!                                           
+Area for cell type $_NAND_ is unknown!                                          
+Area for cell type $_NOR_ is unknown!                                           
+Area for cell type $_NOT_ is unknown!                                           
+Area for cell type $_ORNOT_ is unknown!                                         
+Area for cell type $_OR_ is unknown!                                            
+Area for cell type $_SDFF_PN0_ is unknown!                                      
+Area for cell type $_XNOR_ is unknown!                                          
+Area for cell type $_XOR_ is unknown!                                           
+                                                                                
+[INFO] Applying tri-state buffer mapping from                                   
+'/home/agent/.volare/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v'… 
+                                                                                
+109. Executing TECHMAP pass (map to technology primitives).                     
+                                                                                
+109.1. Executing Verilog-2005 frontend:                                         
+/home/agent/.volare/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v    
+Parsing Verilog input from                                                      
+`/home/agent/.volare/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v'  
+to AST representation.                                                          
+verilog frontend filename                                                       
+/home/agent/.volare/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v    
+Generating RTLIL representation for module `\$_TBUF_'.                          
+Successfully finished Verilog frontend.                                         
+                                                                                
+109.2. Continuing TECHMAP pass.                                                 
+No more expansions possible.                                                    
+<suppressed ~3 debug messages>                                                  
+                                                                                
+110. Executing SIMPLEMAP pass (map simple cells to gate primitives).            
+[INFO] Applying latch mapping from                                              
+'/home/agent/.volare/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v'…   
+                                                                                
+111. Executing TECHMAP pass (map to technology primitives).                     
+                                                                                
+111.1. Executing Verilog-2005 frontend:                                         
+/home/agent/.volare/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v      
+Parsing Verilog input from                                                      
+`/home/agent/.volare/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v' to 
+AST representation.                                                             
+verilog frontend filename                                                       
+/home/agent/.volare/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v      
+Generating RTLIL representation for module `\$_DLATCH_P_'.                      
+Generating RTLIL representation for module `\$_DLATCH_N_'.                      
+Successfully finished Verilog frontend.                                         
+                                                                                
+111.2. Continuing TECHMAP pass.                                                 
+No more expansions possible.                                                    
+<suppressed ~4 debug messages>                                                  
+                                                                                
+112. Executing SIMPLEMAP pass (map simple cells to gate primitives).            
+                                                                                
+113. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from       
+liberty file).                                                                  
+cell sky130_fd_sc_hd__dfxtp_2 (noninv, pins=3, area=21.27) is a direct match for
+cell type $_DFF_P_.                                                             
+cell sky130_fd_sc_hd__dfrtp_2 (noninv, pins=4, area=26.28) is a direct match for
+cell type $_DFF_PN0_.                                                           
+cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for
+cell type $_DFF_PN1_.                                                           
+cell sky130_fd_sc_hd__dfbbn_2 (noninv, pins=6, area=35.03) is a direct match for
+cell type $_DFFSR_NNN_.                                                         
+final dff cell mappings:                                                        
+unmapped dff cell: $_DFF_N_                                                     
+\sky130_fd_sc_hd__dfxtp_2 _DFF_P_ (.CLK( C), .D( D), .Q( Q));                   
+unmapped dff cell: $_DFF_NN0_                                                   
+unmapped dff cell: $_DFF_NN1_                                                   
+unmapped dff cell: $_DFF_NP0_                                                   
+unmapped dff cell: $_DFF_NP1_                                                   
+\sky130_fd_sc_hd__dfrtp_2 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));   
+\sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));     
+unmapped dff cell: $_DFF_PP0_                                                   
+unmapped dff cell: $_DFF_PP1_                                                   
+unmapped dff cell: $_DFFE_NN_                                                   
+unmapped dff cell: $_DFFE_NP_                                                   
+unmapped dff cell: $_DFFE_PN_                                                   
+unmapped dff cell: $_DFFE_PP_                                                   
+\sky130_fd_sc_hd__dfbbn_2 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q),    
+.RESET_B( R), .SET_B( S));                                                      
+unmapped dff cell: $_DFFSR_NNP_                                                 
+unmapped dff cell: $_DFFSR_NPN_                                                 
+unmapped dff cell: $_DFFSR_NPP_                                                 
+unmapped dff cell: $_DFFSR_PNN_                                                 
+unmapped dff cell: $_DFFSR_PNP_                                                 
+unmapped dff cell: $_DFFSR_PPN_                                                 
+unmapped dff cell: $_DFFSR_PPP_                                                 
+                                                                                
+113.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the        
+target).                                                                        
+Mapping DFF cells in module `\alu':                                             
+mapped 105 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_2 cells.                   
+{                                                                               
+"creator": "Yosys 0.58 (git sha1 157aabb58, g++ 12.2.1 -fPIC -O3)",             
+"invocation": "stat -json -liberty                                              
+/workspace/scratch/bc1f39a42cf9/SiliconFlow/openlane/runs/RUN_2026-12-21_16-05-0
+4/tmp/c08a6b9bcadf41958e63bf5883d5a510.lib ",                                   
+"modules": {                                                                    
+"\\alu": {                                                                      
+"num_wires":         4634,                                                      
+"num_wire_bits":     4826,                                                      
+"num_pub_wires":     16,                                                        
+"num_pub_wire_bits": 208,                                                       
+"num_ports":         11,                                                        
+"num_port_bits":     107,                                                       
+"num_memories":      0,                                                         
+"num_memory_bits":   0,                                                         
+"num_processes":     0,                                                         
+"num_cells":         4755,                                                      
+"num_submodules":       0,                                                      
+"area":              2233.392000,                                               
+"sequential_area":    2233.392000,                                              
+"num_cells_by_type": {                                                          
+"$_ANDNOT_": 1479,                                                              
+"$_AND_": 482,                                                                  
+"$_MUX_": 342,                                                                  
+"$_NAND_": 267,                                                                 
+"$_NOR_": 183,                                                                  
+"$_NOT_": 98,                                                                   
+"$_ORNOT_": 97,                                                                 
+"$_OR_": 578,                                                                   
+"$_XNOR_": 254,                                                                 
+"$_XOR_": 870,                                                                  
+"sky130_fd_sc_hd__dfxtp_2": 105                                                 
+}                                                                               
+}                                                                               
+},                                                                              
+"design": {                                                                     
+"num_wires":         4634,                                                      
+"num_wire_bits":     4826,                                                      
+"num_pub_wires":     16,                                                        
+"num_pub_wire_bits": 208,                                                       
+"num_ports":         11,                                                        
+"num_port_bits":     107,                                                       
+"num_memories":      0,                                                         
+"num_memory_bits":   0,                                                         
+"num_processes":     0,                                                         
+"num_cells":         4755,                                                      
+"num_submodules":       0,                                                      
+"area":              2233.392000,                                               
+"sequential_area":    2233.392000,                                              
+"num_cells_by_type": {                                                          
+"$_ANDNOT_": 1479,                                                              
+"$_AND_": 482,                                                                  
+"$_MUX_": 342,                                                                  
+"$_NAND_": 267,                                                                 
+"$_NOR_": 183,                                                                  
+"$_NOT_": 98,                                                                   
+"$_ORNOT_": 97,                                                                 
+"$_OR_": 578,                                                                   
+"$_XNOR_": 254,                                                                 
+"$_XOR_": 870,                                                                  
+"sky130_fd_sc_hd__dfxtp_2": 105                                                 
+}                                                                               
+}                                                                               
+}                                                                               
+                                                                                
+114. Printing statistics.                                                       
+                                                                                
+=== alu ===                                                                     
+                                                                                
++----------Local Count, excluding submodules.                                   
+|        +-Local Area, excluding submodules.                                    
+|        |                                                                      
+4634        - wires                                                             
+4826        - wire bits                                                         
+16        - public wires                                                        
+208        - public wire bits                                                   
+11        - ports                                                               
+107        - port bits                                                          
+4755 2.23E+03 cells                                                             
+1479        -   $_ANDNOT_                                                       
+482        -   $_AND_                                                           
+342        -   $_MUX_                                                           
+267        -   $_NAND_                                                          
+183        -   $_NOR_                                                           
+98        -   $_NOT_                                                            
+97        -   $_ORNOT_                                                          
+578        -   $_OR_                                                            
+254        -   $_XNOR_                                                          
+870        -   $_XOR_                                                           
+105 2.23E+03   sky130_fd_sc_hd__dfxtp_2                                         
+                                                                                
+Area for cell type $_ANDNOT_ is unknown!                                        
+Area for cell type $_AND_ is unknown!                                           
+Area for cell type $_MUX_ is unknown!                                           
+Area for cell type $_NAND_ is unknown!                                          
+Area for cell type $_NOR_ is unknown!                                           
+Area for cell type $_NOT_ is unknown!                                           
+Area for cell type $_ORNOT_ is unknown!                                         
+Area for cell type $_OR_ is unknown!                                            
+Area for cell type $_XNOR_ is unknown!                                          
+Area for cell type $_XOR_ is unknown!                                           
+                                                                                
+Chip area for module '\alu': 2233.392000                                        
+of which used for sequential elements: 2233.392000 (100.00%)                    
+                                                                                
+[INFO] Using generated ABC script                                               
+'/workspace/scratch/bc1f39a42cf9/SiliconFlow/openlane/runs/RUN_2026-12-21_16-05-
+04/06-yosys-synthesis/AREA_0.abc'…                                              
+                                                                                
+115. Executing ABC pass (technology mapping using ABC).                         
+                                                                                
+115.1. Extracting gate netlist of module `\alu' to                              
+`/tmp/yosys-abc-luoGhK/input.blif'..                                            

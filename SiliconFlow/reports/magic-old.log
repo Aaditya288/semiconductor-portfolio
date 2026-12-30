@@ -1,0 +1,127 @@
+
+Magic 8.3 revision 105 - Compiled on Mon, 06 Dec 2021 22:32:27 +0200.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 19: section version:
+	Error:  Magic version 8.3.411 is required by this techfile, but this version of magic is 8.3.105.
+Input style sky130(): scaleFactor=2, multiplier=2
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 4895: section extract:
+	Illegal keyword.  Legal keywords are:
+	 areacap contact cscale defaultareacap defaultoverlap defaultperimeter defaultsideoverlap defaultsidewall device fet fetresist height antenna model tiedown lambda overlap perimc planeorder noplaneordering resist rscale sidehalo sideoverlap sidewall step style substrate units variants
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5175: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5191: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5212: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5240: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5273: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5310: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5386: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5393: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5409: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5430: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5458: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5491: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5528: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5604: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5611: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5627: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5648: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5676: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5709: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5746: section extract:
+	Malformed line for keyword defaultsidewall.  Correct usage:
+	defaultsidewall types plane capacitance
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5813: section extract:
+	Ambiguous layer (type) name "error"
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5820: section extract:
+	Ambiguous layer (type) name "error"
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5846: section extract:
+	Unrecognized layer (type) name "a1>0.99"
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5846: section extract:
+	Ambiguous layer (type) name "error"
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5848: section extract:
+	Unrecognized layer (type) name "a1>1.99"
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5848: section extract:
+	Ambiguous layer (type) name "error"
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5851: section extract:
+	Unrecognized layer (type) name "a1>0.45"
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5853: section extract:
+	Unrecognized layer (type) name "a1>11.55"
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5856: section extract:
+	Unrecognized layer (type) name "a1>0.99"
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5856: section extract:
+	Ambiguous layer (type) name "error"
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5906: section extract:
+	Malformed line for keyword device.  Correct usage:
+	device device dev-type types options...
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5908: section extract:
+	Malformed line for keyword device.  Correct usage:
+	device device dev-type types options...
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5910: section extract:
+	Malformed line for keyword device.  Correct usage:
+	device device dev-type types options...
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5912: section extract:
+	Malformed line for keyword device.  Correct usage:
+	device device dev-type types options...
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5914: section extract:
+	Malformed line for keyword device.  Correct usage:
+	device device dev-type types options...
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5918: section extract:
+	Malformed line for keyword device.  Correct usage:
+	device device dev-type types options...
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5920: section extract:
+	Malformed line for keyword device.  Correct usage:
+	device device dev-type types options...
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5922: section extract:
+	Malformed line for keyword device.  Correct usage:
+	device device dev-type types options...
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5924: section extract:
+	Malformed line for keyword device.  Correct usage:
+	device device dev-type types options...
+/home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech: line 5926: section extract:
+	Malformed line for keyword device.  Correct usage:
+	device device dev-type types options...
+The following sections of /home/agent/.volare/sky130A/libs.tech/magic/sky130A.tech contained errors:
+    version
+Loading sky130A Device Generator Menu ...
+Scaled tech values by 2 / 1 to match internal grid scaling

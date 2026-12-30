@@ -1,0 +1,7 @@
+BEGIN 1 idle_reset
+PASS 1 idle_reset
+BEGIN 2 single
+PASS 2 single
+BEGIN 3 multi
+FATAL: verification/tb.sv:51: ADDRESS expected=00000804 actual=00000808
+       Time: 392000  Scope: tb.scoreboard

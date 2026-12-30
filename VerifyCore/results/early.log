@@ -1,0 +1,7 @@
+BEGIN 1 idle_reset
+PASS 1 idle_reset
+BEGIN 2 single
+PASS 2 single
+BEGIN 3 multi
+FATAL: verification/tb.sv:42: FSM expected=1 actual=0
+       Time: 422000  Scope: tb.scoreboard

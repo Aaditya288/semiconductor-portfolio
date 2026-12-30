@@ -1,0 +1,15 @@
+{
+  "DESIGN_NAME": "tinytensor",
+  "PDK": "sky130A",
+  "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
+  "VERILOG_FILES": [
+    "dir::rtl/control.v",
+    "dir::rtl/pe.v",
+    "dir::rtl/skew.v",
+    "dir::rtl/mesh.v",
+    "dir::rtl/tinytensor.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20.0,
+  "FP_CORE_UTIL": 30
+}

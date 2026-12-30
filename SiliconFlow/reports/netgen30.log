@@ -1,0 +1,2 @@
+Checked pin order for 141 cell types
+verification/netgen.sh: line 4:     8 Segmentation fault      magic -dnull -noconsole -rcfile "$PDK_ROOT/sky130A/libs.tech/magic/sky130A.magicrc" "$PWD/verification/extract.tcl" > "$CASE/magic.log" 2>&1

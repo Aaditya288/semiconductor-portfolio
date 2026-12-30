@@ -1,0 +1,7 @@
+min_delay/hold group core
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+_7282_/D (sky130_fd_sc_hd__dfxtp_1)     0.61    0.50   -0.11 (VIOLATED)
+

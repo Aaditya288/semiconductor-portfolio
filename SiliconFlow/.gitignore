@@ -1,0 +1,6 @@
+.tools/
+openlane/runs/
+*.sim
+*.gate
+*.ext
+__pycache__/

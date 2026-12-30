@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="594" viewBox="0 0 1210 594">
+<rect width="100%" height="100%" fill="#0e2034"/>
+<g font-family="monospace" fill="#ecf5ff">
+<text x="24" y="32" font-size="19">SoCLink   /   First write and read   ·   bank   ·   2 waits</text>
+<text x="24" y="56">Nanoseconds   |   Vertical guides mark rising edges   |   PSEL shows any selection</text>
+<path stroke="#284157" d="M156.0 88V575"/>
+<text x="148.0" y="82">5</text>
+<path stroke="#284157" d="M182.0 88V575"/>
+<path stroke="#284157" d="M208.0 88V575"/>
+<path stroke="#284157" d="M234.0 88V575"/>
+<path stroke="#284157" d="M260.0 88V575"/>
+<text x="252.0" y="82">45</text>
+<path stroke="#284157" d="M286.0 88V575"/>
+<path stroke="#284157" d="M312.0 88V575"/>
+<path stroke="#284157" d="M338.0 88V575"/>
+<path stroke="#284157" d="M364.0 88V575"/>
+<text x="356.0" y="82">85</text>
+<path stroke="#284157" d="M390.0 88V575"/>
+<path stroke="#284157" d="M416.0 88V575"/>
+<path stroke="#284157" d="M442.0 88V575"/>
+<path stroke="#284157" d="M468.0 88V575"/>
+<text x="460.0" y="82">125</text>
+<path stroke="#284157" d="M494.0 88V575"/>
+<path stroke="#284157" d="M520.0 88V575"/>
+<path stroke="#284157" d="M546.0 88V575"/>
+<path stroke="#284157" d="M572.0 88V575"/>
+<text x="564.0" y="82">165</text>
+<path stroke="#284157" d="M598.0 88V575"/>
+<path stroke="#284157" d="M624.0 88V575"/>
+<path stroke="#284157" d="M650.0 88V575"/>
+<path stroke="#284157" d="M676.0 88V575"/>
+<text x="668.0" y="82">205</text>
+<path stroke="#284157" d="M702.0 88V575"/>
+<path stroke="#284157" d="M728.0 88V575"/>
+<path stroke="#284157" d="M754.0 88V575"/>
+<path stroke="#284157" d="M780.0 88V575"/>
+<text x="772.0" y="82">245</text>
+<path stroke="#284157" d="M806.0 88V575"/>
+<path stroke="#284157" d="M832.0 88V575"/>
+<path stroke="#284157" d="M858.0 88V575"/>
+<path stroke="#284157" d="M884.0 88V575"/>
+<text x="876.0" y="82">285</text>
+<path stroke="#284157" d="M910.0 88V575"/>
+<path stroke="#284157" d="M936.0 88V575"/>
+<path stroke="#284157" d="M962.0 88V575"/>
+<path stroke="#284157" d="M988.0 88V575"/>
+<text x="980.0" y="82">325</text>
+<path stroke="#284157" d="M1014.0 88V575"/>
+<path stroke="#284157" d="M1040.0 88V575"/>
+<path stroke="#284157" d="M1066.0 88V575"/>
+<path stroke="#284157" d="M1092.0 88V575"/>
+<text x="1084.0" y="82">365</text>
+<path stroke="#284157" d="M1118.0 88V575"/>
+<path stroke="#284157" d="M1144.0 88V575"/>
+<path stroke="#284157" d="M1170.0 88V575"/>
+<text x="24" y="111" font-size="16">AWVALID</text>
+<path d="M143 115 H143.00 V115 H247.00 V96 H273.00 V115 H1183" fill="none" stroke="#5ee1c3" stroke-width="2"/>
+<text x="24" y="146" font-size="16">AWREADY</text>
+<path d="M143 150 H143.00 V150 H221.00 V131 H260.00 V150 H702.00 V131 H1183" fill="none" stroke="#5ee1c3" stroke-width="2"/>
+<text x="24" y="181" font-size="16">WVALID</text>
+<path d="M143 185 H143.00 V185 H403.00 V166 H429.00 V185 H1105.00 V166 H1131.00 V185 H1183" fill="none" stroke="#5ee1c3" stroke-width="2"/>
+<text x="24" y="216" font-size="16">WREADY</text>
+<path d="M143 220 H143.00 V220 H221.00 V201 H416.00 V220 H702.00 V201 H1118.00 V220 H1183" fill="none" stroke="#5ee1c3" stroke-width="2"/>
+<text x="24" y="251" font-size="16">ARVALID</text>
+<path d="M143 255 H143.00 V255 H715.00 V236 H741.00 V255 H1183" fill="none" stroke="#5ee1c3" stroke-width="2"/>
+<text x="24" y="286" font-size="16">ARREADY</text>
+<path d="M143 290 H143.00 V290 H221.00 V271 H728.00 V290 H1092.00 V271 H1183" fill="none" stroke="#5ee1c3" stroke-width="2"/>
+<text x="24" y="321" font-size="16">PSEL</text>
+<path d="M143 325 H143.00 V325 H156.00 V325 H442.00 V306 H546.00 V325 H754.00 V306 H858.00 V325 H1183" fill="none" stroke="#ffbf66" stroke-width="2"/>
+<text x="24" y="356" font-size="16">PWRITE</text>
+<path d="M143 360 H143.00 V360 H156.00 V360 H442.00 V341 H754.00 V360 H1183" fill="none" stroke="#ffbf66" stroke-width="2"/>
+<text x="24" y="391" font-size="16">PENABLE</text>
+<path d="M143 395 H143.00 V395 H156.00 V395 H468.00 V376 H546.00 V395 H780.00 V376 H858.00 V395 H1183" fill="none" stroke="#ffbf66" stroke-width="2"/>
+<text x="24" y="426" font-size="16">PREADY</text>
+<path d="M143 430 H143.00 V430 H156.00 V411 H468.00 V430 H520.00 V411 H780.00 V430 H832.00 V411 H1183" fill="none" stroke="#ffbf66" stroke-width="2"/>
+<text x="24" y="461" font-size="16">BVALID</text>
+<path d="M143 465 H143.00 V465 H156.00 V465 H546.00 V446 H702.00 V465 H1183" fill="none" stroke="#8ec6ff" stroke-width="2"/>
+<text x="24" y="496" font-size="16">BREADY</text>
+<path d="M143 500 H143.00 V500 H689.00 V481 H715.00 V500 H1183" fill="none" stroke="#8ec6ff" stroke-width="2"/>
+<text x="24" y="531" font-size="16">RVALID</text>
+<path d="M143 535 H143.00 V535 H156.00 V535 H858.00 V516 H1092.00 V535 H1183" fill="none" stroke="#8ec6ff" stroke-width="2"/>
+<text x="24" y="566" font-size="16">RREADY</text>
+<path d="M143 570 H143.00 V570 H1079.00 V551 H1105.00 V570 H1183" fill="none" stroke="#8ec6ff" stroke-width="2"/>
+</g></svg>

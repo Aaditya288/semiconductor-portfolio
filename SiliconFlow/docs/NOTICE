@@ -1,0 +1,6 @@
+sky130_fd_sc_hd cell geometry and cell descriptions from the SkyWater PDK
+Copyright 2020 The SkyWater PDK Authors. Apache License 2.0.
+GDS combines cell geometry with new routing. No full PDK is distributed.
+OpenROAD-flow-scripts platform files make_tracks.tcl, setRC.tcl and pdn.tcl
+come from flow/platforms/sky130hd of The-OpenROAD-Project/OpenROAD-flow-scripts.
+See the included BSD terms. The remaining original source uses the MIT license.

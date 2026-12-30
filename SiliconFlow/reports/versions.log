@@ -1,0 +1,52 @@
+Python 3.12.16
+uv 0.13.15 (x86_64-unknown-linux-gnu)
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Icarus Verilog version 12.0 (stable) ()
+Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+v2.0-17598-ga008522d8 
+2.6.0
+KLayout 0.30.0
+OpenLane v2.3.10
+Volare v0.20.6 ©2022-2025 Efabless Corporation
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this program except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Magic 8.3 revision 703 - Compiled on Sun Nov 15 19:08:57 UTC 2026.
+Netgen 1.5.133 compiled on Thu Dec  1 22:32:11 UTC 2022
+error writing "stdout": broken pipe
+    while executing
+"puts "Warning: ${name} command '$x' use fully-qualified name '$v'""
+    (procedure "pushnamespace" line 12)
+    invoked from within
+"pushnamespace netgen"
+    (file "/tmp/eda/usr/lib/netgen/tcl/netgen.tcl" line 697)
+dot - graphviz version 2.42.4 (0)
+8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135  /home/agent/.volare/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+sky130_fd_sc_hd__ff_100C_1v65.lib
+sky130_fd_sc_hd__ff_100C_1v95.lib
+sky130_fd_sc_hd__ff_n40C_1v56.lib
+sky130_fd_sc_hd__ff_n40C_1v65.lib
+sky130_fd_sc_hd__ff_n40C_1v76.lib
+sky130_fd_sc_hd__ff_n40C_1v95.lib
+sky130_fd_sc_hd__ff_n40C_1v95_ccsnoise.lib
+sky130_fd_sc_hd__ss_100C_1v40.lib
+sky130_fd_sc_hd__ss_100C_1v60.lib
+sky130_fd_sc_hd__ss_n40C_1v28.lib
+sky130_fd_sc_hd__ss_n40C_1v35.lib
+sky130_fd_sc_hd__ss_n40C_1v40.lib
+sky130_fd_sc_hd__ss_n40C_1v44.lib
+sky130_fd_sc_hd__ss_n40C_1v60.lib
+sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib
+sky130_fd_sc_hd__ss_n40C_1v76.lib
+sky130_fd_sc_hd__tt_025C_1v80.lib
+sky130_fd_sc_hd__tt_100C_1v80.lib

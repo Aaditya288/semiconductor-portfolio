@@ -1,0 +1,1402 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Running command `
+      read_verilog -sv rtl/*.v
+      hierarchy -check -top serial_mac
+      proc; flatten; opt
+      tee -o results/serial_mac.rtl.rpt stat -width
+      synth -top serial_mac
+      check -assert
+      tee -o results/serial_mac.cells.rpt stat
+      write_verilog -noattr results/serial_mac.v
+    ' --
+
+1. Executing Verilog-2005 frontend: rtl/control.v
+Parsing SystemVerilog input from `rtl/control.v' to AST representation.
+Generating RTLIL representation for module `\control'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/mesh.v
+Parsing SystemVerilog input from `rtl/mesh.v' to AST representation.
+Generating RTLIL representation for module `\mesh'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/pe.v
+Parsing SystemVerilog input from `rtl/pe.v' to AST representation.
+Generating RTLIL representation for module `\pe'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/serial_mac.v
+Parsing SystemVerilog input from `rtl/serial_mac.v' to AST representation.
+Generating RTLIL representation for module `\serial_mac'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/skew.v
+Parsing SystemVerilog input from `rtl/skew.v' to AST representation.
+Generating RTLIL representation for module `\skew'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/tinytensor.v
+Parsing SystemVerilog input from `rtl/tinytensor.v' to AST representation.
+Generating RTLIL representation for module `\tinytensor'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \serial_mac
+Used module:     \control
+Parameter \LAST = 6'111111
+
+7.2. Executing AST frontend in derive mode using pre-parsed AST for module `\control'.
+Parameter \LAST = 6'111111
+Generating RTLIL representation for module `$paramod\control\LAST=6'111111'.
+
+7.3. Analyzing design hierarchy..
+Top module:  \serial_mac
+Used module:     $paramod\control\LAST=6'111111
+
+7.4. Analyzing design hierarchy..
+Top module:  \serial_mac
+Used module:     $paramod\control\LAST=6'111111
+Removing unused module `\tinytensor'.
+Removing unused module `\skew'.
+Removing unused module `\pe'.
+Removing unused module `\mesh'.
+Removing unused module `\control'.
+Removed 5 unused modules.
+Mapping positional arguments of cell serial_mac.ctrl ($paramod\control\LAST=6'111111).
+
+8. Executing PROC pass (convert processes to netlists).
+
+8.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $proc$rtl/serial_mac.v:14$22 in module serial_mac.
+Marked 3 switch rules as full_case in process $proc$rtl/control.v:7$63 in module $paramod\control\LAST=6'111111.
+Removed a total of 0 dead cases.
+
+8.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 3 assignments to connections.
+
+8.4. Executing PROC_INIT pass (extract init attributes).
+
+8.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~7 debug messages>
+
+8.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\serial_mac.$proc$rtl/serial_mac.v:14$22'.
+     1/9: $3$lookahead\c$21[511:0]$36
+     2/9: $3$bitselwrite$pos$rtl/serial_mac.v:22$12[31:0]$35
+     3/9: $2$lookahead\c$21[511:0]$33
+     4/9: $2$bitselwrite$pos$rtl/serial_mac.v:22$12[31:0]$32
+     5/9: $1$lookahead\c$21[511:0]$27
+     6/9: $1$bitselwrite$pos$rtl/serial_mac.v:22$12[31:0]$26
+     7/9: $0\acc[31:0]
+     8/9: $0\bq[127:0]
+     9/9: $0\aq[127:0]
+Creating decoders for process `$paramod\control\LAST=6'111111.$proc$rtl/control.v:7$63'.
+     1/3: $0\done[0:0]
+     2/3: $0\count[5:0]
+     3/3: $0\busy[0:0]
+
+8.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+8.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\serial_mac.\c' using process `\serial_mac.$proc$rtl/serial_mac.v:14$22'.
+  created $dff cell `$procdff$150' with positive edge clock.
+Creating register for signal `\serial_mac.\aq' using process `\serial_mac.$proc$rtl/serial_mac.v:14$22'.
+  created $dff cell `$procdff$151' with positive edge clock.
+Creating register for signal `\serial_mac.\bq' using process `\serial_mac.$proc$rtl/serial_mac.v:14$22'.
+  created $dff cell `$procdff$152' with positive edge clock.
+Creating register for signal `\serial_mac.\acc' using process `\serial_mac.$proc$rtl/serial_mac.v:14$22'.
+  created $dff cell `$procdff$153' with positive edge clock.
+Creating register for signal `\serial_mac.$bitselwrite$pos$rtl/serial_mac.v:22$12' using process `\serial_mac.$proc$rtl/serial_mac.v:14$22'.
+  created $dff cell `$procdff$154' with positive edge clock.
+Creating register for signal `\serial_mac.$lookahead\c$21' using process `\serial_mac.$proc$rtl/serial_mac.v:14$22'.
+  created $dff cell `$procdff$155' with positive edge clock.
+Creating register for signal `$paramod\control\LAST=6'111111.\busy' using process `$paramod\control\LAST=6'111111.$proc$rtl/control.v:7$63'.
+  created $dff cell `$procdff$156' with positive edge clock.
+Creating register for signal `$paramod\control\LAST=6'111111.\done' using process `$paramod\control\LAST=6'111111.$proc$rtl/control.v:7$63'.
+  created $dff cell `$procdff$157' with positive edge clock.
+Creating register for signal `$paramod\control\LAST=6'111111.\count' using process `$paramod\control\LAST=6'111111.$proc$rtl/control.v:7$63'.
+  created $dff cell `$procdff$158' with positive edge clock.
+
+8.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\serial_mac.$proc$rtl/serial_mac.v:14$22'.
+Removing empty process `serial_mac.$proc$rtl/serial_mac.v:14$22'.
+Found and cleaned up 4 empty switches in `$paramod\control\LAST=6'111111.$proc$rtl/control.v:7$63'.
+Removing empty process `$paramod\control\LAST=6'111111.$proc$rtl/control.v:7$63'.
+Cleaned up 7 empty switches.
+
+8.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+<suppressed ~2 debug messages>
+Optimizing module $paramod\control\LAST=6'111111.
+
+9. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\control\LAST=6'111111.
+<suppressed ~1 debug messages>
+
+10. Executing OPT pass (performing simple optimizations).
+
+10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+<suppressed ~9 debug messages>
+
+10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \serial_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\ctrl.$procmux$142: \ctrl.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\ctrl.$procmux$140: \ctrl.busy -> 1'1
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$100.
+    dead port 2/2 on $mux $procmux$100.
+    dead port 1/2 on $mux $procmux$94.
+    dead port 2/2 on $mux $procmux$94.
+    dead port 1/2 on $mux $procmux$91.
+    dead port 2/2 on $mux $procmux$91.
+    dead port 1/2 on $mux $procmux$88.
+    dead port 1/2 on $mux $procmux$82.
+    dead port 2/2 on $mux $procmux$82.
+    dead port 1/2 on $mux $procmux$79.
+    dead port 2/2 on $mux $procmux$79.
+    dead port 1/2 on $mux $procmux$77.
+    dead port 2/2 on $mux $procmux$77.
+    dead port 1/2 on $mux $procmux$73.
+    dead port 2/2 on $mux $procmux$70.
+Removed 15 multiplexer ports.
+<suppressed ~7 debug messages>
+
+10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \serial_mac.
+Performed a total of 0 changes.
+
+10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+Removed a total of 0 cells.
+
+10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$150 ($dff) from module serial_mac (D = $2$lookahead\c$21[511:0]$33, Q = \c, rval = 512'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $procdff$151 ($dff) from module serial_mac (D = $ternary$rtl/serial_mac.v:16$29_Y, Q = \aq).
+Adding SRST signal on $auto$ff.cc:266:slice$161 ($dffe) from module serial_mac (D = \a, Q = \aq, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $procdff$152 ($dff) from module serial_mac (D = $ternary$rtl/serial_mac.v:17$31_Y, Q = \bq).
+Adding SRST signal on $auto$ff.cc:266:slice$163 ($dffe) from module serial_mac (D = \b, Q = \bq, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$153 ($dff) from module serial_mac (D = $procmux$106_Y, Q = \acc, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$165 ($sdff) from module serial_mac (D = $procmux$104_Y, Q = \acc).
+Adding SRST signal on $flatten\ctrl.$procdff$158 ($dff) from module serial_mac (D = $flatten\ctrl.$procmux$131_Y, Q = \ctrl.count, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:266:slice$167 ($sdff) from module serial_mac (D = $flatten\ctrl.$add$rtl/control.v:21$65_Y, Q = \ctrl.count).
+Adding SRST signal on $flatten\ctrl.$procdff$157 ($dff) from module serial_mac (D = $flatten\ctrl.$procmux$118_Y, Q = \ctrl.done, rval = 1'0).
+Adding SRST signal on $flatten\ctrl.$procdff$156 ($dff) from module serial_mac (D = $flatten\ctrl.$procmux$145_Y, Q = \ctrl.busy, rval = 1'0).
+Setting constant 1-bit at position 0 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 1 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 2 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 3 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 4 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 5 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 6 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 7 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 8 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 9 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 10 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 11 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 12 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 13 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 14 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 15 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 16 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 17 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 18 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 19 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 20 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 21 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 22 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 23 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 24 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 25 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 26 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 27 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 28 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 29 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 30 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 31 on $procdff$154 ($dff) from module serial_mac.
+Setting constant 1-bit at position 0 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 1 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 2 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 3 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 4 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 5 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 6 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 7 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 8 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 9 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 10 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 11 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 12 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 13 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 14 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 15 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 16 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 17 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 18 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 19 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 20 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 21 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 22 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 23 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 24 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 25 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 26 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 27 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 28 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 29 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 30 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 31 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 32 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 33 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 34 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 35 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 36 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 37 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 38 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 39 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 40 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 41 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 42 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 43 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 44 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 45 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 46 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 47 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 48 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 49 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 50 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 51 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 52 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 53 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 54 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 55 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 56 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 57 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 58 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 59 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 60 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 61 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 62 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 63 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 64 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 65 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 66 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 67 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 68 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 69 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 70 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 71 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 72 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 73 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 74 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 75 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 76 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 77 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 78 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 79 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 80 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 81 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 82 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 83 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 84 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 85 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 86 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 87 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 88 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 89 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 90 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 91 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 92 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 93 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 94 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 95 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 96 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 97 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 98 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 99 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 100 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 101 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 102 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 103 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 104 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 105 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 106 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 107 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 108 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 109 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 110 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 111 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 112 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 113 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 114 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 115 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 116 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 117 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 118 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 119 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 120 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 121 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 122 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 123 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 124 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 125 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 126 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 127 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 128 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 129 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 130 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 131 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 132 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 133 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 134 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 135 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 136 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 137 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 138 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 139 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 140 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 141 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 142 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 143 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 144 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 145 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 146 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 147 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 148 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 149 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 150 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 151 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 152 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 153 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 154 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 155 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 156 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 157 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 158 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 159 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 160 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 161 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 162 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 163 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 164 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 165 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 166 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 167 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 168 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 169 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 170 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 171 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 172 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 173 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 174 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 175 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 176 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 177 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 178 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 179 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 180 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 181 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 182 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 183 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 184 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 185 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 186 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 187 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 188 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 189 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 190 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 191 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 192 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 193 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 194 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 195 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 196 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 197 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 198 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 199 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 200 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 201 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 202 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 203 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 204 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 205 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 206 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 207 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 208 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 209 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 210 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 211 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 212 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 213 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 214 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 215 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 216 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 217 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 218 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 219 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 220 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 221 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 222 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 223 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 224 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 225 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 226 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 227 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 228 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 229 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 230 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 231 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 232 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 233 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 234 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 235 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 236 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 237 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 238 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 239 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 240 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 241 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 242 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 243 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 244 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 245 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 246 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 247 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 248 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 249 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 250 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 251 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 252 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 253 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 254 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 255 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 256 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 257 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 258 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 259 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 260 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 261 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 262 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 263 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 264 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 265 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 266 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 267 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 268 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 269 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 270 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 271 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 272 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 273 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 274 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 275 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 276 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 277 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 278 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 279 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 280 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 281 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 282 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 283 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 284 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 285 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 286 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 287 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 288 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 289 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 290 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 291 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 292 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 293 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 294 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 295 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 296 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 297 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 298 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 299 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 300 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 301 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 302 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 303 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 304 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 305 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 306 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 307 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 308 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 309 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 310 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 311 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 312 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 313 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 314 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 315 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 316 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 317 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 318 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 319 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 320 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 321 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 322 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 323 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 324 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 325 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 326 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 327 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 328 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 329 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 330 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 331 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 332 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 333 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 334 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 335 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 336 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 337 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 338 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 339 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 340 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 341 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 342 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 343 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 344 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 345 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 346 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 347 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 348 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 349 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 350 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 351 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 352 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 353 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 354 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 355 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 356 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 357 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 358 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 359 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 360 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 361 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 362 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 363 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 364 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 365 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 366 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 367 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 368 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 369 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 370 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 371 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 372 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 373 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 374 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 375 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 376 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 377 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 378 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 379 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 380 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 381 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 382 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 383 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 384 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 385 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 386 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 387 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 388 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 389 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 390 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 391 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 392 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 393 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 394 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 395 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 396 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 397 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 398 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 399 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 400 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 401 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 402 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 403 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 404 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 405 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 406 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 407 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 408 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 409 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 410 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 411 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 412 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 413 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 414 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 415 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 416 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 417 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 418 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 419 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 420 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 421 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 422 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 423 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 424 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 425 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 426 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 427 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 428 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 429 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 430 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 431 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 432 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 433 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 434 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 435 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 436 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 437 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 438 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 439 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 440 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 441 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 442 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 443 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 444 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 445 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 446 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 447 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 448 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 449 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 450 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 451 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 452 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 453 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 454 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 455 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 456 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 457 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 458 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 459 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 460 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 461 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 462 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 463 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 464 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 465 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 466 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 467 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 468 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 469 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 470 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 471 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 472 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 473 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 474 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 475 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 476 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 477 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 478 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 479 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 480 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 481 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 482 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 483 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 484 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 485 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 486 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 487 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 488 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 489 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 490 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 491 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 492 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 493 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 494 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 495 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 496 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 497 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 498 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 499 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 500 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 501 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 502 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 503 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 504 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 505 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 506 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 507 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 508 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 509 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 510 on $procdff$155 ($dff) from module serial_mac.
+Setting constant 1-bit at position 511 on $procdff$155 ($dff) from module serial_mac.
+
+10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+Removed 15 unused cells and 84 unused wires.
+<suppressed ~19 debug messages>
+
+10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+
+10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \serial_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \serial_mac.
+Performed a total of 0 changes.
+
+10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+Removed a total of 0 cells.
+
+10.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:266:slice$160 ($sdff) from module serial_mac (D = $or$rtl/serial_mac.v:0$45_Y, Q = \c).
+
+10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+Removed 2 unused cells and 2 unused wires.
+<suppressed ~3 debug messages>
+
+10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+
+10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \serial_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \serial_mac.
+Performed a total of 0 changes.
+
+10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+Removed a total of 0 cells.
+
+10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+
+10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+
+10.23. Finished OPT passes. (There is nothing left to do.)
+
+11. Printing statistics.
+
+=== serial_mac ===
+
+   Number of wires:                 48
+   Number of wire bits:           3791
+   Number of public wires:          24
+   Number of public wire bits:    1144
+   Number of ports:                  8
+   Number of port bits:            773
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 37
+     $add_32                         1
+     $add_6                          1
+     $and_512                        1
+     $eq_2                           1
+     $eq_6                           1
+     $logic_and_1                    2
+     $logic_not_1                    2
+     $logic_or_1                     1
+     $mul_16                         1
+     $mux_1                          4
+     $mux_32                         1
+     $neg_33                         1
+     $not_1                          2
+     $not_512                        1
+     $or_512                         1
+     $reduce_and_2                   2
+     $reduce_or_2                    1
+     $reduce_or_3                    1
+     $scopeinfo                      1
+     $sdff_1                         2
+     $sdffce_128                     2
+     $sdffe_32                       1
+     $sdffe_512                      1
+     $sdffe_6                        1
+     $shift_512                      2
+     $shiftx_128                     2
+
+12. Executing SYNTH pass.
+
+12.1. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1.1. Analyzing design hierarchy..
+Top module:  \serial_mac
+
+12.1.2. Analyzing design hierarchy..
+Top module:  \serial_mac
+Removed 0 unused modules.
+
+12.2. Executing PROC pass (convert processes to netlists).
+
+12.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+12.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+12.2.4. Executing PROC_INIT pass (extract init attributes).
+
+12.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+12.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+12.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+12.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+12.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+12.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+12.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+
+12.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+
+12.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+
+12.5. Executing CHECK pass (checking for obvious problems).
+Checking module serial_mac...
+Found and reported 0 problems.
+
+12.6. Executing OPT pass (performing simple optimizations).
+
+12.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+
+12.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+Removed a total of 0 cells.
+
+12.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \serial_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+12.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \serial_mac.
+Performed a total of 0 changes.
+
+12.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+Removed a total of 0 cells.
+
+12.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+
+12.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+
+12.6.9. Finished OPT passes. (There is nothing left to do.)
+
+12.7. Executing FSM pass (extract and optimize FSM).
+
+12.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+12.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+12.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+12.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+
+12.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+12.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+12.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+12.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+12.8. Executing OPT pass (performing simple optimizations).
+
+12.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+
+12.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+Removed a total of 0 cells.
+
+12.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \serial_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+12.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \serial_mac.
+Performed a total of 0 changes.
+
+12.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+Removed a total of 0 cells.
+
+12.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+
+12.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+
+12.8.9. Finished OPT passes. (There is nothing left to do.)
+
+12.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 24 bits (of 32) from port B of cell serial_mac.$shiftx$rtl/serial_mac.v:0$15 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell serial_mac.$shiftx$rtl/serial_mac.v:0$18 ($shiftx).
+Removed top 23 bits (of 33) from port A of cell serial_mac.$neg$rtl/serial_mac.v:0$43 ($neg).
+Converting cell serial_mac.$neg$rtl/serial_mac.v:0$43 ($neg) from signed to unsigned.
+Removed top 1 bits (of 10) from port A of cell serial_mac.$neg$rtl/serial_mac.v:0$43 ($neg).
+
+12.10. Executing PEEPOPT pass (run peephole optimizers).
+
+12.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+
+12.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module serial_mac:
+  creating $macc model for $add$rtl/serial_mac.v:13$20 ($add).
+  creating $macc model for $flatten\ctrl.$add$rtl/control.v:21$65 ($add).
+  creating $macc model for $mul$rtl/serial_mac.v:12$19 ($mul).
+  creating $macc model for $neg$rtl/serial_mac.v:0$43 ($neg).
+  creating $alu model for $macc $neg$rtl/serial_mac.v:0$43.
+  creating $alu model for $macc $flatten\ctrl.$add$rtl/control.v:21$65.
+  creating $alu model for $macc $add$rtl/serial_mac.v:13$20.
+  creating $macc cell for $mul$rtl/serial_mac.v:12$19: $auto$alumacc.cc:365:replace_macc$184
+  creating $alu cell for $add$rtl/serial_mac.v:13$20: $auto$alumacc.cc:495:replace_alu$185
+  creating $alu cell for $flatten\ctrl.$add$rtl/control.v:21$65: $auto$alumacc.cc:495:replace_alu$188
+  creating $alu cell for $neg$rtl/serial_mac.v:0$43: $auto$alumacc.cc:495:replace_alu$191
+  created 3 $alu and 1 $macc cells.
+
+12.13. Executing SHARE pass (SAT-based resource sharing).
+
+12.14. Executing OPT pass (performing simple optimizations).
+
+12.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+
+12.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+Removed a total of 0 cells.
+
+12.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \serial_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+12.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \serial_mac.
+Performed a total of 0 changes.
+
+12.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+Removed a total of 0 cells.
+
+12.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+
+12.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+
+12.14.9. Finished OPT passes. (There is nothing left to do.)
+
+12.15. Executing MEMORY pass.
+
+12.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+12.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+12.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+12.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+12.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+12.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+
+12.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+12.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+12.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+
+12.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+12.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+
+12.17. Executing OPT pass (performing simple optimizations).
+
+12.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+<suppressed ~4 debug messages>
+
+12.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+12.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+12.17.5. Finished fast OPT passes.
+
+12.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+12.19. Executing OPT pass (performing simple optimizations).
+
+12.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+
+12.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+Removed a total of 0 cells.
+
+12.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \serial_mac..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1 debug messages>
+
+12.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \serial_mac.
+Performed a total of 0 changes.
+
+12.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+Removed a total of 0 cells.
+
+12.19.6. Executing OPT_SHARE pass.
+
+12.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+
+12.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+
+12.19.10. Finished OPT passes. (There is nothing left to do.)
+
+12.20. Executing TECHMAP pass (map to technology primitives).
+
+12.20.1. Executing Verilog-2005 frontend: /tmp/hdl/usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/tmp/hdl/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+12.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $sdffce.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$constmap:b932cf6f5b744e7a22fe56014111479eed600561$paramod$6b401fce98938c3da90dba3992a2381126d14c86\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \x * \y (8x8 bits, signed)
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$91e48372c4727ea71d55ab176117dd734d7fabbc\_90_alu for cells of type $alu.
+Using template $paramod$constmap:048b533edfaf4d1018275ac15fe876c3e122472f$paramod$c3074ebf10f4d9279c8fcaff5babfb6674335b21\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $and.
+Analyzing pattern of constant bits for this cell:
+Creating constmapped module `$paramod$constmap:7cc7fc41de6a0171b440ec925b0b7833329a4026$paramod$c3074ebf10f4d9279c8fcaff5babfb6674335b21\_90_shift_shiftx'.
+
+12.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:7cc7fc41de6a0171b440ec925b0b7833329a4026$paramod$c3074ebf10f4d9279c8fcaff5babfb6674335b21\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$799.
+    dead port 2/2 on $mux $procmux$793.
+    dead port 2/2 on $mux $procmux$787.
+    dead port 2/2 on $mux $procmux$781.
+    dead port 2/2 on $mux $procmux$775.
+    dead port 2/2 on $mux $procmux$769.
+    dead port 2/2 on $mux $procmux$763.
+    dead port 2/2 on $mux $procmux$757.
+    dead port 2/2 on $mux $procmux$751.
+    dead port 2/2 on $mux $procmux$745.
+Removed 10 multiplexer ports.
+<suppressed ~628 debug messages>
+
+12.20.20. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:7cc7fc41de6a0171b440ec925b0b7833329a4026$paramod$c3074ebf10f4d9279c8fcaff5babfb6674335b21\_90_shift_shiftx.
+<suppressed ~24 debug messages>
+Removed 0 unused cells and 15 unused wires.
+Using template $paramod$constmap:7cc7fc41de6a0171b440ec925b0b7833329a4026$paramod$c3074ebf10f4d9279c8fcaff5babfb6674335b21\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1121 debug messages>
+
+12.21. Executing OPT pass (performing simple optimizations).
+
+12.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+<suppressed ~36319 debug messages>
+
+12.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+<suppressed ~8682 debug messages>
+Removed a total of 2894 cells.
+
+12.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+Removed 1445 unused cells and 518 unused wires.
+<suppressed ~1446 debug messages>
+
+12.21.5. Finished fast OPT passes.
+
+12.22. Executing ABC pass (technology mapping using ABC).
+
+12.22.1. Extracting gate netlist of module `\serial_mac' to `<abc-temp-dir>/input.blif'..
+Extracted 3749 gates and 4559 wires to a netlist network with 809 inputs and 556 outputs.
+
+12.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+12.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       45
+ABC RESULTS:            ANDNOT cells:     1281
+ABC RESULTS:               MUX cells:      240
+ABC RESULTS:              NAND cells:       41
+ABC RESULTS:               NOR cells:       37
+ABC RESULTS:               NOT cells:       35
+ABC RESULTS:                OR cells:     1728
+ABC RESULTS:             ORNOT cells:       63
+ABC RESULTS:              XNOR cells:       56
+ABC RESULTS:               XOR cells:      163
+ABC RESULTS:        internal signals:     3194
+ABC RESULTS:           input signals:      809
+ABC RESULTS:          output signals:      556
+Removing temp directory.
+
+12.23. Executing OPT pass (performing simple optimizations).
+
+12.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module serial_mac.
+<suppressed ~112 debug messages>
+
+12.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\serial_mac'.
+Removed a total of 0 cells.
+
+12.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \serial_mac..
+Removed 3 unused cells and 1064 unused wires.
+<suppressed ~10 debug messages>
+
+12.23.5. Finished fast OPT passes.
+
+12.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `serial_mac'. Setting top module to serial_mac.
+
+12.24.1. Analyzing design hierarchy..
+Top module:  \serial_mac
+
+12.24.2. Analyzing design hierarchy..
+Top module:  \serial_mac
+Removed 0 unused modules.
+
+12.25. Printing statistics.
+
+=== serial_mac ===
+
+   Number of wires:               3700
+   Number of wire bits:           4770
+   Number of public wires:          18
+   Number of public wire bits:    1078
+   Number of ports:                  8
+   Number of port bits:            773
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4495
+     $_ANDNOT_                    1281
+     $_AND_                         45
+     $_MUX_                        240
+     $_NAND_                        41
+     $_NOR_                         37
+     $_NOT_                         32
+     $_ORNOT_                       63
+     $_OR_                        1728
+     $_SDFFCE_PP0P_                256
+     $_SDFFE_PP0P_                 550
+     $_SDFF_PP0_                     2
+     $_XNOR_                        56
+     $_XOR_                        163
+     $scopeinfo                      1
+
+12.26. Executing CHECK pass (checking for obvious problems).
+Checking module serial_mac...
+Found and reported 0 problems.
+
+13. Executing CHECK pass (checking for obvious problems).
+Checking module serial_mac...
+Found and reported 0 problems.
+
+14. Printing statistics.
+
+=== serial_mac ===
+
+   Number of wires:               3700
+   Number of wire bits:           4770
+   Number of public wires:          18
+   Number of public wire bits:    1078
+   Number of ports:                  8
+   Number of port bits:            773
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4495
+     $_ANDNOT_                    1281
+     $_AND_                         45
+     $_MUX_                        240
+     $_NAND_                        41
+     $_NOR_                         37
+     $_NOT_                         32
+     $_ORNOT_                       63
+     $_OR_                        1728
+     $_SDFFCE_PP0P_                256
+     $_SDFFE_PP0P_                 550
+     $_SDFF_PP0_                     2
+     $_XNOR_                        56
+     $_XOR_                        163
+     $scopeinfo                      1
+
+15. Executing Verilog backend.
+
+15.1. Executing BMUXMAP pass.
+
+15.2. Executing DEMUXMAP pass.
+Dumping module `\serial_mac'.
+
+End of script. Logfile hash: a7e0260324, CPU: user 1.13s system 0.19s, MEM: 94.46 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 27% 31x opt_expr (0 sec), 21% 1x techmap (0 sec), ...

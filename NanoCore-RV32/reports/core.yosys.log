@@ -1,0 +1,1523 @@
+
+-- Running command `
+        read_verilog -Irtl rtl/*.v
+        hierarchy -check -top core
+        proc; opt; check -assert
+        select -assert-none t:$dlatch t:$adlatch
+        show -format dot -prefix docs/core core
+        synth -top core -flatten
+        check -assert
+        tee -o reports/core.stat stat
+        write_verilog -noattr build/core.net.v
+    ' --
+
+1. Executing Verilog-2005 frontend: rtl/core.v
+Parsing Verilog input from `rtl/core.v' to AST representation.
+Generating RTLIL representation for module `\core'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/decode.v
+Parsing Verilog input from `rtl/decode.v' to AST representation.
+Generating RTLIL representation for module `\decoder'.
+Generating RTLIL representation for module `\immediate'.
+Generating RTLIL representation for module `\control'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/execute.v
+Parsing Verilog input from `rtl/execute.v' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Generating RTLIL representation for module `\branch_unit'.
+Generating RTLIL representation for module `\execute'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/nanocore.v
+Parsing Verilog input from `rtl/nanocore.v' to AST representation.
+Generating RTLIL representation for module `\nanocore'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/pipeline.v
+Parsing Verilog input from `rtl/pipeline.v' to AST representation.
+Generating RTLIL representation for module `\pipeline'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/state.v
+Parsing Verilog input from `rtl/state.v' to AST representation.
+Generating RTLIL representation for module `\program_counter'.
+Generating RTLIL representation for module `\regfile'.
+Generating RTLIL representation for module `\imem'.
+Generating RTLIL representation for module `\dmem'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \core
+Used module:     \execute
+Used module:         \branch_unit
+Used module:         \alu
+Used module:     \regfile
+Used module:     \control
+Used module:     \immediate
+Used module:     \decoder
+Used module:     \program_counter
+
+7.2. Analyzing design hierarchy..
+Top module:  \core
+Used module:     \execute
+Used module:         \branch_unit
+Used module:         \alu
+Used module:     \regfile
+Used module:     \control
+Used module:     \immediate
+Used module:     \decoder
+Used module:     \program_counter
+Removing unused module `\dmem'.
+Removing unused module `\imem'.
+Removing unused module `\pipeline'.
+Removing unused module `\nanocore'.
+Removed 4 unused modules.
+Mapping positional arguments of cell execute.flow (branch_unit).
+Mapping positional arguments of cell execute.arithmetic (alu).
+Mapping positional arguments of cell core.ex (execute).
+Mapping positional arguments of cell core.rf (regfile).
+Mapping positional arguments of cell core.ctrl (control).
+Mapping positional arguments of cell core.extend_imm (immediate).
+Mapping positional arguments of cell core.decode (decoder).
+Mapping positional arguments of cell core.counter (program_counter).
+
+8. Executing PROC pass (convert processes to netlists).
+
+8.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$rtl/state.v:0$261 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:0$261 in module regfile.
+Removed 1 dead cases from process $proc$rtl/state.v:0$258 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:0$258 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$254 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$251 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$248 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$245 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$242 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$239 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$236 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$233 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$230 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$227 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$224 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$221 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$218 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$215 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$212 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$209 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$206 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$203 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$200 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$197 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$194 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$191 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$188 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$185 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$182 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$179 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$176 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$173 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$170 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$167 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:14$164 in module regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/state.v:2$161 in module program_counter.
+Marked 1 switch rules as full_case in process $proc$rtl/execute.v:3$38 in module alu.
+Marked 1 switch rules as full_case in process $proc$rtl/decode.v:31$19 in module immediate.
+Marked 8 switch rules as full_case in process $proc$rtl/decode.v:4$12 in module decoder.
+Removed a total of 2 dead cases.
+
+8.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 37 assignments to connections.
+
+8.4. Executing PROC_INIT pass (extract init attributes).
+
+8.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~76 debug messages>
+
+8.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\regfile.$proc$rtl/state.v:0$261'.
+     1/1: $1$mem2reg_rd$\regs$rtl/state.v:20$163_DATA[31:0]$263
+Creating decoders for process `\regfile.$proc$rtl/state.v:0$258'.
+     1/1: $1$mem2reg_rd$\regs$rtl/state.v:19$162_DATA[31:0]$260
+Creating decoders for process `\regfile.$proc$rtl/state.v:0$257'.
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$254'.
+     1/1: $0\bank[31].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$251'.
+     1/1: $0\bank[30].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$248'.
+     1/1: $0\bank[29].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$245'.
+     1/1: $0\bank[28].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$242'.
+     1/1: $0\bank[27].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$239'.
+     1/1: $0\bank[26].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$236'.
+     1/1: $0\bank[25].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$233'.
+     1/1: $0\bank[24].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$230'.
+     1/1: $0\bank[23].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$227'.
+     1/1: $0\bank[22].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$224'.
+     1/1: $0\bank[21].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$221'.
+     1/1: $0\bank[20].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$218'.
+     1/1: $0\bank[19].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$215'.
+     1/1: $0\bank[18].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$212'.
+     1/1: $0\bank[17].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$209'.
+     1/1: $0\bank[16].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$206'.
+     1/1: $0\bank[15].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$203'.
+     1/1: $0\bank[14].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$200'.
+     1/1: $0\bank[13].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$197'.
+     1/1: $0\bank[12].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$194'.
+     1/1: $0\bank[11].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$191'.
+     1/1: $0\bank[10].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$188'.
+     1/1: $0\bank[9].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$185'.
+     1/1: $0\bank[8].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$182'.
+     1/1: $0\bank[7].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$179'.
+     1/1: $0\bank[6].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$176'.
+     1/1: $0\bank[5].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$173'.
+     1/1: $0\bank[4].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$170'.
+     1/1: $0\bank[3].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$167'.
+     1/1: $0\bank[2].value[31:0]
+Creating decoders for process `\regfile.$proc$rtl/state.v:14$164'.
+     1/1: $0\bank[1].value[31:0]
+Creating decoders for process `\program_counter.$proc$rtl/state.v:2$161'.
+     1/1: $0\q[31:0]
+Creating decoders for process `\alu.$proc$rtl/execute.v:3$38'.
+     1/1: $1\y[31:0]
+Creating decoders for process `\immediate.$proc$rtl/decode.v:31$19'.
+     1/1: $1\imm[31:0]
+Creating decoders for process `\decoder.$proc$rtl/decode.v:4$12'.
+     1/8: $8\op[4:0]
+     2/8: $7\op[4:0]
+     3/8: $6\op[4:0]
+     4/8: $5\op[4:0]
+     5/8: $4\op[4:0]
+     6/8: $3\op[4:0]
+     7/8: $2\op[4:0]
+     8/8: $1\op[4:0]
+
+8.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\regfile.$mem2reg_rd$\regs$rtl/state.v:20$163_DATA' from process `\regfile.$proc$rtl/state.v:0$261'.
+No latch inferred for signal `\regfile.$mem2reg_rd$\regs$rtl/state.v:19$162_DATA' from process `\regfile.$proc$rtl/state.v:0$258'.
+No latch inferred for signal `\regfile.\regs[0]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[1]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[2]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[3]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[4]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[5]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[6]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[7]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[8]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[9]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[10]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[11]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[12]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[13]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[14]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[15]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[16]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[17]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[18]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[19]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[20]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[21]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[22]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[23]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[24]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[25]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[26]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[27]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[28]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[29]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[30]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\regfile.\regs[31]' from process `\regfile.$proc$rtl/state.v:0$257'.
+No latch inferred for signal `\alu.\y' from process `\alu.$proc$rtl/execute.v:3$38'.
+No latch inferred for signal `\immediate.\imm' from process `\immediate.$proc$rtl/decode.v:31$19'.
+No latch inferred for signal `\decoder.\op' from process `\decoder.$proc$rtl/decode.v:4$12'.
+
+8.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\regfile.\bank[31].value' using process `\regfile.$proc$rtl/state.v:14$254'.
+  created $dff cell `$procdff$607' with positive edge clock.
+Creating register for signal `\regfile.\bank[30].value' using process `\regfile.$proc$rtl/state.v:14$251'.
+  created $dff cell `$procdff$608' with positive edge clock.
+Creating register for signal `\regfile.\bank[29].value' using process `\regfile.$proc$rtl/state.v:14$248'.
+  created $dff cell `$procdff$609' with positive edge clock.
+Creating register for signal `\regfile.\bank[28].value' using process `\regfile.$proc$rtl/state.v:14$245'.
+  created $dff cell `$procdff$610' with positive edge clock.
+Creating register for signal `\regfile.\bank[27].value' using process `\regfile.$proc$rtl/state.v:14$242'.
+  created $dff cell `$procdff$611' with positive edge clock.
+Creating register for signal `\regfile.\bank[26].value' using process `\regfile.$proc$rtl/state.v:14$239'.
+  created $dff cell `$procdff$612' with positive edge clock.
+Creating register for signal `\regfile.\bank[25].value' using process `\regfile.$proc$rtl/state.v:14$236'.
+  created $dff cell `$procdff$613' with positive edge clock.
+Creating register for signal `\regfile.\bank[24].value' using process `\regfile.$proc$rtl/state.v:14$233'.
+  created $dff cell `$procdff$614' with positive edge clock.
+Creating register for signal `\regfile.\bank[23].value' using process `\regfile.$proc$rtl/state.v:14$230'.
+  created $dff cell `$procdff$615' with positive edge clock.
+Creating register for signal `\regfile.\bank[22].value' using process `\regfile.$proc$rtl/state.v:14$227'.
+  created $dff cell `$procdff$616' with positive edge clock.
+Creating register for signal `\regfile.\bank[21].value' using process `\regfile.$proc$rtl/state.v:14$224'.
+  created $dff cell `$procdff$617' with positive edge clock.
+Creating register for signal `\regfile.\bank[20].value' using process `\regfile.$proc$rtl/state.v:14$221'.
+  created $dff cell `$procdff$618' with positive edge clock.
+Creating register for signal `\regfile.\bank[19].value' using process `\regfile.$proc$rtl/state.v:14$218'.
+  created $dff cell `$procdff$619' with positive edge clock.
+Creating register for signal `\regfile.\bank[18].value' using process `\regfile.$proc$rtl/state.v:14$215'.
+  created $dff cell `$procdff$620' with positive edge clock.
+Creating register for signal `\regfile.\bank[17].value' using process `\regfile.$proc$rtl/state.v:14$212'.
+  created $dff cell `$procdff$621' with positive edge clock.
+Creating register for signal `\regfile.\bank[16].value' using process `\regfile.$proc$rtl/state.v:14$209'.
+  created $dff cell `$procdff$622' with positive edge clock.
+Creating register for signal `\regfile.\bank[15].value' using process `\regfile.$proc$rtl/state.v:14$206'.
+  created $dff cell `$procdff$623' with positive edge clock.
+Creating register for signal `\regfile.\bank[14].value' using process `\regfile.$proc$rtl/state.v:14$203'.
+  created $dff cell `$procdff$624' with positive edge clock.
+Creating register for signal `\regfile.\bank[13].value' using process `\regfile.$proc$rtl/state.v:14$200'.
+  created $dff cell `$procdff$625' with positive edge clock.
+Creating register for signal `\regfile.\bank[12].value' using process `\regfile.$proc$rtl/state.v:14$197'.
+  created $dff cell `$procdff$626' with positive edge clock.
+Creating register for signal `\regfile.\bank[11].value' using process `\regfile.$proc$rtl/state.v:14$194'.
+  created $dff cell `$procdff$627' with positive edge clock.
+Creating register for signal `\regfile.\bank[10].value' using process `\regfile.$proc$rtl/state.v:14$191'.
+  created $dff cell `$procdff$628' with positive edge clock.
+Creating register for signal `\regfile.\bank[9].value' using process `\regfile.$proc$rtl/state.v:14$188'.
+  created $dff cell `$procdff$629' with positive edge clock.
+Creating register for signal `\regfile.\bank[8].value' using process `\regfile.$proc$rtl/state.v:14$185'.
+  created $dff cell `$procdff$630' with positive edge clock.
+Creating register for signal `\regfile.\bank[7].value' using process `\regfile.$proc$rtl/state.v:14$182'.
+  created $dff cell `$procdff$631' with positive edge clock.
+Creating register for signal `\regfile.\bank[6].value' using process `\regfile.$proc$rtl/state.v:14$179'.
+  created $dff cell `$procdff$632' with positive edge clock.
+Creating register for signal `\regfile.\bank[5].value' using process `\regfile.$proc$rtl/state.v:14$176'.
+  created $dff cell `$procdff$633' with positive edge clock.
+Creating register for signal `\regfile.\bank[4].value' using process `\regfile.$proc$rtl/state.v:14$173'.
+  created $dff cell `$procdff$634' with positive edge clock.
+Creating register for signal `\regfile.\bank[3].value' using process `\regfile.$proc$rtl/state.v:14$170'.
+  created $dff cell `$procdff$635' with positive edge clock.
+Creating register for signal `\regfile.\bank[2].value' using process `\regfile.$proc$rtl/state.v:14$167'.
+  created $dff cell `$procdff$636' with positive edge clock.
+Creating register for signal `\regfile.\bank[1].value' using process `\regfile.$proc$rtl/state.v:14$164'.
+  created $dff cell `$procdff$637' with positive edge clock.
+Creating register for signal `\program_counter.\q' using process `\program_counter.$proc$rtl/state.v:2$161'.
+  created $dff cell `$procdff$638' with positive edge clock.
+
+8.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\regfile.$proc$rtl/state.v:0$261'.
+Removing empty process `regfile.$proc$rtl/state.v:0$261'.
+Found and cleaned up 1 empty switch in `\regfile.$proc$rtl/state.v:0$258'.
+Removing empty process `regfile.$proc$rtl/state.v:0$258'.
+Removing empty process `regfile.$proc$rtl/state.v:0$257'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$254'.
+Removing empty process `regfile.$proc$rtl/state.v:14$254'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$251'.
+Removing empty process `regfile.$proc$rtl/state.v:14$251'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$248'.
+Removing empty process `regfile.$proc$rtl/state.v:14$248'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$245'.
+Removing empty process `regfile.$proc$rtl/state.v:14$245'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$242'.
+Removing empty process `regfile.$proc$rtl/state.v:14$242'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$239'.
+Removing empty process `regfile.$proc$rtl/state.v:14$239'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$236'.
+Removing empty process `regfile.$proc$rtl/state.v:14$236'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$233'.
+Removing empty process `regfile.$proc$rtl/state.v:14$233'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$230'.
+Removing empty process `regfile.$proc$rtl/state.v:14$230'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$227'.
+Removing empty process `regfile.$proc$rtl/state.v:14$227'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$224'.
+Removing empty process `regfile.$proc$rtl/state.v:14$224'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$221'.
+Removing empty process `regfile.$proc$rtl/state.v:14$221'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$218'.
+Removing empty process `regfile.$proc$rtl/state.v:14$218'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$215'.
+Removing empty process `regfile.$proc$rtl/state.v:14$215'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$212'.
+Removing empty process `regfile.$proc$rtl/state.v:14$212'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$209'.
+Removing empty process `regfile.$proc$rtl/state.v:14$209'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$206'.
+Removing empty process `regfile.$proc$rtl/state.v:14$206'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$203'.
+Removing empty process `regfile.$proc$rtl/state.v:14$203'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$200'.
+Removing empty process `regfile.$proc$rtl/state.v:14$200'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$197'.
+Removing empty process `regfile.$proc$rtl/state.v:14$197'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$194'.
+Removing empty process `regfile.$proc$rtl/state.v:14$194'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$191'.
+Removing empty process `regfile.$proc$rtl/state.v:14$191'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$188'.
+Removing empty process `regfile.$proc$rtl/state.v:14$188'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$185'.
+Removing empty process `regfile.$proc$rtl/state.v:14$185'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$182'.
+Removing empty process `regfile.$proc$rtl/state.v:14$182'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$179'.
+Removing empty process `regfile.$proc$rtl/state.v:14$179'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$176'.
+Removing empty process `regfile.$proc$rtl/state.v:14$176'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$173'.
+Removing empty process `regfile.$proc$rtl/state.v:14$173'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$170'.
+Removing empty process `regfile.$proc$rtl/state.v:14$170'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$167'.
+Removing empty process `regfile.$proc$rtl/state.v:14$167'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$rtl/state.v:14$164'.
+Removing empty process `regfile.$proc$rtl/state.v:14$164'.
+Found and cleaned up 2 empty switches in `\program_counter.$proc$rtl/state.v:2$161'.
+Removing empty process `program_counter.$proc$rtl/state.v:2$161'.
+Found and cleaned up 1 empty switch in `\alu.$proc$rtl/execute.v:3$38'.
+Removing empty process `alu.$proc$rtl/execute.v:3$38'.
+Found and cleaned up 1 empty switch in `\immediate.$proc$rtl/decode.v:31$19'.
+Removing empty process `immediate.$proc$rtl/decode.v:31$19'.
+Found and cleaned up 8 empty switches in `\decoder.$proc$rtl/decode.v:4$12'.
+Removing empty process `decoder.$proc$rtl/decode.v:4$12'.
+Cleaned up 76 empty switches.
+
+8.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module regfile.
+<suppressed ~2 debug messages>
+Optimizing module program_counter.
+Optimizing module execute.
+Optimizing module branch_unit.
+<suppressed ~1 debug messages>
+Optimizing module alu.
+Optimizing module control.
+Optimizing module immediate.
+Optimizing module decoder.
+<suppressed ~4 debug messages>
+Optimizing module core.
+<suppressed ~1 debug messages>
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module regfile.
+Optimizing module program_counter.
+Optimizing module execute.
+Optimizing module branch_unit.
+Optimizing module alu.
+Optimizing module control.
+Optimizing module immediate.
+Optimizing module decoder.
+Optimizing module core.
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\program_counter'.
+Finding identical cells in module `\execute'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\branch_unit'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\control'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\immediate'.
+Finding identical cells in module `\decoder'.
+<suppressed ~30 debug messages>
+Finding identical cells in module `\core'.
+<suppressed ~6 debug messages>
+Removed a total of 15 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \program_counter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \execute..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \branch_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \control..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \immediate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$575.
+    dead port 2/2 on $mux $procmux$563.
+    dead port 2/2 on $mux $procmux$552.
+    dead port 2/2 on $mux $procmux$542.
+    dead port 2/2 on $mux $procmux$533.
+    dead port 1/2 on $mux $procmux$531.
+    dead port 2/2 on $mux $procmux$521.
+    dead port 2/2 on $mux $procmux$595.
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 8 multiplexer ports.
+<suppressed ~42 debug messages>
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \program_counter.
+  Optimizing cells in module \execute.
+  Optimizing cells in module \branch_unit.
+  Optimizing cells in module \alu.
+  Optimizing cells in module \control.
+  Optimizing cells in module \immediate.
+  Optimizing cells in module \decoder.
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\program_counter'.
+Finding identical cells in module `\execute'.
+Finding identical cells in module `\branch_unit'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\control'.
+Finding identical cells in module `\immediate'.
+Finding identical cells in module `\decoder'.
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$607 ($dff) from module regfile (D = $procmux$342_Y, Q = \bank[31].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$639 ($sdff) from module regfile (D = \wd, Q = \bank[31].value).
+Adding SRST signal on $procdff$608 ($dff) from module regfile (D = $procmux$347_Y, Q = \bank[30].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$641 ($sdff) from module regfile (D = \wd, Q = \bank[30].value).
+Adding SRST signal on $procdff$609 ($dff) from module regfile (D = $procmux$352_Y, Q = \bank[29].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$643 ($sdff) from module regfile (D = \wd, Q = \bank[29].value).
+Adding SRST signal on $procdff$610 ($dff) from module regfile (D = $procmux$357_Y, Q = \bank[28].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$645 ($sdff) from module regfile (D = \wd, Q = \bank[28].value).
+Adding SRST signal on $procdff$611 ($dff) from module regfile (D = $procmux$362_Y, Q = \bank[27].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$647 ($sdff) from module regfile (D = \wd, Q = \bank[27].value).
+Adding SRST signal on $procdff$612 ($dff) from module regfile (D = $procmux$367_Y, Q = \bank[26].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$649 ($sdff) from module regfile (D = \wd, Q = \bank[26].value).
+Adding SRST signal on $procdff$613 ($dff) from module regfile (D = $procmux$372_Y, Q = \bank[25].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$651 ($sdff) from module regfile (D = \wd, Q = \bank[25].value).
+Adding SRST signal on $procdff$614 ($dff) from module regfile (D = $procmux$377_Y, Q = \bank[24].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$653 ($sdff) from module regfile (D = \wd, Q = \bank[24].value).
+Adding SRST signal on $procdff$615 ($dff) from module regfile (D = $procmux$382_Y, Q = \bank[23].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$655 ($sdff) from module regfile (D = \wd, Q = \bank[23].value).
+Adding SRST signal on $procdff$616 ($dff) from module regfile (D = $procmux$387_Y, Q = \bank[22].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$657 ($sdff) from module regfile (D = \wd, Q = \bank[22].value).
+Adding SRST signal on $procdff$617 ($dff) from module regfile (D = $procmux$392_Y, Q = \bank[21].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$659 ($sdff) from module regfile (D = \wd, Q = \bank[21].value).
+Adding SRST signal on $procdff$618 ($dff) from module regfile (D = $procmux$397_Y, Q = \bank[20].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$661 ($sdff) from module regfile (D = \wd, Q = \bank[20].value).
+Adding SRST signal on $procdff$619 ($dff) from module regfile (D = $procmux$402_Y, Q = \bank[19].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$663 ($sdff) from module regfile (D = \wd, Q = \bank[19].value).
+Adding SRST signal on $procdff$620 ($dff) from module regfile (D = $procmux$407_Y, Q = \bank[18].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$665 ($sdff) from module regfile (D = \wd, Q = \bank[18].value).
+Adding SRST signal on $procdff$621 ($dff) from module regfile (D = $procmux$412_Y, Q = \bank[17].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$667 ($sdff) from module regfile (D = \wd, Q = \bank[17].value).
+Adding SRST signal on $procdff$622 ($dff) from module regfile (D = $procmux$417_Y, Q = \bank[16].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$669 ($sdff) from module regfile (D = \wd, Q = \bank[16].value).
+Adding SRST signal on $procdff$623 ($dff) from module regfile (D = $procmux$422_Y, Q = \bank[15].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$671 ($sdff) from module regfile (D = \wd, Q = \bank[15].value).
+Adding SRST signal on $procdff$624 ($dff) from module regfile (D = $procmux$427_Y, Q = \bank[14].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$673 ($sdff) from module regfile (D = \wd, Q = \bank[14].value).
+Adding SRST signal on $procdff$625 ($dff) from module regfile (D = $procmux$432_Y, Q = \bank[13].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$675 ($sdff) from module regfile (D = \wd, Q = \bank[13].value).
+Adding SRST signal on $procdff$626 ($dff) from module regfile (D = $procmux$437_Y, Q = \bank[12].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$677 ($sdff) from module regfile (D = \wd, Q = \bank[12].value).
+Adding SRST signal on $procdff$627 ($dff) from module regfile (D = $procmux$442_Y, Q = \bank[11].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$679 ($sdff) from module regfile (D = \wd, Q = \bank[11].value).
+Adding SRST signal on $procdff$628 ($dff) from module regfile (D = $procmux$447_Y, Q = \bank[10].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$681 ($sdff) from module regfile (D = \wd, Q = \bank[10].value).
+Adding SRST signal on $procdff$629 ($dff) from module regfile (D = $procmux$452_Y, Q = \bank[9].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$683 ($sdff) from module regfile (D = \wd, Q = \bank[9].value).
+Adding SRST signal on $procdff$630 ($dff) from module regfile (D = $procmux$457_Y, Q = \bank[8].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$685 ($sdff) from module regfile (D = \wd, Q = \bank[8].value).
+Adding SRST signal on $procdff$631 ($dff) from module regfile (D = $procmux$462_Y, Q = \bank[7].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$687 ($sdff) from module regfile (D = \wd, Q = \bank[7].value).
+Adding SRST signal on $procdff$632 ($dff) from module regfile (D = $procmux$467_Y, Q = \bank[6].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$689 ($sdff) from module regfile (D = \wd, Q = \bank[6].value).
+Adding SRST signal on $procdff$633 ($dff) from module regfile (D = $procmux$472_Y, Q = \bank[5].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$691 ($sdff) from module regfile (D = \wd, Q = \bank[5].value).
+Adding SRST signal on $procdff$634 ($dff) from module regfile (D = $procmux$477_Y, Q = \bank[4].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$693 ($sdff) from module regfile (D = \wd, Q = \bank[4].value).
+Adding SRST signal on $procdff$635 ($dff) from module regfile (D = $procmux$482_Y, Q = \bank[3].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$695 ($sdff) from module regfile (D = \wd, Q = \bank[3].value).
+Adding SRST signal on $procdff$636 ($dff) from module regfile (D = $procmux$487_Y, Q = \bank[2].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$697 ($sdff) from module regfile (D = \wd, Q = \bank[2].value).
+Adding SRST signal on $procdff$637 ($dff) from module regfile (D = $procmux$492_Y, Q = \bank[1].value, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$699 ($sdff) from module regfile (D = \wd, Q = \bank[1].value).
+Adding SRST signal on $procdff$638 ($dff) from module program_counter (D = $procmux$497_Y, Q = \q, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$701 ($sdff) from module program_counter (D = \d, Q = \q).
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \program_counter..
+Finding unused cells or wires in module \execute..
+Finding unused cells or wires in module \branch_unit..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \control..
+Finding unused cells or wires in module \immediate..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module \core..
+Removed 64 unused cells and 264 unused wires.
+<suppressed ~73 debug messages>
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module branch_unit.
+Optimizing module control.
+Optimizing module core.
+Optimizing module decoder.
+Optimizing module execute.
+Optimizing module immediate.
+Optimizing module program_counter.
+Optimizing module regfile.
+
+9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \branch_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \control..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \execute..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \immediate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \program_counter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu.
+  Optimizing cells in module \branch_unit.
+  Optimizing cells in module \control.
+  Optimizing cells in module \core.
+  Optimizing cells in module \decoder.
+  Optimizing cells in module \execute.
+  Optimizing cells in module \immediate.
+  Optimizing cells in module \program_counter.
+  Optimizing cells in module \regfile.
+Performed a total of 0 changes.
+
+9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\branch_unit'.
+Finding identical cells in module `\control'.
+Finding identical cells in module `\core'.
+Finding identical cells in module `\decoder'.
+Finding identical cells in module `\execute'.
+Finding identical cells in module `\immediate'.
+Finding identical cells in module `\program_counter'.
+Finding identical cells in module `\regfile'.
+Removed a total of 0 cells.
+
+9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \branch_unit..
+Finding unused cells or wires in module \control..
+Finding unused cells or wires in module \core..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module \execute..
+Finding unused cells or wires in module \immediate..
+Finding unused cells or wires in module \program_counter..
+Finding unused cells or wires in module \regfile..
+
+9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module branch_unit.
+Optimizing module control.
+Optimizing module core.
+Optimizing module decoder.
+Optimizing module execute.
+Optimizing module immediate.
+Optimizing module program_counter.
+Optimizing module regfile.
+
+9.16. Finished OPT passes. (There is nothing left to do.)
+
+10. Executing CHECK pass (checking for obvious problems).
+Checking module alu...
+Checking module branch_unit...
+Checking module control...
+Checking module core...
+Checking module decoder...
+Checking module execute...
+Checking module immediate...
+Checking module program_counter...
+Checking module regfile...
+Found and reported 0 problems.
+
+11. Generating Graphviz representation of design.
+Writing dot description to `docs/core.dot'.
+Dumping module core to page 1.
+
+12. Executing SYNTH pass.
+
+12.1. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1.1. Analyzing design hierarchy..
+Top module:  \core
+Used module:     \program_counter
+Used module:     \control
+Used module:     \decoder
+Used module:     \execute
+Used module:         \alu
+Used module:         \branch_unit
+Used module:     \immediate
+Used module:     \regfile
+
+12.1.2. Analyzing design hierarchy..
+Top module:  \core
+Used module:     \program_counter
+Used module:     \control
+Used module:     \decoder
+Used module:     \execute
+Used module:         \alu
+Used module:         \branch_unit
+Used module:     \immediate
+Used module:     \regfile
+Removed 0 unused modules.
+
+12.2. Executing PROC pass (convert processes to netlists).
+
+12.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+12.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+12.2.4. Executing PROC_INIT pass (extract init attributes).
+
+12.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+12.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+12.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+12.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+12.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+12.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+12.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module branch_unit.
+Optimizing module control.
+Optimizing module core.
+Optimizing module decoder.
+Optimizing module execute.
+Optimizing module immediate.
+Optimizing module program_counter.
+Optimizing module regfile.
+
+12.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module alu.
+Deleting now unused module branch_unit.
+Deleting now unused module control.
+Deleting now unused module decoder.
+Deleting now unused module execute.
+Deleting now unused module immediate.
+Deleting now unused module program_counter.
+Deleting now unused module regfile.
+<suppressed ~8 debug messages>
+
+12.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+<suppressed ~1 debug messages>
+
+12.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 8 unused cells and 10 unused wires.
+<suppressed ~11 debug messages>
+
+12.6. Executing CHECK pass (checking for obvious problems).
+Checking module core...
+Found and reported 0 problems.
+
+12.7. Executing OPT pass (performing simple optimizations).
+
+12.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+12.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+12.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+12.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+12.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+12.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 0 unused cells and 12 unused wires.
+<suppressed ~1 debug messages>
+
+12.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+12.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+12.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+12.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+12.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+12.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+12.7.16. Finished OPT passes. (There is nothing left to do.)
+
+12.8. Executing FSM pass (extract and optimize FSM).
+
+12.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+12.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+12.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+12.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+12.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+12.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+12.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+12.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+12.9. Executing OPT pass (performing simple optimizations).
+
+12.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+12.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+12.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+12.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+12.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+12.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+12.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+12.9.9. Finished OPT passes. (There is nothing left to do.)
+
+12.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$207 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$204 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$201 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$198 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$195 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$192 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$189 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$186 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$183 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$180 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$177 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$174 ($eq).
+Removed top 3 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$171 ($eq).
+Removed top 3 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$168 ($eq).
+Removed top 4 bits (of 5) from port B of cell core.$flatten\rf.$eq$rtl/state.v:16$165 ($eq).
+Removed top 1 bits (of 32) from mux cell core.$flatten\extend_imm.$procmux$512 ($pmux).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$293_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$294_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$295_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$296_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$297_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$298_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$299_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$300_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\rf.$procmux$301_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\rf.$procmux$302_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\rf.$procmux$303_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\rf.$procmux$304_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell core.$flatten\rf.$procmux$305_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell core.$flatten\rf.$procmux$306_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell core.$flatten\rf.$procmux$307_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$326_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$327_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$328_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$329_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$330_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$331_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$332_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\rf.$procmux$333_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\rf.$procmux$334_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\rf.$procmux$335_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\rf.$procmux$336_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\rf.$procmux$337_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell core.$flatten\rf.$procmux$338_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell core.$flatten\rf.$procmux$339_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell core.$flatten\rf.$procmux$340_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell core.$flatten\ex.\arithmetic.$procmux$510_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell core.$flatten\ex.\arithmetic.$procmux$509_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell core.$flatten\ex.\arithmetic.$procmux$508_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\ex.\arithmetic.$procmux$507_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\ex.\arithmetic.$procmux$506_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\ex.\arithmetic.$procmux$505_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\ex.\arithmetic.$procmux$504_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\ex.\flow.$eq$rtl/execute.v:21$54 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\ex.\flow.$eq$rtl/execute.v:21$50 ($eq).
+Removed top 29 bits (of 32) from port B of cell core.$flatten\ex.$add$rtl/execute.v:32$72 ($add).
+Removed top 2 bits (of 5) from port B of cell core.$flatten\ex.$le$rtl/execute.v:29$63 ($le).
+Removed top 1 bits (of 3) from port B of cell core.$flatten\decode.$eq$rtl/decode.v:20$15 ($eq).
+Removed top 2 bits (of 3) from port B of cell core.$flatten\decode.$eq$rtl/decode.v:21$17 ($eq).
+Removed top 8 bits (of 10) from port B of cell core.$flatten\decode.$procmux$587_CMP0 ($eq).
+Removed top 7 bits (of 10) from port B of cell core.$flatten\decode.$procmux$588_CMP0 ($eq).
+Removed top 9 bits (of 10) from port B of cell core.$flatten\decode.$procmux$589_CMP0 ($eq).
+Removed top 7 bits (of 10) from port B of cell core.$flatten\decode.$procmux$590_CMP0 ($eq).
+Removed top 7 bits (of 10) from port B of cell core.$flatten\decode.$procmux$591_CMP0 ($eq).
+Removed top 7 bits (of 10) from port B of cell core.$flatten\decode.$procmux$592_CMP0 ($eq).
+Removed top 1 bits (of 10) from port B of cell core.$flatten\decode.$procmux$593_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell core.$flatten\decode.$procmux$601_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell core.$flatten\decode.$procmux$603_CMP0 ($eq).
+Removed top 5 bits (of 7) from port B of cell core.$flatten\decode.$procmux$604_CMP0 ($eq).
+Removed top 2 bits (of 7) from port B of cell core.$flatten\decode.$procmux$605_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell core.$flatten\decode.$procmux$606_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\ctrl.$eq$rtl/decode.v:44$20 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\ctrl.$eq$rtl/decode.v:45$21 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\ctrl.$eq$rtl/decode.v:46$23 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\ctrl.$eq$rtl/decode.v:46$25 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\ctrl.$eq$rtl/decode.v:47$30 ($eq).
+Removed top 1 bits (of 5) from port B of cell core.$flatten\ctrl.$le$rtl/decode.v:46$22 ($le).
+
+12.11. Executing PEEPOPT pass (run peephole optimizers).
+
+12.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+12.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module core:
+  creating $macc model for $flatten\ex.$add$rtl/execute.v:32$72 ($add).
+  creating $macc model for $flatten\ex.\arithmetic.$add$rtl/execute.v:12$46 ($add).
+  creating $macc model for $flatten\ex.\arithmetic.$sub$rtl/execute.v:5$39 ($sub).
+  creating $macc model for $flatten\ex.\flow.$add$rtl/execute.v:22$59 ($add).
+  creating $macc model for $flatten\ex.\flow.$add$rtl/execute.v:22$61 ($add).
+  creating $alu model for $macc $flatten\ex.\flow.$add$rtl/execute.v:22$61.
+  creating $alu model for $macc $flatten\ex.\flow.$add$rtl/execute.v:22$59.
+  creating $alu model for $macc $flatten\ex.\arithmetic.$sub$rtl/execute.v:5$39.
+  creating $alu model for $macc $flatten\ex.\arithmetic.$add$rtl/execute.v:12$46.
+  creating $alu model for $macc $flatten\ex.$add$rtl/execute.v:32$72.
+  creating $alu model for $flatten\ctrl.$le$rtl/decode.v:46$22 ($le): new $alu
+  creating $alu model for $flatten\ex.$le$rtl/execute.v:29$63 ($le): new $alu
+  creating $alu model for $flatten\ex.\arithmetic.$lt$rtl/execute.v:11$45 ($lt): new $alu
+  creating $alu model for $flatten\ctrl.$eq$rtl/decode.v:44$20 ($eq): merged with $flatten\ctrl.$le$rtl/decode.v:46$22.
+  creating $alu model for $flatten\ex.\arithmetic.$procmux$504_CMP0 ($eq): merged with $flatten\ex.$le$rtl/execute.v:29$63.
+  creating $alu cell for $flatten\ex.$le$rtl/execute.v:29$63, $flatten\ex.\arithmetic.$procmux$504_CMP0: $auto$alumacc.cc:495:replace_alu$714
+  creating $alu cell for $flatten\ctrl.$le$rtl/decode.v:46$22, $flatten\ctrl.$eq$rtl/decode.v:44$20: $auto$alumacc.cc:495:replace_alu$723
+  creating $alu cell for $flatten\ex.$add$rtl/execute.v:32$72: $auto$alumacc.cc:495:replace_alu$732
+  creating $alu cell for $flatten\ex.\arithmetic.$lt$rtl/execute.v:11$45: $auto$alumacc.cc:495:replace_alu$735
+  creating $alu cell for $flatten\ex.\arithmetic.$add$rtl/execute.v:12$46: $auto$alumacc.cc:495:replace_alu$742
+  creating $alu cell for $flatten\ex.\arithmetic.$sub$rtl/execute.v:5$39: $auto$alumacc.cc:495:replace_alu$745
+  creating $alu cell for $flatten\ex.\flow.$add$rtl/execute.v:22$59: $auto$alumacc.cc:495:replace_alu$748
+  creating $alu cell for $flatten\ex.\flow.$add$rtl/execute.v:22$61: $auto$alumacc.cc:495:replace_alu$751
+  created 8 $alu and 0 $macc cells.
+
+12.14. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module core that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\ex.\arithmetic.$shr$rtl/execute.v:10$44 ($shr):
+    Found 1 activation_patterns using ctrl signal $flatten\ex.\arithmetic.$procmux$505_CMP.
+    No candidates found.
+  Analyzing resource sharing options for $flatten\ex.\arithmetic.$shl$rtl/execute.v:9$43 ($shl):
+    Found 1 activation_patterns using ctrl signal $flatten\ex.\arithmetic.$procmux$506_CMP.
+    No candidates found.
+
+12.15. Executing OPT pass (performing simple optimizations).
+
+12.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+12.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+12.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+12.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+12.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+12.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+12.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+12.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+12.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+12.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+12.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+12.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+12.15.16. Finished OPT passes. (There is nothing left to do.)
+
+12.16. Executing MEMORY pass.
+
+12.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+12.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+12.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+12.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+12.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+12.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+12.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+12.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+12.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+12.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+12.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+12.18. Executing OPT pass (performing simple optimizations).
+
+12.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+<suppressed ~3 debug messages>
+
+12.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+12.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 2 unused cells and 2 unused wires.
+<suppressed ~3 debug messages>
+
+12.18.5. Finished fast OPT passes.
+
+12.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+12.20. Executing OPT pass (performing simple optimizations).
+
+12.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+12.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+12.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+12.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+    Consolidated identical input bits for $mux cell $flatten\decode.$procmux$519:
+      Old ports: A=5'10000, B=5'01111, Y=$flatten\decode.$8\op[4:0]
+      New ports: A=2'10, B=2'01, Y={ $flatten\decode.$8\op[4:0] [4] $flatten\decode.$8\op[4:0] [0] }
+      New connections: $flatten\decode.$8\op[4:0] [3:1] = { $flatten\decode.$8\op[4:0] [0] $flatten\decode.$8\op[4:0] [0] $flatten\decode.$8\op[4:0] [0] }
+    Consolidated identical input bits for $mux cell $flatten\decode.$procmux$528:
+      Old ports: A=5'10000, B=5'01100, Y=$flatten\decode.$7\op[4:0]
+      New ports: A=2'10, B=2'01, Y={ $flatten\decode.$7\op[4:0] [4] $flatten\decode.$7\op[4:0] [2] }
+      New connections: { $flatten\decode.$7\op[4:0] [3] $flatten\decode.$7\op[4:0] [1:0] } = { $flatten\decode.$7\op[4:0] [2] 2'00 }
+    Consolidated identical input bits for $mux cell $flatten\decode.$procmux$550:
+      Old ports: A=5'10000, B=5'01010, Y=$flatten\decode.$5\op[4:0]
+      New ports: A=2'10, B=2'01, Y={ $flatten\decode.$5\op[4:0] [4] $flatten\decode.$5\op[4:0] [1] }
+      New connections: { $flatten\decode.$5\op[4:0] [3:2] $flatten\decode.$5\op[4:0] [0] } = { $flatten\decode.$5\op[4:0] [1] 2'00 }
+    Consolidated identical input bits for $mux cell $flatten\decode.$procmux$561:
+      Old ports: A=5'10000, B=5'01001, Y=$flatten\decode.$4\op[4:0]
+      New ports: A=2'10, B=2'01, Y={ $flatten\decode.$4\op[4:0] [4] $flatten\decode.$4\op[4:0] [0] }
+      New connections: $flatten\decode.$4\op[4:0] [3:1] = { $flatten\decode.$4\op[4:0] [0] 2'00 }
+    Consolidated identical input bits for $mux cell $flatten\decode.$procmux$573:
+      Old ports: A=5'10000, B=5'01000, Y=$flatten\decode.$3\op[4:0]
+      New ports: A=2'10, B=2'01, Y=$flatten\decode.$3\op[4:0] [4:3]
+      New connections: $flatten\decode.$3\op[4:0] [2:0] = 3'000
+    Consolidated identical input bits for $pmux cell $flatten\decode.$procmux$586:
+      Old ports: A=5'10000, B=40'0000000001000100001100100001010011000111, Y=$flatten\decode.$2\op[4:0]
+      New ports: A=4'1000, B=19088743, Y={ $flatten\decode.$2\op[4:0] [4] $flatten\decode.$2\op[4:0] [2:0] }
+      New connections: $flatten\decode.$2\op[4:0] [3] = 1'0
+  Optimizing cells in module \core.
+    Consolidated identical input bits for $mux cell $flatten\decode.$procmux$540:
+      Old ports: A=$flatten\decode.$7\op[4:0], B=5'01011, Y=$flatten\decode.$6\op[4:0]
+      New ports: A={ $flatten\decode.$7\op[4:0] [4] $flatten\decode.$7\op[4:0] [2] $flatten\decode.$7\op[4:0] [2] 1'0 }, B=4'0101, Y={ $flatten\decode.$6\op[4:0] [4:2] $flatten\decode.$6\op[4:0] [0] }
+      New connections: $flatten\decode.$6\op[4:0] [1] = $flatten\decode.$6\op[4:0] [0]
+  Optimizing cells in module \core.
+Performed a total of 7 changes.
+
+12.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+12.20.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $pmux $flatten\ex.\arithmetic.$procmux$503 in front of them:
+        $auto$alumacc.cc:495:replace_alu$745
+        $auto$alumacc.cc:495:replace_alu$742
+
+12.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+12.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+12.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+12.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+    New ctrl vector for $pmux cell $flatten\ex.\arithmetic.$procmux$503: { $flatten\ex.\arithmetic.$procmux$509_CMP $flatten\ex.\arithmetic.$procmux$508_CMP $flatten\ex.\arithmetic.$procmux$507_CMP $flatten\ex.\arithmetic.$procmux$506_CMP $flatten\ex.\arithmetic.$procmux$505_CMP $auto$rtlil.cc:2782:ReduceAnd$720 }
+  Optimizing cells in module \core.
+Performed a total of 1 changes.
+
+12.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+12.20.14. Executing OPT_SHARE pass.
+
+12.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+12.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+12.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+12.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+12.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+12.20.22. Executing OPT_SHARE pass.
+
+12.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+12.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+12.20.26. Finished OPT passes. (There is nothing left to do.)
+
+12.21. Executing TECHMAP pass (map to technology primitives).
+
+12.21.1. Executing Verilog-2005 frontend: /workspace/scratch/5405c1c655e2/deps/usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/workspace/scratch/5405c1c655e2/deps/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+12.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $sdffe.
+Using template $paramod$c83925f608704c3fa34790ddcfce9302bdcd7533\_90_pmux for cells of type $pmux.
+Using template $paramod$0ae36a7056fbae1b1191049d3533163e46c0843a\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$b6ec48645094baeb70d6b93add0cdbbe7498ad3c\_90_pmux for cells of type $pmux.
+Using template $paramod$f587f97d3019cb6509bb9d96ec321cde2ec5fd64\_90_pmux for cells of type $pmux.
+Using template $paramod$8b1a36ab2238111d2a0f4cb4ef2e14f2a55fc1f9\_90_alu for cells of type $alu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod$constmap:4621fcf06a436d1e2a4080e2ed9866a7d07a6e07$paramod$feecc7a0dbd012970970f2858f15e786e251f677\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$constmap:4621fcf06a436d1e2a4080e2ed9866a7d07a6e07$paramod$335cfd09f1afa8139c4aafcbbe5f361887b79c5e\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$dad13a281fa6a9ffd6dd427a87dc9a952e80e9ea\_90_alu for cells of type $alu.
+Using template $paramod$c96def1cdcef2eee3c62e5dfb7ba2dd09c9f74dd\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$2653f68ddb8eab7b1907b4a20767b72a824a7a36\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$44a13d10af618e7fbe7b9aad2f6151ffcee1e2fa\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod$c6baa65225090ac0a120feab1b920965244aa496\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2821 debug messages>
+
+12.22. Executing OPT pass (performing simple optimizations).
+
+12.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+<suppressed ~1489 debug messages>
+
+12.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+<suppressed ~2406 debug messages>
+Removed a total of 802 cells.
+
+12.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 200 unused cells and 1775 unused wires.
+<suppressed ~201 debug messages>
+
+12.22.5. Finished fast OPT passes.
+
+12.23. Executing ABC pass (technology mapping using ABC).
+
+12.23.1. Extracting gate netlist of module `\core' to `<abc-temp-dir>/input.blif'..
+Extracted 6865 gates and 7956 wires to a netlist network with 1089 inputs and 164 outputs.
+
+12.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+12.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       25
+ABC RESULTS:            ANDNOT cells:     2891
+ABC RESULTS:               MUX cells:      543
+ABC RESULTS:              NAND cells:       38
+ABC RESULTS:               NOR cells:      261
+ABC RESULTS:               NOT cells:      116
+ABC RESULTS:                OR cells:     2414
+ABC RESULTS:             ORNOT cells:      101
+ABC RESULTS:              XNOR cells:       97
+ABC RESULTS:               XOR cells:      215
+ABC RESULTS:        internal signals:     6703
+ABC RESULTS:           input signals:     1089
+ABC RESULTS:          output signals:      164
+Removing temp directory.
+
+12.24. Executing OPT pass (performing simple optimizations).
+
+12.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+12.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+12.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 0 unused cells and 2498 unused wires.
+<suppressed ~27 debug messages>
+
+12.24.5. Finished fast OPT passes.
+
+12.25. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `core'. Setting top module to core.
+
+12.25.1. Analyzing design hierarchy..
+Top module:  \core
+
+12.25.2. Analyzing design hierarchy..
+Top module:  \core
+Removed 0 unused modules.
+
+12.26. Printing statistics.
+
+=== core ===
+
+   Number of wires:               6675
+   Number of wire bits:           9417
+   Number of public wires:         107
+   Number of public wire bits:    2849
+   Number of ports:                 17
+   Number of port bits:            296
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7733
+     $_ANDNOT_                    2891
+     $_AND_                         25
+     $_MUX_                        543
+     $_NAND_                        38
+     $_NOR_                        261
+     $_NOT_                        116
+     $_ORNOT_                      101
+     $_OR_                        2414
+     $_SDFFE_PP0N_                  32
+     $_SDFFE_PP0P_                 992
+     $_XNOR_                        97
+     $_XOR_                        215
+     $scopeinfo                      8
+
+12.27. Executing CHECK pass (checking for obvious problems).
+Checking module core...
+Found and reported 0 problems.
+
+13. Executing CHECK pass (checking for obvious problems).
+Checking module core...
+Found and reported 0 problems.
+
+14. Printing statistics.
+
+=== core ===
+
+   Number of wires:               6675
+   Number of wire bits:           9417
+   Number of public wires:         107
+   Number of public wire bits:    2849
+   Number of ports:                 17
+   Number of port bits:            296
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7733
+     $_ANDNOT_                    2891
+     $_AND_                         25
+     $_MUX_                        543
+     $_NAND_                        38
+     $_NOR_                        261
+     $_NOT_                        116
+     $_ORNOT_                      101
+     $_OR_                        2414
+     $_SDFFE_PP0N_                  32
+     $_SDFFE_PP0P_                 992
+     $_XNOR_                        97
+     $_XOR_                        215
+     $scopeinfo                      8
+
+15. Executing Verilog backend.
+
+15.1. Executing BMUXMAP pass.
+
+15.2. Executing DEMUXMAP pass.
+Dumping module `\core'.
+
+End of script. Logfile hash: 4be43656eb, CPU: user 2.32s system 0.18s, MEM: 41.75 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 19% 22x opt_clean (0 sec), 18% 1x abc (0 sec), ...

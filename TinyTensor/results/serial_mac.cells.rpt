@@ -1,0 +1,30 @@
+
+14. Printing statistics.
+
+=== serial_mac ===
+
+   Number of wires:               3700
+   Number of wire bits:           4770
+   Number of public wires:          18
+   Number of public wire bits:    1078
+   Number of ports:                  8
+   Number of port bits:            773
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4495
+     $_ANDNOT_                    1281
+     $_AND_                         45
+     $_MUX_                        240
+     $_NAND_                        41
+     $_NOR_                         37
+     $_NOT_                         32
+     $_ORNOT_                       63
+     $_OR_                        1728
+     $_SDFFCE_PP0P_                256
+     $_SDFFE_PP0P_                 550
+     $_SDFF_PP0_                     2
+     $_XNOR_                        56
+     $_XOR_                        163
+     $scopeinfo                      1
+

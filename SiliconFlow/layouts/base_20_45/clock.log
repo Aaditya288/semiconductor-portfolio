@@ -1,0 +1,1 @@
+Routed DEF clock nets 10 ['clk', 'clknet_0_clk', 'clknet_3_0__leaf_clk', 'clknet_3_1__leaf_clk', 'clknet_3_2__leaf_clk', 'clknet_3_3__leaf_clk', 'clknet_3_4__leaf_clk', 'clknet_3_5__leaf_clk', 'clknet_3_6__leaf_clk', 'clknet_3_7__leaf_clk']

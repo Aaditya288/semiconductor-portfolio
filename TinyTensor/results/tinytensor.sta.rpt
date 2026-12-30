@@ -1,0 +1,87 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Startpoint: _20093_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: _19947_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock core (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _20093_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.357    0.357 ^ _20093_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.272    0.629 ^ _14359_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.128    0.757 v _14388_/Y (sky130_fd_sc_hd__nand2_1)
+   0.209    0.966 v _14390_/X (sky130_fd_sc_hd__xor2_1)
+   0.388    1.354 v _14395_/X (sky130_fd_sc_hd__maj3_1)
+   0.373    1.727 v _14406_/X (sky130_fd_sc_hd__maj3_1)
+   0.372    2.099 v _14420_/X (sky130_fd_sc_hd__maj3_1)
+   0.372    2.472 v _14438_/X (sky130_fd_sc_hd__maj3_1)
+   0.373    2.845 v _14461_/X (sky130_fd_sc_hd__maj3_1)
+   0.374    3.218 v _14491_/X (sky130_fd_sc_hd__maj3_1)
+   0.374    3.592 v _14521_/X (sky130_fd_sc_hd__maj3_1)
+   0.379    3.971 v _14563_/X (sky130_fd_sc_hd__maj3_1)
+   0.376    4.347 v _14600_/X (sky130_fd_sc_hd__maj3_1)
+   0.374    4.720 v _14638_/X (sky130_fd_sc_hd__maj3_1)
+   0.379    5.099 v _14672_/X (sky130_fd_sc_hd__maj3_1)
+   0.376    5.475 v _14704_/X (sky130_fd_sc_hd__maj3_1)
+   0.370    5.845 v _14748_/X (sky130_fd_sc_hd__maj3_1)
+   0.393    6.239 v _14752_/X (sky130_fd_sc_hd__maj3_1)
+   0.390    6.628 v _14769_/X (sky130_fd_sc_hd__maj3_1)
+   0.368    6.996 ^ _14782_/Y (sky130_fd_sc_hd__a221oi_1)
+   0.196    7.192 v _14795_/Y (sky130_fd_sc_hd__o311ai_0)
+   0.179    7.371 ^ _14798_/Y (sky130_fd_sc_hd__nand3_1)
+   0.135    7.506 v _14827_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.243    7.749 ^ _14839_/X (sky130_fd_sc_hd__or3b_2)
+   0.102    7.851 v _14852_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.430    8.281 v _14857_/X (sky130_fd_sc_hd__maj3_1)
+   0.387    8.668 v _14863_/X (sky130_fd_sc_hd__maj3_1)
+   0.148    8.816 ^ _14864_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.078    8.894 v _14866_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.003    8.898 v _19947_/D (sky130_fd_sc_hd__dfxtp_1)
+            8.898   data arrival time
+
+  20.000   20.000   clock core (rise edge)
+   0.000   20.000   clock network delay (ideal)
+   0.000   20.000   clock reconvergence pessimism
+           20.000 ^ _19947_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.136   19.864   library setup time
+           19.864   data required time
+-----------------------------------------------------------
+           19.864   data required time
+           -8.898   data arrival time
+-----------------------------------------------------------
+           10.966   slack (MET)
+
+
+Startpoint: _19484_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: done (output port clocked by core)
+Path Group: core
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock core (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _19484_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.327    0.327 v _19484_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.001    0.328 v done (out)
+            0.328   data arrival time
+
+   0.000    0.000   clock core (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000   clock reconvergence pessimism
+   0.200    0.200   output external delay
+            0.200   data required time
+-----------------------------------------------------------
+            0.200   data required time
+           -0.328   data arrival time
+-----------------------------------------------------------
+            0.128   slack (MET)
+
+

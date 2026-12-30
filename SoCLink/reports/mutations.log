@@ -1,0 +1,6 @@
+DETECTED bridge | mask <= wstrb -> mask <= 4'hf | write conversion
+DETECTED bridge | ACCESS: if (pready) -> ACCESS: if (1'b1) | APB phase
+DETECTED bridge | if (rready) rvalid -> if (1'b1) rvalid | R changed
+DETECTED apb_bank | data & ~lanes -> data & lanes | read 40003000
+DETECTED apb_timer | count > 1 -> count > 2 | early IRQ
+DETECTED apb_uart | tdiv <= divisor -> tdiv <= divisor+1 | TX bit

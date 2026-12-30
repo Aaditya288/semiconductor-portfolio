@@ -1,0 +1,32 @@
+
+14. Printing statistics.
+
+=== pipeline ===
+
+   Number of wires:               7123
+   Number of wire bits:          10513
+   Number of public wires:         156
+   Number of public wire bits:    3546
+   Number of ports:                 17
+   Number of port bits:            296
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               8769
+     $_ANDNOT_                    2971
+     $_AND_                        113
+     $_DFFE_PN_                    294
+     $_DFFE_PP_                    231
+     $_MUX_                        768
+     $_NAND_                       159
+     $_NOR_                        162
+     $_NOT_                        135
+     $_ORNOT_                       53
+     $_OR_                        2465
+     $_SDFFE_PP0N_                   1
+     $_SDFFE_PP0P_                1025
+     $_SDFF_PP0_                     3
+     $_XNOR_                        64
+     $_XOR_                        317
+     $scopeinfo                      8
+

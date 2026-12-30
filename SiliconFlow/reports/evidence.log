@@ -1,0 +1,9 @@
+base_20_45 router 0 KLayout markers 0 Netgen match True
+  OPEN: KLayout LVS mismatch. Review lvs-metrics.log.
+base_20_30 router 0 KLayout markers 0 Netgen match True
+  OPEN: KLayout LVS mismatch. Review lvs-metrics.log.
+base_20_60 router 0 KLayout markers 0 Netgen match True
+  OPEN: KLayout LVS mismatch. Review lvs-metrics.log.
+split_20_45 router 0 KLayout markers 0 Netgen match True
+  OPEN: KLayout LVS mismatch. Review lvs-metrics.log.
+Core evidence checks passed. Inspect VERIFICATION_STATUS.md for timing, antenna, electrical and simulation failures.

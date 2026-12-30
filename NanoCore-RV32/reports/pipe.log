@@ -1,0 +1,34 @@
+PASS unit alu
+PASS unit decoder
+PASS unit immediate
+PASS unit control
+PASS unit branch
+PASS unit execute
+PASS unit pc
+PASS unit regfile
+PASS unit imem
+PASS unit dmem
+PASS fibonacci retire=55 cycles=77 stores=1 stalls=0 flushes=10 fault=0
+PASS sum retire=41 cycles=61 stores=7 stalls=6 flushes=6 fault=0
+PASS edges retire=18 cycles=23 stores=2 stalls=1 flushes=1 fault=0
+PASS flow retire=10 cycles=22 stores=1 stalls=0 flushes=5 fault=0
+PASS bypass retire=12 cycles=22 stores=3 stalls=2 flushes=3 fault=0
+PASS illegal retire=2 cycles=7 stores=1 stalls=0 flushes=0 fault=1
+PASS sra retire=2 cycles=7 stores=1 stalls=0 flushes=0 fault=1
+PASS halfjump retire=2 cycles=7 stores=1 stalls=0 flushes=0 fault=1
+PASS store_align retire=2 cycles=7 stores=1 stalls=0 flushes=0 fault=1
+PASS load_align retire=2 cycles=7 stores=1 stalls=0 flushes=0 fault=1
+PASS store_range retire=2 cycles=7 stores=1 stalls=0 flushes=0 fault=1
+PASS load_range retire=2 cycles=7 stores=1 stalls=0 flushes=0 fault=1
+PASS fetch_range retire=3 cycles=10 stores=1 stalls=0 flushes=1 fault=1
+PASS random0 retire=210 cycles=250 stores=19 stalls=0 flushes=19 fault=0
+PASS random1 retire=208 cycles=252 stores=20 stalls=0 flushes=21 fault=0
+PASS random2 retire=206 cycles=254 stores=17 stalls=0 flushes=23 fault=0
+PASS random3 retire=207 cycles=254 stores=12 stalls=1 flushes=22 fault=0
+PASS random4 retire=208 cycles=252 stores=17 stalls=0 flushes=21 fault=0
+PASS random5 retire=206 cycles=254 stores=26 stalls=0 flushes=23 fault=0
+PASS random6 retire=201 cycles=260 stores=15 stalls=1 flushes=28 fault=0
+PASS random7 retire=199 cycles=263 stores=17 stalls=2 flushes=30 fault=0
+PASS random8 retire=204 cycles=257 stores=15 stalls=1 flushes=25 fault=0
+PASS random9 retire=208 cycles=253 stores=20 stalls=1 flushes=21 fault=0
+pipe: 23 cases, 2210 retirements

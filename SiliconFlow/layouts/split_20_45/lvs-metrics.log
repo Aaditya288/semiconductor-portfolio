@@ -1,0 +1,8 @@
+net {'Match': 5441, 'MatchWithWarning': 6, 'Mismatch': 36}
+device {'Match': 1025, 'MatchWithWarning': 16}
+subcircuit {'Match': 4041}
+pin {'Match': 1082, 'absent_layout': 3}
+sky130_fd_sc_hd__dfxtp_1 9 net mismatches
+sky130_fd_sc_hd__dfxtp_2 9 net mismatches
+sky130_fd_sc_hd__dfxtp_4 9 net mismatches
+sky130_fd_sc_hd__mux4_2 9 net mismatches

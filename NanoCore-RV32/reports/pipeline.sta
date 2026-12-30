@@ -1,0 +1,140 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Startpoint: reset (input port clocked by cpu_clk)
+Endpoint: _16138_ (rising edge-triggered flip-flop clocked by cpu_clk)
+Path Group: cpu_clk
+Path Type: max
+
+     Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------
+            0.000    0.000    0.000   clock cpu_clk (rise edge)
+                     0.000    0.000   clock network delay (ideal)
+                     2.000    2.000 v input external delay
+   0.002    0.100    0.000    2.000 v reset (in)
+   0.024    0.166    0.203    2.203 v _07716_/X (sky130_fd_sc_hd__clkbuf_1)
+   0.031    0.422    0.411    2.614 ^ _07717_/Y (sky130_fd_sc_hd__nor3b_4)
+   0.031    0.175    0.218    2.832 v _07718_/Y (sky130_fd_sc_hd__o211ai_4)
+   0.012    0.264    0.311    3.143 ^ _07755_/Y (sky130_fd_sc_hd__nor3_2)
+   0.003    0.116    0.220    3.363 ^ _07927_/Y (sky130_fd_sc_hd__mux2i_1)
+   0.004    0.120    0.064    3.427 v _07928_/Y (sky130_fd_sc_hd__nor2_1)
+   0.013    0.200    0.206    3.632 ^ _07929_/Y (sky130_fd_sc_hd__a21oi_2)
+   0.006    0.050    0.060    3.692 v _07930_/Y (sky130_fd_sc_hd__inv_2)
+   0.023    0.390    0.323    4.015 ^ _07931_/Y (sky130_fd_sc_hd__mux2i_2)
+   0.007    0.123    0.165    4.180 v _08181_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.007    0.097    0.182    4.362 v _08182_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.009    0.070    0.218    4.580 v _08186_/X (sky130_fd_sc_hd__a21o_1)
+   0.008    0.076    0.333    4.913 v _08187_/X (sky130_fd_sc_hd__maj3_2)
+   0.007    0.066    0.329    5.242 v _08188_/X (sky130_fd_sc_hd__maj3_2)
+   0.009    0.070    0.206    5.448 v _08191_/X (sky130_fd_sc_hd__a21o_1)
+   0.008    0.074    0.333    5.780 v _08192_/X (sky130_fd_sc_hd__maj3_2)
+   0.011    0.091    0.346    6.127 v _08193_/X (sky130_fd_sc_hd__maj3_2)
+   0.008    0.228    0.288    6.415 ^ _08196_/Y (sky130_fd_sc_hd__a211oi_2)
+   0.008    0.106    0.133    6.547 v _08200_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.011    0.094    0.357    6.904 v _08201_/X (sky130_fd_sc_hd__maj3_2)
+   0.004    0.164    0.206    7.111 ^ _08213_/Y (sky130_fd_sc_hd__a211oi_2)
+   0.007    0.124    0.133    7.244 v _08217_/Y (sky130_fd_sc_hd__o311ai_1)
+   0.006    0.234    0.328    7.572 ^ _08219_/Y (sky130_fd_sc_hd__a311oi_2)
+   0.010    0.151    0.170    7.742 v _08225_/Y (sky130_fd_sc_hd__o311ai_1)
+   0.004    0.251    0.332    8.074 ^ _08227_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.009    0.150    0.168    8.242 v _08230_/Y (sky130_fd_sc_hd__o311ai_1)
+   0.008    0.264    0.360    8.602 ^ _08232_/Y (sky130_fd_sc_hd__a311oi_2)
+   0.009    0.150    0.171    8.773 v _08235_/Y (sky130_fd_sc_hd__o311ai_1)
+   0.005    0.176    0.231    9.004 ^ _08391_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.003    0.116    0.143    9.146 ^ _08393_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.004    0.097    0.091    9.237 v _08439_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.003    0.040    0.161    9.399 v _09041_/X (sky130_fd_sc_hd__and3_1)
+   0.016    0.433    0.353    9.752 ^ _09058_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.002    0.043    0.184    9.936 ^ _09226_/X (sky130_fd_sc_hd__or4_1)
+   0.022    0.126    0.157   10.093 ^ _09227_/X (sky130_fd_sc_hd__buf_2)
+   0.014    0.150    0.167   10.261 v _09811_/Y (sky130_fd_sc_hd__nand4_2)
+   0.003    0.050    0.242   10.503 v _09813_/X (sky130_fd_sc_hd__or2_1)
+   0.028    0.059    0.166   10.668 v _09814_/X (sky130_fd_sc_hd__buf_4)
+   0.828    2.467    1.556   12.224 ^ _09815_/Y (sky130_fd_sc_hd__inv_4)
+   0.002    0.055    0.458   12.682 v _13623_/X (sky130_fd_sc_hd__mux2_2)
+            0.055    0.003   12.685 v _16138_/D (sky130_fd_sc_hd__dfxtp_1)
+                             12.685   data arrival time
+
+            0.000   20.000   20.000   clock cpu_clk (rise edge)
+                     0.000   20.000   clock network delay (ideal)
+                     0.000   20.000   clock reconvergence pessimism
+                             20.000 ^ _16138_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                    -0.125   19.875   library setup time
+                             19.875   data required time
+---------------------------------------------------------------------------
+                             19.875   data required time
+                            -12.685   data arrival time
+---------------------------------------------------------------------------
+                              7.190   slack (MET)
+
+
+Startpoint: _16016_ (rising edge-triggered flip-flop clocked by cpu_clk)
+Endpoint: _16138_ (rising edge-triggered flip-flop clocked by cpu_clk)
+Path Group: cpu_clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock cpu_clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _16016_/CLK (sky130_fd_sc_hd__edfxtp_1)
+   0.456    0.456 v _16016_/Q (sky130_fd_sc_hd__edfxtp_1)
+   0.221    0.676 v _07711_/X (sky130_fd_sc_hd__buf_6)
+   0.547    1.223 v _07715_/X (sky130_fd_sc_hd__or4_4)
+   0.314    1.537 ^ _07718_/Y (sky130_fd_sc_hd__o211ai_4)
+   0.121    1.658 v _07755_/Y (sky130_fd_sc_hd__nor3_2)
+   0.162    1.820 ^ _07927_/Y (sky130_fd_sc_hd__mux2i_1)
+   0.064    1.884 v _07928_/Y (sky130_fd_sc_hd__nor2_1)
+   0.206    2.089 ^ _07929_/Y (sky130_fd_sc_hd__a21oi_2)
+   0.060    2.149 v _07930_/Y (sky130_fd_sc_hd__inv_2)
+   0.323    2.472 ^ _07931_/Y (sky130_fd_sc_hd__mux2i_2)
+   0.165    2.637 v _08181_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.182    2.819 v _08182_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.218    3.037 v _08186_/X (sky130_fd_sc_hd__a21o_1)
+   0.333    3.370 v _08187_/X (sky130_fd_sc_hd__maj3_2)
+   0.329    3.699 v _08188_/X (sky130_fd_sc_hd__maj3_2)
+   0.206    3.905 v _08191_/X (sky130_fd_sc_hd__a21o_1)
+   0.333    4.237 v _08192_/X (sky130_fd_sc_hd__maj3_2)
+   0.346    4.584 v _08193_/X (sky130_fd_sc_hd__maj3_2)
+   0.288    4.872 ^ _08196_/Y (sky130_fd_sc_hd__a211oi_2)
+   0.133    5.004 v _08200_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.357    5.361 v _08201_/X (sky130_fd_sc_hd__maj3_2)
+   0.206    5.568 ^ _08213_/Y (sky130_fd_sc_hd__a211oi_2)
+   0.133    5.700 v _08217_/Y (sky130_fd_sc_hd__o311ai_1)
+   0.328    6.029 ^ _08219_/Y (sky130_fd_sc_hd__a311oi_2)
+   0.170    6.199 v _08225_/Y (sky130_fd_sc_hd__o311ai_1)
+   0.332    6.531 ^ _08227_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.168    6.699 v _08230_/Y (sky130_fd_sc_hd__o311ai_1)
+   0.360    7.059 ^ _08232_/Y (sky130_fd_sc_hd__a311oi_2)
+   0.171    7.230 v _08235_/Y (sky130_fd_sc_hd__o311ai_1)
+   0.231    7.460 ^ _08391_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.143    7.603 ^ _08393_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.091    7.694 v _08439_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.161    7.856 v _09041_/X (sky130_fd_sc_hd__and3_1)
+   0.353    8.209 ^ _09058_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.184    8.393 ^ _09226_/X (sky130_fd_sc_hd__or4_1)
+   0.157    8.550 ^ _09227_/X (sky130_fd_sc_hd__buf_2)
+   0.167    8.718 v _09811_/Y (sky130_fd_sc_hd__nand4_2)
+   0.242    8.959 v _09813_/X (sky130_fd_sc_hd__or2_1)
+   0.166    9.125 v _09814_/X (sky130_fd_sc_hd__buf_4)
+   1.556   10.681 ^ _09815_/Y (sky130_fd_sc_hd__inv_4)
+   0.458   11.139 v _13623_/X (sky130_fd_sc_hd__mux2_2)
+   0.003   11.142 v _16138_/D (sky130_fd_sc_hd__dfxtp_1)
+           11.142   data arrival time
+
+  20.000   20.000   clock cpu_clk (rise edge)
+   0.000   20.000   clock network delay (ideal)
+   0.000   20.000   clock reconvergence pessimism
+           20.000 ^ _16138_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.125   19.875   library setup time
+           19.875   data required time
+-----------------------------------------------------------
+           19.875   data required time
+          -11.142   data arrival time
+-----------------------------------------------------------
+            8.733   slack (MET)
+
+

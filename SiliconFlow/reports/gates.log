@@ -1,0 +1,10 @@
++ for d in ${@:-base split}
++ iverilog -g2012 -DFUNCTIONAL -DUNIT_DELAY= -s check -o results/base.gate tb/check.sv /home/agent/.volare/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v /home/agent/.volare/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v results/base.v
++ vvp results/base.gate +DATA=results/base.mem
+PASS 14100 cycles
+tb/check.sv:30: $finish called at 282000000 (1ps)
++ for d in ${@:-base split}
++ iverilog -g2012 -DFUNCTIONAL -DUNIT_DELAY= -s check -o results/split.gate tb/check.sv /home/agent/.volare/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v /home/agent/.volare/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v results/split.v
++ vvp results/split.gate +DATA=results/split.mem
+PASS 14100 cycles
+tb/check.sv:30: $finish called at 282000000 (1ps)

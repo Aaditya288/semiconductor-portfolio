@@ -1,0 +1,745 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `formal/reach.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/dma.sv
+Parsing formal SystemVerilog input from `rtl/dma.sv' to AST representation.
+Generating RTLIL representation for module `\dma'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \dma
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \dma
+Removed 0 unused modules.
+Module dma directly or indirectly contains formal properties -> setting "keep" attribute.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$formal/checks.svh:2$59 in module dma.
+Marked 3 switch rules as full_case in process $proc$rtl/dma.sv:39$53 in module dma.
+Marked 1 switch rules as full_case in process $proc$rtl/dma.sv:0$52 in module dma.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 19 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\dma.$proc$formal/checks.svh:1$159'.
+  Set init value: \past_valid = 1'0
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~18 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\dma.$proc$formal/checks.svh:1$159'.
+Creating decoders for process `\dma.$proc$formal/checks.svh:2$59'.
+     1/17: $assert$formal/checks.svh:30$144_EN
+     2/17: $assert$formal/checks.svh:28$141_EN
+     3/17: $assert$formal/checks.svh:27$135_EN
+     4/17: $assert$formal/checks.svh:26$132_EN
+     5/17: $assert$formal/checks.svh:23$126_EN
+     6/17: $assert$formal/checks.svh:22$124_EN
+     7/17: $assert$formal/checks.svh:20$121_EN
+     8/17: $assert$formal/checks.svh:17$113_EN
+     9/17: $assert$formal/checks.svh:16$110_EN
+    10/17: $assert$formal/checks.svh:15$107_EN
+    11/17: $assert$formal/checks.svh:12$105_EN
+    12/17: $assert$formal/checks.svh:11$95_EN
+    13/17: $assert$formal/checks.svh:9$91_EN
+    14/17: $assert$formal/checks.svh:8$86_EN
+    15/17: $assert$formal/checks.svh:7$84_EN
+    16/17: $assert$formal/checks.svh:5$78_EN
+    17/17: $assume$formal/checks.svh:4$77_EN
+Creating decoders for process `\dma.$proc$rtl/dma.sv:39$53'.
+     1/12: $0\pulse[0:0]
+     2/12: $0\left[6:0]
+     3/12: $0\dp[31:0]
+     4/12: $0\sp[31:0]
+     5/12: $0\cfg[31:0]
+     6/12: $0\len[31:0]
+     7/12: $0\dst[31:0]
+     8/12: $0\state[1:0]
+     9/12: $0\error[0:0]
+    10/12: $0\done[0:0]
+    11/12: $0\payload[31:0]
+    12/12: $0\src[31:0]
+Creating decoders for process `\dma.$proc$rtl/dma.sv:0$52'.
+     1/1: $1\rdata[31:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\dma.\rdata' from process `\dma.$proc$rtl/dma.sv:0$52'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\dma.\past_valid' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$442' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:10$1$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$443' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:14$2$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$444' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:15$3$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$445' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:16$4$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$446' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:17$5$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$447' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:17$6$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$448' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:19$7$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$449' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:20$8$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$450' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:22$9$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$451' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:22$10$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$452' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:25$11$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$453' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:26$12$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$454' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:27$13$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$455' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:27$14$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$456' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:28$15$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$457' with positive edge clock.
+Creating register for signal `\dma.$past$formal/checks.svh:30$16$0' using process `\dma.$proc$formal/checks.svh:2$59'.
+  created $dff cell `$procdff$458' with positive edge clock.
+Creating register for signal `\dma.\src' using process `\dma.$proc$rtl/dma.sv:39$53'.
+  created $dff cell `$procdff$459' with positive edge clock.
+Creating register for signal `\dma.\payload' using process `\dma.$proc$rtl/dma.sv:39$53'.
+  created $dff cell `$procdff$460' with positive edge clock.
+Creating register for signal `\dma.\done' using process `\dma.$proc$rtl/dma.sv:39$53'.
+  created $dff cell `$procdff$461' with positive edge clock.
+Creating register for signal `\dma.\error' using process `\dma.$proc$rtl/dma.sv:39$53'.
+  created $dff cell `$procdff$462' with positive edge clock.
+Creating register for signal `\dma.\state' using process `\dma.$proc$rtl/dma.sv:39$53'.
+  created $dff cell `$procdff$463' with positive edge clock.
+Creating register for signal `\dma.\dst' using process `\dma.$proc$rtl/dma.sv:39$53'.
+  created $dff cell `$procdff$464' with positive edge clock.
+Creating register for signal `\dma.\len' using process `\dma.$proc$rtl/dma.sv:39$53'.
+  created $dff cell `$procdff$465' with positive edge clock.
+Creating register for signal `\dma.\cfg' using process `\dma.$proc$rtl/dma.sv:39$53'.
+  created $dff cell `$procdff$466' with positive edge clock.
+Creating register for signal `\dma.\sp' using process `\dma.$proc$rtl/dma.sv:39$53'.
+  created $dff cell `$procdff$467' with positive edge clock.
+Creating register for signal `\dma.\dp' using process `\dma.$proc$rtl/dma.sv:39$53'.
+  created $dff cell `$procdff$468' with positive edge clock.
+Creating register for signal `\dma.\left' using process `\dma.$proc$rtl/dma.sv:39$53'.
+  created $dff cell `$procdff$469' with positive edge clock.
+Creating register for signal `\dma.\pulse' using process `\dma.$proc$rtl/dma.sv:39$53'.
+  created $dff cell `$procdff$470' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `dma.$proc$formal/checks.svh:1$159'.
+Found and cleaned up 8 empty switches in `\dma.$proc$formal/checks.svh:2$59'.
+Removing empty process `dma.$proc$formal/checks.svh:2$59'.
+Found and cleaned up 9 empty switches in `\dma.$proc$rtl/dma.sv:39$53'.
+Removing empty process `dma.$proc$rtl/dma.sv:39$53'.
+Found and cleaned up 1 empty switch in `\dma.$proc$rtl/dma.sv:0$52'.
+Removing empty process `dma.$proc$rtl/dma.sv:0$52'.
+Cleaned up 18 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dma.
+<suppressed ~25 debug messages>
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dma.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dma..
+Removed 3 unused cells and 140 unused wires.
+<suppressed ~4 debug messages>
+
+2.6. Executing CHECK pass (checking for obvious problems).
+Checking module dma...
+Found and reported 0 problems.
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dma.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dma'.
+<suppressed ~108 debug messages>
+Removed a total of 36 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dma..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dma.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dma'.
+<suppressed ~39 debug messages>
+Removed a total of 13 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dma..
+Removed 0 unused cells and 49 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dma.
+
+2.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dma..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+2.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dma.
+Performed a total of 0 changes.
+
+2.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dma'.
+Removed a total of 0 cells.
+
+2.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dma..
+
+2.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dma.
+
+2.7.14. Finished OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 33) from port A of cell dma.$add$rtl/dma.sv:18$17 ($add).
+Removed top 24 bits (of 33) from port B of cell dma.$add$rtl/dma.sv:18$17 ($add).
+Removed top 1 bits (of 33) from port A of cell dma.$add$rtl/dma.sv:19$18 ($add).
+Removed top 24 bits (of 33) from port B of cell dma.$add$rtl/dma.sv:19$18 ($add).
+Removed top 25 bits (of 32) from port B of cell dma.$gt$rtl/dma.sv:20$20 ($gt).
+Removed top 31 bits (of 32) from port B of cell dma.$gt$rtl/dma.sv:20$22 ($gt).
+Removed top 19 bits (of 32) from port B of cell dma.$gt$rtl/dma.sv:21$28 ($gt).
+Removed top 19 bits (of 32) from port B of cell dma.$gt$rtl/dma.sv:21$30 ($gt).
+Removed top 1 bits (of 33) from port B of cell dma.$gt$rtl/dma.sv:21$32 ($gt).
+Removed top 1 bits (of 33) from port B of cell dma.$gt$rtl/dma.sv:21$33 ($gt).
+Removed top 29 bits (of 32) from port B of cell dma.$add$rtl/dma.sv:65$55 ($add).
+Removed top 29 bits (of 32) from port B of cell dma.$add$rtl/dma.sv:65$56 ($add).
+Removed top 31 bits (of 32) from port B of cell dma.$sub$rtl/dma.sv:65$57 ($sub).
+Removed top 25 bits (of 32) from port Y of cell dma.$sub$rtl/dma.sv:65$57 ($sub).
+Removed top 25 bits (of 32) from port B of cell dma.$le$formal/checks.svh:8$87 ($le).
+Removed top 1 bits (of 2) from mux cell dma.$ternary$formal/checks.svh:15$108 ($mux).
+Removed top 1 bits (of 2) from port B of cell dma.$eq$formal/checks.svh:15$109 ($eq).
+Removed top 6 bits (of 7) from port B of cell dma.$eq$formal/checks.svh:17$115 ($eq).
+Removed top 1 bits (of 2) from mux cell dma.$ternary$formal/checks.svh:17$116 ($mux).
+Removed top 1 bits (of 33) from port A of cell dma.$lt$formal/checks.svh:23$128 ($lt).
+Removed top 31 bits (of 32) from port B of cell dma.$sub$formal/checks.svh:26$133 ($sub).
+Removed top 24 bits (of 32) from port Y of cell dma.$sub$formal/checks.svh:26$133 ($sub).
+Removed top 29 bits (of 32) from port B of cell dma.$add$formal/checks.svh:27$136 ($add).
+Removed top 29 bits (of 32) from port B of cell dma.$add$formal/checks.svh:27$138 ($add).
+Removed top 6 bits (of 7) from port B of cell dma.$eq$formal/checks.svh:28$142 ($eq).
+Removed top 1 bits (of 2) from port B of cell dma.$eq$formal/checks.svh:22$150 ($eq).
+Removed top 6 bits (of 7) from port B of cell dma.$eq$formal/checks.svh:30$156 ($eq).
+Removed top 1 bits (of 2) from port B of cell dma.$procmux$216_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell dma.$procmux$318_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell dma.$procmux$332_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell dma.$procmux$347_CMP0 ($eq).
+Removed top 1 bits (of 2) from mux cell dma.$procmux$357 ($mux).
+Removed top 1 bits (of 2) from wire dma.$procmux$357_Y.
+Removed top 25 bits (of 32) from wire dma.$sub$rtl/dma.sv:65$57_Y.
+Removed top 1 bits (of 2) from wire dma.$ternary$formal/checks.svh:15$108_Y.
+Removed top 1 bits (of 2) from wire dma.$ternary$formal/checks.svh:17$116_Y.
+Removed top 24 bits (of 33) from wire dma.bytes.
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dma..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dma.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dma'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dma..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Printing statistics.
+
+=== dma ===
+
+   Number of wires:                231
+   Number of wire bits:           2062
+   Number of public wires:          31
+   Number of public wire bits:     453
+   Number of ports:                 17
+   Number of port bits:            174
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                240
+     $add                            6
+     $check                         17
+     $dff                           29
+     $eq                            22
+     $ge                             1
+     $gt                             6
+     $le                             2
+     $logic_and                     28
+     $logic_not                     17
+     $logic_or                       9
+     $lt                             1
+     $mux                           90
+     $pmux                           6
+     $reduce_bool                    2
+     $reduce_or                      2
+     $sub                            2
+
+2.13. Executing CHECK pass (checking for obvious problems).
+Checking module dma...
+Found and reported 0 problems.
+
+3. Executing ASYNC2SYNC pass.
+
+4. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 309 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:110:execute$576 when $auto$async2sync.cc:101:execute$572.
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$576 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$572 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$570 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$566 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$564 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$560 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$558 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$554 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$552 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$548 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$546 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$542 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$540 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$536 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$534 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$530 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$528 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$524 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$522 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$518 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$516 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$512 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$510 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$506 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$504 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$500 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$498 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$494 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$492 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$488 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$486 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$482 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:110:execute$480 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:101:execute$476 = 1'0
+Import set-constraint from init attribute: \past_valid = 1'0
+Final init constraint equation: { \past_valid $auto$async2sync.cc:101:execute$476 $auto$async2sync.cc:110:execute$480 $auto$async2sync.cc:101:execute$482 $auto$async2sync.cc:110:execute$486 $auto$async2sync.cc:101:execute$488 $auto$async2sync.cc:110:execute$492 $auto$async2sync.cc:101:execute$494 $auto$async2sync.cc:110:execute$498 $auto$async2sync.cc:101:execute$500 $auto$async2sync.cc:110:execute$504 $auto$async2sync.cc:101:execute$506 $auto$async2sync.cc:110:execute$510 $auto$async2sync.cc:101:execute$512 $auto$async2sync.cc:110:execute$516 $auto$async2sync.cc:101:execute$518 $auto$async2sync.cc:110:execute$522 $auto$async2sync.cc:101:execute$524 $auto$async2sync.cc:110:execute$528 $auto$async2sync.cc:101:execute$530 $auto$async2sync.cc:110:execute$534 $auto$async2sync.cc:101:execute$536 $auto$async2sync.cc:110:execute$540 $auto$async2sync.cc:101:execute$542 $auto$async2sync.cc:110:execute$546 $auto$async2sync.cc:101:execute$548 $auto$async2sync.cc:110:execute$552 $auto$async2sync.cc:101:execute$554 $auto$async2sync.cc:110:execute$558 $auto$async2sync.cc:101:execute$560 $auto$async2sync.cc:110:execute$564 $auto$async2sync.cc:101:execute$566 $auto$async2sync.cc:110:execute$570 $auto$async2sync.cc:101:execute$572 $auto$async2sync.cc:110:execute$576 } = 35'00101010101010101010101010101010101
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 309 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:110:execute$576 when $auto$async2sync.cc:101:execute$572.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 309 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:110:execute$576 when $auto$async2sync.cc:101:execute$572.
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 309 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:110:execute$576 when $auto$async2sync.cc:101:execute$572.
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 309 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:110:execute$576 when $auto$async2sync.cc:101:execute$572.
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 309 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:110:execute$576 when $auto$async2sync.cc:101:execute$572.
+
+Setting up time step 7:
+Final constraint equation: { } = { }
+Imported 309 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:110:execute$576 when $auto$async2sync.cc:101:execute$572.
+
+Setting up time step 8:
+Final constraint equation: { } = { }
+Imported 309 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:110:execute$576 when $auto$async2sync.cc:101:execute$572.
+
+Setting up time step 9:
+Final constraint equation: { } = { }
+Imported 309 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:110:execute$576 when $auto$async2sync.cc:101:execute$572.
+
+Setting up time step 10:
+Import set-constraint for this timestep: \wr = 1'1
+Import set-constraint for this timestep: \ready = 1'1
+Final constraint equation: { \ready \wr } = 2'11
+Imported 309 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:110:execute$576 when $auto$async2sync.cc:101:execute$572.
+
+Setting up time step 11:
+Import set-constraint for this timestep: \irq = 1'1
+Final constraint equation: \irq = 1'1
+Imported 309 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:110:execute$576 when $auto$async2sync.cc:101:execute$572.
+
+Setting up time step 12:
+Final constraint equation: { } = { }
+Imported 309 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:110:execute$576 when $auto$async2sync.cc:101:execute$572.
+Import show expression: \clk
+Import show expression: \mem_data
+Import show expression: \ready
+Import show expression: \regno
+Import show expression: \rst
+Import show expression: \wdata
+Import show expression: \we
+Import show expression: \addr
+Import show expression: \busy
+Import show expression: \done
+Import show expression: \error
+Import show expression: \irq
+Import show expression: \payload
+Import show expression: \rdata
+Import show expression: \start
+Import show expression: \valid
+Import show expression: \wr
+
+Solving problem with 185836 variables and 511695 clauses..
+SAT solving finished - model found:
+
+  Time Signal Name                                      Dec       Hex                                                                  Bin
+  ---- ---------------------------------------- ----------- --------- --------------------------------------------------------------------
+  init $auto$async2sync.cc:101:execute$476                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$482                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$488                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$494                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$500                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$506                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$512                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$518                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$524                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$530                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$536                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$542                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$548                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$554                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$560                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$566                0         0                                                                    0
+  init $auto$async2sync.cc:101:execute$572                0         0                                                                    0
+  init $auto$async2sync.cc:110:execute$480                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$486                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$492                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$498                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$504                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$510                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$516                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$522                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$528                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$534                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$540                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$546                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$552                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$558                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$564                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$570                1         1                                                                    1
+  init $auto$async2sync.cc:110:execute$576                1         1                                                                    1
+  init $past$formal/checks.svh:10$1$0                     0         0                                                                    0
+  init $past$formal/checks.svh:14$2$0                     2         2                                                                   10
+  init $past$formal/checks.svh:15$3$0                     0         0                                                                    0
+  init $past$formal/checks.svh:16$4$0                     0         0                                                                    0
+  init $past$formal/checks.svh:17$5$0                     0         0                                                                    0
+  init $past$formal/checks.svh:17$6$0                     0         0                                                              0000000
+  init $past$formal/checks.svh:19$7$0                     0         0                                                                    0
+  init $past$formal/checks.svh:20$8$0                    --        --    10001101111010101000110011001001000100000000000000010100001010101
+  init $past$formal/checks.svh:22$10$0                    0         0                                                                    0
+  init $past$formal/checks.svh:22$9$0                     0         0                                                                    0
+  init $past$formal/checks.svh:25$11$0                    0         0                                                                    0
+  init $past$formal/checks.svh:26$12$0                    0         0                                                              0000000
+  init $past$formal/checks.svh:27$13$0               131584     20200                                     00000000000000100000001000000000
+  init $past$formal/checks.svh:27$14$0           1109045328  421ab050                                     01000010000110101011000001010000
+  init $past$formal/checks.svh:28$15$0                    1         1                                                              0000001
+  init $past$formal/checks.svh:30$16$0                    1         1                                                                    1
+  init \cfg                                               0         0                                     00000000000000000000000000000000
+  init \done                                              1         1                                                                    1
+  init \dp                                       -476831741  e3942003                                     11100011100101000010000000000011
+  init \dst                                            1068       42c                                     00000000000000000000010000101100
+  init \error                                             0         0                                                                    0
+  init \left                                             65        41                                                              1000001
+  init \len                                              20        14                                     00000000000000000000000000010100
+  init \past_valid                                        0         0                                                                    0
+  init \payload                                  1608503560  5fdfd108                                     01011111110111111101000100001000
+  init \pulse                                             1         1                                                                    1
+  init \sp                                                0         0                                     00000000000000000000000000000000
+  init \src                                             988       3dc                                     00000000000000000000001111011100
+  init \state                                             3         3                                                                   11
+  ---- ---------------------------------------- ----------- --------- --------------------------------------------------------------------
+     1 \addr                                              0         0                                     00000000000000000000000000000000
+     1 \busy                                              1         1                                                                    1
+     1 \clk                                               0         0                                                                    0
+     1 \done                                              1         1                                                                    1
+     1 \error                                             0         0                                                                    0
+     1 \irq                                               0         0                                                                    0
+     1 \mem_data                                          0         0                                     00000000000000000000000000000000
+     1 \payload                                  1608503560  5fdfd108                                     01011111110111111101000100001000
+     1 \rdata                                           988       3dc                                     00000000000000000000001111011100
+     1 \ready                                             1         1                                                                    1
+     1 \regno                                             0         0                                                                  000
+     1 \rst                                               1         1                                                                    1
+     1 \start                                             0         0                                                                    0
+     1 \valid                                             0         0                                                                    0
+     1 \wdata                                             0         0                                     00000000000000000000000000000000
+     1 \we                                                1         1                                                                    1
+     1 \wr                                                0         0                                                                    0
+  ---- ---------------------------------------- ----------- --------- --------------------------------------------------------------------
+     2 \addr                                              0         0                                     00000000000000000000000000000000
+     2 \busy                                              0         0                                                                    0
+     2 \clk                                               0         0                                                                    0
+     2 \done                                              0         0                                                                    0
+     2 \error                                             0         0                                                                    0
+     2 \irq                                               0         0                                                                    0
+     2 \mem_data                                          0         0                                     00000000000000000000000000000000
+     2 \payload                                           0         0                                     00000000000000000000000000000000
+     2 \rdata                                             0         0                                     00000000000000000000000000000000
+     2 \ready                                             0         0                                                                    0
+     2 \regno                                             0         0                                                                  000
+     2 \rst                                               0         0                                                                    0
+     2 \start                                             0         0                                                                    0
+     2 \valid                                             0         0                                                                    0
+     2 \wdata                                           256       100                                     00000000000000000000000100000000
+     2 \we                                                1         1                                                                    1
+     2 \wr                                                0         0                                                                    0
+  ---- ---------------------------------------- ----------- --------- --------------------------------------------------------------------
+     3 \addr                                              0         0                                     00000000000000000000000000000000
+     3 \busy                                              0         0                                                                    0
+     3 \clk                                               0         0                                                                    0
+     3 \done                                              0         0                                                                    0
+     3 \error                                             0         0                                                                    0
+     3 \irq                                               0         0                                                                    0
+     3 \mem_data                                          0         0                                     00000000000000000000000000000000
+     3 \payload                                           0         0                                     00000000000000000000000000000000
+     3 \rdata                                             0         0                                     00000000000000000000000000000000
+     3 \ready                                             0         0                                                                    0
+     3 \regno                                             2         2                                                                  010
+     3 \rst                                               0         0                                                                    0
+     3 \start                                             0         0                                                                    0
+     3 \valid                                             0         0                                                                    0
+     3 \wdata                                             1         1                                     00000000000000000000000000000001
+     3 \we                                                1         1                                                                    1
+     3 \wr                                                0         0                                                                    0
+  ---- ---------------------------------------- ----------- --------- --------------------------------------------------------------------
+     4 \addr                                              0         0                                     00000000000000000000000000000000
+     4 \busy                                              0         0                                                                    0
+     4 \clk                                               0         0                                                                    0
+     4 \done                                              0         0                                                                    0
+     4 \error                                             0         0                                                                    0
+     4 \irq                                               0         0                                                                    0
+     4 \mem_data                                          0         0                                     00000000000000000000000000000000
+     4 \payload                                           0         0                                     00000000000000000000000000000000
+     4 \rdata                                             0         0                                     00000000000000000000000000000000
+     4 \ready                                             0         0                                                                    0
+     4 \regno                                             4         4                                                                  100
+     4 \rst                                               0         0                                                                    0
+     4 \start                                             1         1                                                                    1
+     4 \valid                                             0         0                                                                    0
+     4 \wdata                                             1         1                                     00000000000000000000000000000001
+     4 \we                                                1         1                                                                    1
+     4 \wr                                                0         0                                                                    0
+  ---- ---------------------------------------- ----------- --------- --------------------------------------------------------------------
+     5 \addr                                            256       100                                     00000000000000000000000100000000
+     5 \busy                                              1         1                                                                    1
+     5 \clk                                               0         0                                                                    0
+     5 \done                                              0         0                                                                    0
+     5 \error                                             0         0                                                                    0
+     5 \irq                                               0         0                                                                    0
+     5 \mem_data                                -1560281089  a2ffffff                                     10100010111111111111111111111111
+     5 \payload                                           0         0                                     00000000000000000000000000000000
+     5 \rdata                                             0         0                                     00000000000000000000000000000000
+     5 \ready                                             1         1                                                                    1
+     5 \regno                                             4         4                                                                  100
+     5 \rst                                               0         0                                                                    0
+     5 \start                                             0         0                                                                    0
+     5 \valid                                             1         1                                                                    1
+     5 \wdata                                             1         1                                     00000000000000000000000000000001
+     5 \we                                                1         1                                                                    1
+     5 \wr                                                0         0                                                                    0
+  ---- ---------------------------------------- ----------- --------- --------------------------------------------------------------------
+     6 \addr                                              0         0                                     00000000000000000000000000000000
+     6 \busy                                              1         1                                                                    1
+     6 \clk                                               0         0                                                                    0
+     6 \done                                              0         0                                                                    0
+     6 \error                                             0         0                                                                    0
+     6 \irq                                               0         0                                                                    0
+     6 \mem_data                                          0         0                                     00000000000000000000000000000000
+     6 \payload                                 -1560281089  a2ffffff                                     10100010111111111111111111111111
+     6 \rdata                                             0         0                                     00000000000000000000000000000000
+     6 \ready                                             1         1                                                                    1
+     6 \regno                                             4         4                                                                  100
+     6 \rst                                               0         0                                                                    0
+     6 \start                                             0         0                                                                    0
+     6 \valid                                             1         1                                                                    1
+     6 \wdata                                            65        41                                     00000000000000000000000001000001
+     6 \we                                                1         1                                                                    1
+     6 \wr                                                1         1                                                                    1
+  ---- ---------------------------------------- ----------- --------- --------------------------------------------------------------------
+     7 \addr                                            260       104                                     00000000000000000000000100000100
+     7 \busy                                              0         0                                                                    0
+     7 \clk                                               0         0                                                                    0
+     7 \done                                              1         1                                                                    1
+     7 \error                                             0         0                                                                    0
+     7 \irq                                               0         0                                                                    0
+     7 \mem_data                                          0         0                                     00000000000000000000000000000000
+     7 \payload                                 -1560281089  a2ffffff                                     10100010111111111111111111111111
+     7 \rdata                                             0         0                                     00000000000000000000000000000000
+     7 \ready                                             0         0                                                                    0
+     7 \regno                                             3         3                                                                  011
+     7 \rst                                               0         0                                                                    0
+     7 \start                                             0         0                                                                    0
+     7 \valid                                             0         0                                                                    0
+     7 \wdata                                             1         1                                     00000000000000000000000000000001
+     7 \we                                                1         1                                                                    1
+     7 \wr                                                0         0                                                                    0
+  ---- ---------------------------------------- ----------- --------- --------------------------------------------------------------------
+     8 \addr                                            260       104                                     00000000000000000000000100000100
+     8 \busy                                              0         0                                                                    0
+     8 \clk                                               0         0                                                                    0
+     8 \done                                              1         1                                                                    1
+     8 \error                                             0         0                                                                    0
+     8 \irq                                               0         0                                                                    0
+     8 \mem_data                                          0         0                                     00000000000000000000000000000000
+     8 \payload                                 -1560281089  a2ffffff                                     10100010111111111111111111111111
+     8 \rdata                                             0         0                                     00000000000000000000000000000000
+     8 \ready                                             0         0                                                                    0
+     8 \regno                                             4         4                                                                  100
+     8 \rst                                               0         0                                                                    0
+     8 \start                                             1         1                                                                    1
+     8 \valid                                             0         0                                                                    0
+     8 \wdata                                           111        6f                                     00000000000000000000000001101111
+     8 \we                                                1         1                                                                    1
+     8 \wr                                                0         0                                                                    0
+  ---- ---------------------------------------- ----------- --------- --------------------------------------------------------------------
+     9 \addr                                            256       100                                     00000000000000000000000100000000
+     9 \busy                                              1         1                                                                    1
+     9 \clk                                               0         0                                                                    0
+     9 \done                                              0         0                                                                    0
+     9 \error                                             0         0                                                                    0
+     9 \irq                                               0         0                                                                    0
+     9 \mem_data                                 -318767104  ed000000                                     11101101000000000000000000000000
+     9 \payload                                 -1560281089  a2ffffff                                     10100010111111111111111111111111
+     9 \rdata                                             0         0                                     00000000000000000000000000000000
+     9 \ready                                             1         1                                                                    1
+     9 \regno                                             4         4                                                                  100
+     9 \rst                                               0         0                                                                    0
+     9 \start                                             0         0                                                                    0
+     9 \valid                                             1         1                                                                    1
+     9 \wdata                                             2         2                                     00000000000000000000000000000010
+     9 \we                                                1         1                                                                    1
+     9 \wr                                                0         0                                                                    0
+  ---- ---------------------------------------- ----------- --------- --------------------------------------------------------------------
+    10 \addr                                              0         0                                     00000000000000000000000000000000
+    10 \busy                                              1         1                                                                    1
+    10 \clk                                               0         0                                                                    0
+    10 \done                                              0         0                                                                    0
+    10 \error                                             0         0                                                                    0
+    10 \irq                                               0         0                                                                    0
+    10 \mem_data                                          0         0                                     00000000000000000000000000000000
+    10 \payload                                  -318767104  ed000000                                     11101101000000000000000000000000
+    10 \rdata                                             0         0                                     00000000000000000000000000000000
+    10 \ready                                             1         1                                                                    1
+    10 \regno                                             4         4                                                                  100
+    10 \rst                                               0         0                                                                    0
+    10 \start                                             0         0                                                                    0
+    10 \valid                                             1         1                                                                    1
+    10 \wdata                                             0         0                                     00000000000000000000000000000000
+    10 \we                                                1         1                                                                    1
+    10 \wr                                                1         1                                                                    1
+  ---- ---------------------------------------- ----------- --------- --------------------------------------------------------------------
+    11 \addr                                            260       104                                     00000000000000000000000100000100
+    11 \busy                                              0         0                                                                    0
+    11 \clk                                               0         0                                                                    0
+    11 \done                                              1         1                                                                    1
+    11 \error                                             0         0                                                                    0
+    11 \irq                                               1         1                                                                    1
+    11 \mem_data                                          0         0                                     00000000000000000000000000000000
+    11 \payload                                  -318767104  ed000000                                     11101101000000000000000000000000
+    11 \rdata                                           256       100                                     00000000000000000000000100000000
+    11 \ready                                             0         0                                                                    0
+    11 \regno                                             0         0                                                                  000
+    11 \rst                                               0         0                                                                    0
+    11 \start                                             0         0                                                                    0
+    11 \valid                                             0         0                                                                    0
+    11 \wdata                                          3706       e7a                                     00000000000000000000111001111010
+    11 \we                                                1         1                                                                    1
+    11 \wr                                                0         0                                                                    0
+  ---- ---------------------------------------- ----------- --------- --------------------------------------------------------------------
+    12 \addr                                            260       104                                     00000000000000000000000100000100
+    12 \busy                                              0         0                                                                    0
+    12 \clk                                               0         0                                                                    0
+    12 \done                                              1         1                                                                    1
+    12 \error                                             0         0                                                                    0
+    12 \irq                                               0         0                                                                    0
+    12 \mem_data                                          0         0                                     00000000000000000000000000000000
+    12 \payload                                  -318767104  ed000000                                     11101101000000000000000000000000
+    12 \rdata                                             0         0                                     00000000000000000000000000000000
+    12 \ready                                             0         0                                                                    0
+    12 \regno                                             4         4                                                                  100
+    12 \rst                                               0         0                                                                    0
+    12 \start                                             1         1                                                                    1
+    12 \valid                                             0         0                                                                    0
+    12 \wdata                                             1         1                                     00000000000000000000000000000001
+    12 \we                                                1         1                                                                    1
+    12 \wr                                                0         0                                                                    0
+
+End of script. Logfile hash: 8285dbdb8e, CPU: user 1.02s system 0.15s, MEM: 167.57 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 96% 1x sat (1 sec), 1% 5x opt_clean (0 sec), ...

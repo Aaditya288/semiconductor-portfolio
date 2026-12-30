@@ -1,0 +1,3 @@
+bash scripts/sweep.sh
+NETLIST=layouts/base_20_45/final.v SPEF=layouts/base_20_45/final.spef sta -exit sta/check.tcl >reports/poststa.log 2>&1
+! grep -i '^Error' reports/poststa.log

@@ -1,0 +1,2 @@
+FATAL: tb/processor.sv:55: step 5 got 00000014 0020a2b3 00000018 1 00000000 expected 00000014 0020a2b3 00000018 1 00000001
+PASS: the test rejected the unsigned SLT mutant.

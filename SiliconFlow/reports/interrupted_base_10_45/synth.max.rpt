@@ -1,0 +1,24 @@
+max_delay/setup group core
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+_7211_/D (sky130_fd_sc_hd__dfxtp_1)     9.70   12.37   -2.66 (VIOLATED)
+_7209_/D (sky130_fd_sc_hd__dfxtp_1)     9.63   12.19   -2.56 (VIOLATED)
+_7208_/D (sky130_fd_sc_hd__dfxtp_1)     9.69   12.07   -2.38 (VIOLATED)
+_7207_/D (sky130_fd_sc_hd__dfxtp_1)     9.63   11.89   -2.25 (VIOLATED)
+_7206_/D (sky130_fd_sc_hd__dfxtp_1)     9.69   11.65   -1.96 (VIOLATED)
+_7205_/D (sky130_fd_sc_hd__dfxtp_1)     9.69   11.51   -1.82 (VIOLATED)
+_7204_/D (sky130_fd_sc_hd__dfxtp_1)     9.66   11.40   -1.74 (VIOLATED)
+_7203_/D (sky130_fd_sc_hd__dfxtp_1)     9.66   11.25   -1.59 (VIOLATED)
+_7202_/D (sky130_fd_sc_hd__dfxtp_1)     9.66   10.99   -1.33 (VIOLATED)
+_7213_/D (sky130_fd_sc_hd__dfxtp_1)     9.69   10.75   -1.06 (VIOLATED)
+_7201_/D (sky130_fd_sc_hd__dfxtp_1)     9.63   10.68   -1.05 (VIOLATED)
+_7178_/D (sky130_fd_sc_hd__dfxtp_1)     9.71   10.71   -1.01 (VIOLATED)
+_7212_/D (sky130_fd_sc_hd__dfxtp_1)     9.69   10.60   -0.91 (VIOLATED)
+_7197_/D (sky130_fd_sc_hd__dfxtp_1)     9.66   10.53   -0.87 (VIOLATED)
+_7198_/D (sky130_fd_sc_hd__dfxtp_1)     9.66   10.46   -0.81 (VIOLATED)
+_7200_/D (sky130_fd_sc_hd__dfxtp_1)     9.66   10.38   -0.72 (VIOLATED)
+_7199_/D (sky130_fd_sc_hd__dfxtp_1)     9.63   10.13   -0.50 (VIOLATED)
+_7196_/D (sky130_fd_sc_hd__dfxtp_1)     9.69   10.01   -0.31 (VIOLATED)
+

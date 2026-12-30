@@ -1,0 +1,5 @@
+stage,launch_pin,capture_pin,launch_clock_ns,launch_Q_ns,logic_ns,wire_ns,capture_arrival_ns,slew_viol,cap_viol,fanout_viol
+synth,_7246_/Q,_7211_/D,0.0,3.4457,8.9221,0.0,12.3678,716,8,65
+placed,_7246_/Q,_7211_/D,0.0,0.3353,8.6823,0.0079,9.0255,0,0,0
+cts,_7246_/Q,_7211_/D,0.3914,0.3361,8.683,0.0079,9.4184,0,0,2
+routed,_7246_/Q,_7211_/D,0.5099,0.3536,11.4187,0.0362,12.3182,0,0,2

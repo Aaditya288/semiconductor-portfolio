@@ -1,0 +1,21 @@
+BEGIN 1 idle_reset
+PASS 1 idle_reset
+BEGIN 2 single
+PASS 2 single
+BEGIN 3 multi
+PASS 3 multi
+BEGIN 4 maximum
+PASS 4 maximum
+BEGIN 5 adjacent
+PASS 5 adjacent
+BEGIN 6 edge
+PASS 6 edge
+BEGIN 7 slow_read
+PASS 7 slow_read
+BEGIN 8 slow_write
+PASS 8 slow_write
+BEGIN 9 abort_read
+PASS 9 abort_read
+BEGIN 10 abort_write
+FATAL: verification/tb.sv:42: FSM expected=0 actual=1
+       Time: 4032000  Scope: tb.scoreboard

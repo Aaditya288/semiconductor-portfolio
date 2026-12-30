@@ -1,0 +1,37 @@
+python3 scripts/run.py --bugs
+179 cases passed, 0 failures, 37874 cycles
+Uncovered: []
+All seven detected
+yosys -p 'read_verilog -sv rtl/dma.sv; synth -top dma; stat' > reports/synth.log 2>&1
+tail -22 reports/synth.log
+   Number of ports:                 17
+   Number of port bits:            174
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1703
+     $_ANDNOT_                     588
+     $_AND_                         61
+     $_MUX_                        101
+     $_NAND_                        97
+     $_NOR_                         53
+     $_NOT_                         58
+     $_ORNOT_                       76
+     $_OR_                         234
+     $_SDFFE_PP0P_                 235
+     $_SDFF_PP0_                     1
+     $_XNOR_                        27
+     $_XOR_                        172
+
+End of script. Logfile hash: 9a09e03edb, CPU: user 0.34s system 0.01s, MEM: 27.97 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 19% 1x techmap (0 sec), 19% 33x opt_expr (0 sec), ...
+yosys -s formal/bmc.ys > reports/formal.log 2>&1
+grep SUCCESS reports/formal.log
+SAT proof finished - no model found: SUCCESS!
+yosys -s formal/reach.ys > reports/reach.log 2>&1
+grep 'model found:' reports/reach.log
+SAT solving finished - model found:
+verilator-cli --lint-only --assert rtl/dma.sv verification/properties.sv > reports/lint.log 2>&1
+bash scripts/uvm.sh
+python3 scripts/status.py

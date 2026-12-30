@@ -1,0 +1,38 @@
+Icarus Verilog version 12.0 (stable) ()
+VCD info: dumpfile results/system.vcd opened for output.
+seed=731 WAITS=2
+PASS skew, response stalls, all 16 masks and APB wait length
+PASS concurrent channels, partial write bypass and queued VALID
+PASS DECERR and SLVERR, no bank alias
+PASS GPIO
+PASS timer one-shot and periodic IRQ
+PASS UART serial timing, loopback, busy, framing and overrun
+PASS reset with AW only, W only, access, stalled R and B
+PASS 1000 randomized bank operations and final sweep
+DONE writes=554 reads=562 APB_completions=1114 wait_cycles=2134
+tb/system_tb.sv:277: $finish called at 134120000 (1ps)
+seed=109 WAITS=0
+PASS skew, response stalls, all 16 masks and APB wait length
+PASS concurrent channels, partial write bypass and queued VALID
+PASS DECERR and SLVERR, no bank alias
+PASS GPIO
+PASS timer one-shot and periodic IRQ
+PASS UART serial timing, loopback, busy, framing and overrun
+PASS reset with AW only, W only, access, stalled R and B
+PASS 1000 randomized bank operations and final sweep
+DONE writes=561 reads=555 APB_completions=1114 wait_cycles=0
+tb/system_tb.sv:277: $finish called at 111910000 (1ps)
+seed=9021 WAITS=7
+PASS skew, response stalls, all 16 masks and APB wait length
+PASS concurrent channels, partial write bypass and queued VALID
+PASS DECERR and SLVERR, no bank alias
+PASS GPIO
+PASS timer one-shot and periodic IRQ
+PASS UART serial timing, loopback, busy, framing and overrun
+PASS reset with AW only, W only, access, stalled R and B
+PASS 1000 randomized bank operations and final sweep
+DONE writes=570 reads=546 APB_completions=1114 wait_cycles=7469
+tb/system_tb.sv:277: $finish called at 186850000 (1ps)
+VCD info: dumpfile results/adapter.vcd opened for output.
+PASS adapter to subsystem, 7 requests
+tb/adapter_tb.sv:43: $finish called at 500000 (1ps)

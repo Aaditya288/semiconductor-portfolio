@@ -1,0 +1,31 @@
+digraph cpu {
+ graph [rankdir=LR, bgcolor="#f6f9fc",pad=0.25,nodesep=0.45,ranksep=0.45]
+ node [shape=box,style="rounded,filled",fillcolor="#18324d",fontcolor=white,fontname="Helvetica",margin="0.17,0.12",color="#18324d"]
+ edge [fontname="Helvetica",fontsize=10,color="#416380",fontcolor="#375577",arrowsize=.75]
+ PC [label="PC",fillcolor="#006c68"]
+ ROM [label="Instruction\nmemory"]
+ RF [label="Register file\n2 reads, 1 write",fillcolor="#006c68"]
+ DEC [label="Decoder +\ncontrol"]
+ IMM [label="Immediate\ngenerator"]
+ EX [label="ALU +\nresult select"]
+ BR [label="Branch / jump\nand next PC"]
+ RAM [label="Data memory",fillcolor="#006c68"]
+ WB [label="Write-back\nmux"]
+ PC -> ROM -> RF
+ ROM -> DEC
+ ROM -> IMM
+ RF -> EX [label="a, b"]
+ RF -> BR
+ IMM -> EX
+ IMM -> BR
+ DEC -> EX [style=dashed,label="op"]
+ DEC -> BR [style=dashed]
+ PC -> BR [label="PC"]
+ PC -> EX [label="link base"]
+ BR -> PC [label="target or PC + 4",color="#008780",constraint=false]
+ EX -> RAM [label="address"]
+ RF -> RAM [label="store data"]
+ EX -> WB [label="result"]
+ RAM -> WB [label="load"]
+ WB -> RF [label="rd data",constraint=false,color="#008780"]
+}

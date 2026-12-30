@@ -1,0 +1,7 @@
+run,period_ns,target_MHz,target_util_pct,achieved_pct,setup_slack_ns,hold_slack_ns,setup_WNS_ns,setup_TNS_ns,setup_viol,hold_viol,mapped_cells,final_nonfill_nontap_cells,area_um2,die_um2,internal_W,switching_W,leakage_W,total_W,router_markers,DRC_markers,KLayout_LVS,Netgen_LVS,status
+base_20_30,20,50.0,30,29,8.2348,-0.1118,0,0.0000,0,1,3694,3968,34289,137715.21,5.80e-03,1.27e-02,1.44e-08,1.85e-02,0,0,MISMATCH,MATCH,Routed STA
+base_20_45,20,50.0,45,42,7.9632,-0.1770,0,0.0000,0,1,3694,3970,33237,94497.834025,5.69e-03,1.23e-02,1.42e-08,1.80e-02,0,0,MISMATCH,MATCH,Routed STA
+base_20_45,40,25.0,45,42,27.9632,-0.1770,0,0.0000,0,1,3694,3970,33237,94497.834025,2.84e-03,6.15e-03,1.42e-08,8.99e-03,0,0,MISMATCH,MATCH,STA resweep
+base_20_45,10,100.0,45,42,-2.0368,-0.1770,-2.0368,-13.7404,14,1,3694,3970,33237,94497.834025,1.14e-02,2.46e-02,1.42e-08,3.60e-02,0,0,MISMATCH,MATCH,STA resweep
+base_20_60,20,50.0,60,55,8.5916,-0.0885,0,0.0000,0,1,3694,3976,32599,72595.219225,5.62e-03,1.17e-02,1.41e-08,1.73e-02,0,0,MISMATCH,MATCH,Routed STA
+split_20_45,20,50.0,45,42,9.4666,0.1655,0,0.0000,0,0,3738,4041,34145,97387.6849,4.86e-03,9.27e-03,1.50e-08,1.41e-02,0,0,MISMATCH,MATCH,Routed STA

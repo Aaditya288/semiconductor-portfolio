@@ -1,0 +1,8 @@
++ p=/tmp/base_preroute
+++ basename /tmp/base_preroute
+++ cut -d_ -f1
++ d=base
++ iverilog -g2012 -DFUNCTIONAL -DUNIT_DELAY= -s check -o results/base.post.gate tb/check.sv /home/agent/.volare/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v /home/agent/.volare/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v /tmp/base_preroute/final.v
++ vvp results/base.post.gate +DATA=results/base.mem
+PASS 14100 cycles
+tb/check.sv:30: $finish called at 282000000 (1ps)

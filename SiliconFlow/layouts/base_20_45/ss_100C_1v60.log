@@ -1,0 +1,125 @@
+Failed to load tclreadline.tcl
+OpenSTA 2.6.0 aa598a2f14 Copyright (c) 2024, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Startpoint: _7246_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: _7211_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core (rise edge)
+   0.8750    0.8750   clock network delay (propagated)
+   0.0000    0.8750 ^ _7246_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.7258    1.6008 ^ _7246_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.5711    2.1719 ^ fanout678/X (sky130_fd_sc_hd__buf_6)
+   0.8265    2.9984 ^ fanout675/X (sky130_fd_sc_hd__clkbuf_4)
+   0.8932    3.8916 ^ fanout674/X (sky130_fd_sc_hd__buf_2)
+   0.8178    4.7094 ^ fanout673/X (sky130_fd_sc_hd__buf_4)
+   0.5314    5.2408 v _4137_/Y (sky130_fd_sc_hd__nand4_1)
+   0.5885    5.8292 ^ _4203_/X (sky130_fd_sc_hd__a21bo_1)
+   0.3241    6.1533 ^ _4210_/X (sky130_fd_sc_hd__a21o_1)
+   0.4097    6.5631 v _4216_/Y (sky130_fd_sc_hd__nand3_1)
+   0.6646    7.2276 v _4218_/X (sky130_fd_sc_hd__and3_1)
+   0.9877    8.2154 ^ _4229_/Y (sky130_fd_sc_hd__nor3_2)
+   0.5754    8.7907 v _4299_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.4934    9.2841 v _4305_/X (sky130_fd_sc_hd__and3_1)
+   0.5343    9.8184 v _4386_/X (sky130_fd_sc_hd__a211o_1)
+   0.5039   10.3223 v _4387_/X (sky130_fd_sc_hd__and3_1)
+   0.9526   11.2749 v _4389_/X (sky130_fd_sc_hd__or3_1)
+   1.3399   12.6148 v _4468_/X (sky130_fd_sc_hd__or3_2)
+   0.6225   13.2373 v _4470_/X (sky130_fd_sc_hd__and4bb_1)
+   1.3554   14.5927 v _4472_/X (sky130_fd_sc_hd__or4_1)
+   0.4269   15.0196 v _4500_/Y (sky130_fd_sc_hd__a21boi_1)
+   0.4676   15.4872 v _4589_/X (sky130_fd_sc_hd__o21a_1)
+   0.6592   16.1464 ^ _4682_/X (sky130_fd_sc_hd__a2bb2o_1)
+   0.2307   16.3771 v _4779_/Y (sky130_fd_sc_hd__a22oi_2)
+   0.3249   16.7020 ^ _4886_/Y (sky130_fd_sc_hd__o22ai_2)
+   0.6022   17.3042 ^ _5100_/X (sky130_fd_sc_hd__a31o_1)
+   0.8117   18.1159 ^ _5341_/X (sky130_fd_sc_hd__a31o_1)
+   0.6642   18.7801 ^ _5608_/X (sky130_fd_sc_hd__a31o_1)
+   0.5349   19.3151 ^ _6017_/X (sky130_fd_sc_hd__a211o_1)
+   0.5624   19.8775 ^ _6339_/X (sky130_fd_sc_hd__a311o_1)
+   0.5718   20.4493 ^ _6669_/X (sky130_fd_sc_hd__a311o_1)
+   0.9430   21.3922 ^ _6688_/X (sky130_fd_sc_hd__a31o_1)
+   0.6662   22.0584 ^ _7012_/X (sky130_fd_sc_hd__o211a_1)
+   0.2548   22.3132 v _7140_/Y (sky130_fd_sc_hd__o21ai_0)
+   1.1729   23.4861 ^ _7154_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.7052   24.1913 ^ _7166_/X (sky130_fd_sc_hd__and4_1)
+   0.0001   24.1914 ^ _7211_/D (sky130_fd_sc_hd__dfxtp_2)
+            24.1914   data arrival time
+
+  20.0000   20.0000   clock core (rise edge)
+   0.9678   20.9678   clock network delay (propagated)
+  -0.2500   20.7178   clock uncertainty
+   0.0000   20.7178   clock reconvergence pessimism
+            20.7178 ^ _7211_/CLK (sky130_fd_sc_hd__dfxtp_2)
+  -0.1024   20.6154   library setup time
+            20.6154   data required time
+-------------------------------------------------------------
+            20.6154   data required time
+           -24.1914   data arrival time
+-------------------------------------------------------------
+            -3.5760   slack (VIOLATED)
+
+
+Startpoint: rst (input port clocked by core)
+Endpoint: _7282_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   0.3000    0.3000 ^ input external delay
+   0.0000    0.3000 ^ rst (in)
+   0.3858    0.6858 v _7177_/X (sky130_fd_sc_hd__and2b_1)
+   0.0001    0.6859 v _7282_/D (sky130_fd_sc_hd__dfxtp_1)
+             0.6859   data arrival time
+
+   0.0000    0.0000   clock core (rise edge)
+   1.0035    1.0035   clock network delay (propagated)
+   0.0800    1.0835   clock uncertainty
+   0.0000    1.0835   clock reconvergence pessimism
+             1.0835 ^ _7282_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.0238    1.0597   library hold time
+             1.0597   data required time
+-------------------------------------------------------------
+             1.0597   data required time
+            -0.6859   data arrival time
+-------------------------------------------------------------
+            -0.3738   slack (VIOLATED)
+
+
+tns -20.85
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+_6342_/Y                                1.47    1.97   -0.49 (VIOLATED)
+_6354_/C1                               1.50    1.97   -0.47 (VIOLATED)
+_5801_/Y                                1.49    1.66   -0.17 (VIOLATED)
+_5803_/B1                               1.50    1.66   -0.16 (VIOLATED)
+_5805_/A1                               1.50    1.66   -0.16 (VIOLATED)
+_5949_/A2                               1.50    1.66   -0.16 (VIOLATED)
+_5950_/A2                               1.50    1.66   -0.16 (VIOLATED)
+_5951_/C1                               1.50    1.66   -0.16 (VIOLATED)
+_4104_/Y                                1.47    1.59   -0.11 (VIOLATED)
+_4239_/C                                1.50    1.59   -0.09 (VIOLATED)
+_4105_/B                                1.50    1.59   -0.09 (VIOLATED)
+_3775_/Y                                1.50    1.50   -0.00 (VIOLATED)
+
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+_6342_/Y                                0.03    0.04   -0.01 (VIOLATED)
+_5801_/Y                                0.04    0.04   -0.01 (VIOLATED)
+_4104_/Y                                0.03    0.03   -0.00 (VIOLATED)
+_3775_/Y                                0.09    0.09   -0.00 (VIOLATED)
+

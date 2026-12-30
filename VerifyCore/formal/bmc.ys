@@ -1,0 +1,5 @@
+read_verilog -formal -sv rtl/dma.sv
+prep -top dma
+async2sync
+chformal -lower
+sat -seq 12 -set-assumes -prove-asserts -verify -show-ports

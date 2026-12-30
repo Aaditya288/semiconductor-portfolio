@@ -1,0 +1,20 @@
++ python3 reference_model/generate.py
+base valid outputs 12055
+split valid outputs 12042
++ for d in base split
++ opts=()
++ [[ base == split ]]
++ iverilog -g2012 -s check -o results/base.sim rtl/alu.sv tb/check.sv
++ vvp results/base.sim +DATA=results/base.mem +TRACE=results/base.vcd
+VCD info: dumpfile results/base.vcd opened for output.
+PASS 14100 cycles
+tb/check.sv:30: $finish called at 282000000 (1ps)
++ for d in base split
++ opts=()
++ [[ split == split ]]
++ opts=(-DSPLIT)
++ iverilog -g2012 -s check -DSPLIT -o results/split.sim rtl/alu.sv tb/check.sv
++ vvp results/split.sim +DATA=results/split.mem +TRACE=results/split.vcd
+VCD info: dumpfile results/split.vcd opened for output.
+PASS 14100 cycles
+tb/check.sv:30: $finish called at 282000000 (1ps)

@@ -1,0 +1,5 @@
+BEGIN 1 idle_reset
+PASS 1 idle_reset
+BEGIN 2 single
+FATAL: verification/tb.sv:45: COUNT
+       Time: 182000  Scope: tb.scoreboard

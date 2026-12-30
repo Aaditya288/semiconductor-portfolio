@@ -1,0 +1,9 @@
+click==8.1.8
+klayout==0.29.12
+matplotlib==3.10.8
+openlane==2.3.10
+pyosys==0.58
+socksio==1.0.0
+verilator==5.54.0
+volare==0.20.6
+uv==0.13.15

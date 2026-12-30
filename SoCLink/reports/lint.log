@@ -1,0 +1,6 @@
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.168 MB sources in 9 modules, into 0.091 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.036 s (elab=0.005, cvt=0.011, bld=0.000); cpu 0.036 s on 1 threads; allocated 15.035 MB
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.168 MB sources in 9 modules, into 0.033 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.009 s (elab=0.001, cvt=0.003, bld=0.000); cpu 0.009 s on 1 threads; allocated 14.566 MB

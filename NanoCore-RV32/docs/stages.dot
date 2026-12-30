@@ -1,0 +1,16 @@
+digraph pipe {
+ graph [rankdir=LR,bgcolor="#f6f9fc",pad=0.3,ranksep=0.5]
+ node [shape=box,style="rounded,filled",fillcolor="#18324d",fontcolor=white,fontname="Helvetica",margin="0.19,0.17",color="#18324d"]
+ edge [fontname="Helvetica",fontsize=11,color="#416380",fontcolor="#375577"]
+ F [label="IF\nPC + fetch"]
+ D [label="ID\nDecode + read"]
+ X [label="EX\nALU + redirect",fillcolor="#006c68"]
+ M [label="MEM\nLoad / store"]
+ W [label="WB\nRetire + write"]
+ F -> D -> X -> M -> W
+ X -> F [label="redirect / hold PC",constraint=false,color="#b35318"]
+ X -> D [label="kill / hold",constraint=false,color="#b35318"]
+ M -> X [label="forward result",color="#008780",constraint=false]
+ W -> X [label="forward including load",color="#008780",constraint=false]
+ W -> D [label="write-back bypass",color="#008780",constraint=false]
+}

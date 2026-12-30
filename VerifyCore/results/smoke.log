@@ -1,0 +1,59 @@
+UVM_INFO /workspace/scratch/af72dcfe97a7/VerifyCore/build/1800.2-2020.3.1/src/base/uvm_root.svh(476) @ 0: reporter [UVM/RELNOTES] 
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  This implementation of the UVM Library deviates from the 1800.2-2020
+  standard.  See the DEVIATIONS.md file contained in the release
+  for more details.
+
+----------------------------------------------------------------
+Accellera:1800.2:UVM:2020.3.1
+
+All copyright owners for this kit are listed in NOTICE.txt
+All Rights Reserved Worldwide
+----------------------------------------------------------------
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_WARNING /workspace/scratch/af72dcfe97a7/VerifyCore/build/1800.2-2020.3.1/src/base/uvm_root.svh(549) @ 0: reporter [NO_DPI_USED] We are thinking of removing support for UVM_NO_DPI.  Please try this test without it and evaluate the impact
+UVM_INFO @ 0: reporter [RNTST] Running test smoke...
+UVM_INFO /workspace/scratch/af72dcfe97a7/VerifyCore/build/1800.2-2020.3.1/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_WARNING /workspace/scratch/af72dcfe97a7/VerifyCore/build/1800.2-2020.3.1/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
+UVM_INFO uvm/top.sv(88) @ 125: uvm_test_top.e.sb [COPY] src=000003d0 dst=00000848 words=1 irq=0
+UVM_INFO uvm/top.sv(88) @ 215: uvm_test_top.e.sb [COPY] src=000001a4 dst=00000948 words=1 irq=1
+UVM_INFO uvm/top.sv(88) @ 2195: uvm_test_top.e.sb [COPY] src=000001c8 dst=00000a88 words=64 irq=0
+UVM_INFO uvm/top.sv(88) @ 4175: uvm_test_top.e.sb [COPY] src=0000006c dst=00000950 words=64 irq=1
+UVM_INFO uvm/top.sv(88) @ 4445: uvm_test_top.e.sb [COPY] src=000001f8 dst=0000091c words=7 irq=0
+UVM_INFO uvm/top.sv(88) @ 4715: uvm_test_top.e.sb [COPY] src=00000014 dst=00000954 words=7 irq=1
+UVM_INFO uvm/top.sv(88) @ 6425: uvm_test_top.e.sb [COPY] src=00000108 dst=00000974 words=55 irq=1
+UVM_INFO uvm/top.sv(88) @ 7895: uvm_test_top.e.sb [COPY] src=000001c4 dst=000009d0 words=47 irq=0
+UVM_INFO uvm/top.sv(88) @ 8645: uvm_test_top.e.sb [COPY] src=000003a4 dst=000008c0 words=23 irq=0
+UVM_INFO uvm/top.sv(88) @ 10595: uvm_test_top.e.sb [COPY] src=00000384 dst=00000958 words=63 irq=1
+UVM_INFO uvm/top.sv(88) @ 11825: uvm_test_top.e.sb [COPY] src=000002ec dst=00000954 words=39 irq=0
+UVM_INFO uvm/top.sv(88) @ 12575: uvm_test_top.e.sb [COPY] src=000002f8 dst=00000abc words=23 irq=0
+UVM_INFO uvm/top.sv(110) @ 12580: uvm_test_top.e.cov [BIN] size=0 irq=0 hits=1
+UVM_INFO uvm/top.sv(110) @ 12580: uvm_test_top.e.cov [BIN] size=0 irq=1 hits=1
+UVM_INFO uvm/top.sv(110) @ 12580: uvm_test_top.e.cov [BIN] size=1 irq=0 hits=5
+UVM_INFO uvm/top.sv(110) @ 12580: uvm_test_top.e.cov [BIN] size=1 irq=1 hits=3
+UVM_INFO uvm/top.sv(110) @ 12580: uvm_test_top.e.cov [BIN] size=2 irq=0 hits=1
+UVM_INFO uvm/top.sv(110) @ 12580: uvm_test_top.e.cov [BIN] size=2 irq=1 hits=1
+UVM_INFO /workspace/scratch/af72dcfe97a7/VerifyCore/build/1800.2-2020.3.1/src/base/uvm_report_server.svh(1009) @ 12580: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   21
+UVM_WARNING :    2
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[BIN]     6
+[COPY]    12
+[NO_DPI_USED]     1
+[NO_VISIT_CHECK]     1
+[RNTST]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+- /workspace/scratch/af72dcfe97a7/VerifyCore/build/1800.2-2020.3.1/src/base/uvm_root.svh:633: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 13ns; walltime 0.181 s; speed 69.383 ns/s
+- Verilator: cpu 0.035 s on 1 threads; allocated 12 MB

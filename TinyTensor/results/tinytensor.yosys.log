@@ -1,0 +1,1139 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Running command `
+      read_verilog -sv rtl/*.v
+      hierarchy -check -top tinytensor
+      proc; flatten; opt
+      tee -o results/tinytensor.rtl.rpt stat -width
+      synth -top tinytensor
+      check -assert
+      tee -o results/tinytensor.cells.rpt stat
+      write_verilog -noattr results/tinytensor.v
+    ' --
+
+1. Executing Verilog-2005 frontend: rtl/control.v
+Parsing SystemVerilog input from `rtl/control.v' to AST representation.
+Generating RTLIL representation for module `\control'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/mesh.v
+Parsing SystemVerilog input from `rtl/mesh.v' to AST representation.
+Generating RTLIL representation for module `\mesh'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/pe.v
+Parsing SystemVerilog input from `rtl/pe.v' to AST representation.
+Generating RTLIL representation for module `\pe'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/serial_mac.v
+Parsing SystemVerilog input from `rtl/serial_mac.v' to AST representation.
+Generating RTLIL representation for module `\serial_mac'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/skew.v
+Parsing SystemVerilog input from `rtl/skew.v' to AST representation.
+Generating RTLIL representation for module `\skew'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/tinytensor.v
+Parsing SystemVerilog input from `rtl/tinytensor.v' to AST representation.
+Generating RTLIL representation for module `\tinytensor'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \tinytensor
+Used module:     \mesh
+Used module:         \pe
+Used module:     \skew
+Used module:     \control
+Reprocessing module mesh because instantiated module pe has become available.
+Generating RTLIL representation for module `\mesh'.
+
+7.2. Analyzing design hierarchy..
+Top module:  \tinytensor
+Used module:     \mesh
+Used module:         \pe
+Used module:     \skew
+Used module:     \control
+
+7.3. Analyzing design hierarchy..
+Top module:  \tinytensor
+Used module:     \mesh
+Used module:         \pe
+Used module:     \skew
+Used module:     \control
+Removing unused module `\serial_mac'.
+Removed 1 unused modules.
+Mapping positional arguments of cell tinytensor.array_q (mesh).
+Mapping positional arguments of cell tinytensor.inputs_q (skew).
+Mapping positional arguments of cell tinytensor.ctrl (control).
+
+8. Executing PROC pass (convert processes to netlists).
+
+8.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$rtl/skew.v:8$55 in module skew.
+Marked 2 switch rules as full_case in process $proc$rtl/skew.v:8$52 in module skew.
+Marked 2 switch rules as full_case in process $proc$rtl/skew.v:8$49 in module skew.
+Marked 2 switch rules as full_case in process $proc$rtl/skew.v:8$46 in module skew.
+Marked 1 switch rules as full_case in process $proc$rtl/pe.v:7$10 in module pe.
+Marked 3 switch rules as full_case in process $proc$rtl/control.v:7$5 in module control.
+Removed a total of 0 dead cases.
+
+8.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 40 assignments to connections.
+
+8.4. Executing PROC_INIT pass (extract init attributes).
+
+8.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~18 debug messages>
+
+8.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\skew.$proc$rtl/skew.v:8$55'.
+     1/2: $0\lane[3].col[55:0]
+     2/2: $0\lane[3].row[55:0]
+Creating decoders for process `\skew.$proc$rtl/skew.v:8$52'.
+     1/2: $0\lane[2].col[47:0]
+     2/2: $0\lane[2].row[47:0]
+Creating decoders for process `\skew.$proc$rtl/skew.v:8$49'.
+     1/2: $0\lane[1].col[39:0]
+     2/2: $0\lane[1].row[39:0]
+Creating decoders for process `\skew.$proc$rtl/skew.v:8$46'.
+     1/2: $0\lane[0].col[31:0]
+     2/2: $0\lane[0].row[31:0]
+Creating decoders for process `\mesh.$proc$rtl/mesh.v:0$139'.
+Creating decoders for process `\pe.$proc$rtl/pe.v:7$10'.
+     1/3: $0\sum[31:0]
+     2/3: $0\south[7:0]
+     3/3: $0\east[7:0]
+Creating decoders for process `\control.$proc$rtl/control.v:7$5'.
+     1/3: $0\done[0:0]
+     2/3: $0\count[5:0]
+     3/3: $0\busy[0:0]
+
+8.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\mesh.\h[0]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[1]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[2]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[3]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[4]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[5]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[6]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[7]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[8]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[9]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[10]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[11]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[12]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[13]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[14]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[15]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[16]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[17]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[18]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\h[19]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[0]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[1]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[2]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[3]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[4]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[5]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[6]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[7]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[8]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[9]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[10]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[11]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[12]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[13]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[14]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[15]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[16]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[17]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[18]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+No latch inferred for signal `\mesh.\v[19]' from process `\mesh.$proc$rtl/mesh.v:0$139'.
+
+8.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\skew.\lane[3].row' using process `\skew.$proc$rtl/skew.v:8$55'.
+  created $dff cell `$procdff$252' with positive edge clock.
+Creating register for signal `\skew.\lane[3].col' using process `\skew.$proc$rtl/skew.v:8$55'.
+  created $dff cell `$procdff$253' with positive edge clock.
+Creating register for signal `\skew.\lane[2].row' using process `\skew.$proc$rtl/skew.v:8$52'.
+  created $dff cell `$procdff$254' with positive edge clock.
+Creating register for signal `\skew.\lane[2].col' using process `\skew.$proc$rtl/skew.v:8$52'.
+  created $dff cell `$procdff$255' with positive edge clock.
+Creating register for signal `\skew.\lane[1].row' using process `\skew.$proc$rtl/skew.v:8$49'.
+  created $dff cell `$procdff$256' with positive edge clock.
+Creating register for signal `\skew.\lane[1].col' using process `\skew.$proc$rtl/skew.v:8$49'.
+  created $dff cell `$procdff$257' with positive edge clock.
+Creating register for signal `\skew.\lane[0].row' using process `\skew.$proc$rtl/skew.v:8$46'.
+  created $dff cell `$procdff$258' with positive edge clock.
+Creating register for signal `\skew.\lane[0].col' using process `\skew.$proc$rtl/skew.v:8$46'.
+  created $dff cell `$procdff$259' with positive edge clock.
+Creating register for signal `\pe.\east' using process `\pe.$proc$rtl/pe.v:7$10'.
+  created $dff cell `$procdff$260' with positive edge clock.
+Creating register for signal `\pe.\south' using process `\pe.$proc$rtl/pe.v:7$10'.
+  created $dff cell `$procdff$261' with positive edge clock.
+Creating register for signal `\pe.\sum' using process `\pe.$proc$rtl/pe.v:7$10'.
+  created $dff cell `$procdff$262' with positive edge clock.
+Creating register for signal `\control.\busy' using process `\control.$proc$rtl/control.v:7$5'.
+  created $dff cell `$procdff$263' with positive edge clock.
+Creating register for signal `\control.\done' using process `\control.$proc$rtl/control.v:7$5'.
+  created $dff cell `$procdff$264' with positive edge clock.
+Creating register for signal `\control.\count' using process `\control.$proc$rtl/control.v:7$5'.
+  created $dff cell `$procdff$265' with positive edge clock.
+
+8.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\skew.$proc$rtl/skew.v:8$55'.
+Removing empty process `skew.$proc$rtl/skew.v:8$55'.
+Found and cleaned up 3 empty switches in `\skew.$proc$rtl/skew.v:8$52'.
+Removing empty process `skew.$proc$rtl/skew.v:8$52'.
+Found and cleaned up 3 empty switches in `\skew.$proc$rtl/skew.v:8$49'.
+Removing empty process `skew.$proc$rtl/skew.v:8$49'.
+Found and cleaned up 3 empty switches in `\skew.$proc$rtl/skew.v:8$46'.
+Removing empty process `skew.$proc$rtl/skew.v:8$46'.
+Removing empty process `mesh.$proc$rtl/mesh.v:0$139'.
+Found and cleaned up 2 empty switches in `\pe.$proc$rtl/pe.v:7$10'.
+Removing empty process `pe.$proc$rtl/pe.v:7$10'.
+Found and cleaned up 4 empty switches in `\control.$proc$rtl/control.v:7$5'.
+Removing empty process `control.$proc$rtl/control.v:7$5'.
+Cleaned up 18 empty switches.
+
+8.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module skew.
+<suppressed ~8 debug messages>
+Optimizing module mesh.
+Optimizing module pe.
+Optimizing module tinytensor.
+Optimizing module control.
+
+9. Executing FLATTEN pass (flatten design).
+Deleting now unused module skew.
+Deleting now unused module mesh.
+Deleting now unused module pe.
+Deleting now unused module control.
+<suppressed ~19 debug messages>
+
+10. Executing OPT pass (performing simple optimizations).
+
+10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+Removed a total of 0 cells.
+
+10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinytensor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\ctrl.$procmux$244: \ctrl.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\ctrl.$procmux$242: \ctrl.busy -> 1'1
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~59 debug messages>
+
+10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinytensor.
+Performed a total of 0 changes.
+
+10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+Removed a total of 0 cells.
+
+10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\inputs_q.$procdff$256 ($dff) from module tinytensor (D = $flatten\inputs_q.$procmux$183_Y [39:8], Q = \inputs_q.lane[1].row [39:8], rval = 0).
+Adding SRST signal on $flatten\inputs_q.$procdff$256 ($dff) from module tinytensor (D = $flatten\inputs_q.$procmux$180_Y [7:0], Q = \inputs_q.lane[1].row [7:0], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$286 ($sdff) from module tinytensor (D = $flatten\inputs_q.$shr$rtl/skew.v:17$50_Y [7:0], Q = \inputs_q.lane[1].row [7:0]).
+Adding EN signal on $auto$ff.cc:266:slice$285 ($sdff) from module tinytensor (D = $flatten\inputs_q.$procmux$183_Y [39:8], Q = \inputs_q.lane[1].row [39:8]).
+Adding SRST signal on $flatten\ctrl.$procdff$265 ($dff) from module tinytensor (D = $flatten\ctrl.$procmux$233_Y, Q = \ctrl.count, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:266:slice$293 ($sdff) from module tinytensor (D = $flatten\ctrl.$add$rtl/control.v:21$7_Y, Q = \ctrl.count).
+Adding SRST signal on $flatten\ctrl.$procdff$264 ($dff) from module tinytensor (D = $flatten\ctrl.$procmux$220_Y, Q = \ctrl.done, rval = 1'0).
+Adding SRST signal on $flatten\ctrl.$procdff$263 ($dff) from module tinytensor (D = $flatten\ctrl.$procmux$247_Y, Q = \ctrl.busy, rval = 1'0).
+Adding SRST signal on $flatten\inputs_q.$procdff$257 ($dff) from module tinytensor (D = $flatten\inputs_q.$procmux$175_Y [39:8], Q = \inputs_q.lane[1].col [39:8], rval = 0).
+Adding SRST signal on $flatten\inputs_q.$procdff$257 ($dff) from module tinytensor (D = $flatten\inputs_q.$procmux$172_Y [7:0], Q = \inputs_q.lane[1].col [7:0], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$308 ($sdff) from module tinytensor (D = $flatten\inputs_q.$shr$rtl/skew.v:18$51_Y [7:0], Q = \inputs_q.lane[1].col [7:0]).
+Adding EN signal on $auto$ff.cc:266:slice$307 ($sdff) from module tinytensor (D = $flatten\inputs_q.$procmux$175_Y [39:8], Q = \inputs_q.lane[1].col [39:8]).
+Adding SRST signal on $flatten\inputs_q.$procdff$252 ($dff) from module tinytensor (D = $flatten\inputs_q.$procmux$151_Y [55:24], Q = \inputs_q.lane[3].row [55:24], rval = 0).
+Adding SRST signal on $flatten\inputs_q.$procdff$252 ($dff) from module tinytensor (D = $flatten\inputs_q.$procmux$148_Y [23:0], Q = \inputs_q.lane[3].row [23:0], rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$316 ($sdff) from module tinytensor (D = $flatten\inputs_q.$shr$rtl/skew.v:17$56_Y [23:0], Q = \inputs_q.lane[3].row [23:0]).
+Adding EN signal on $auto$ff.cc:266:slice$315 ($sdff) from module tinytensor (D = $flatten\inputs_q.$procmux$151_Y [55:24], Q = \inputs_q.lane[3].row [55:24]).
+Adding SRST signal on $flatten\inputs_q.$procdff$254 ($dff) from module tinytensor (D = $flatten\inputs_q.$procmux$167_Y [47:16], Q = \inputs_q.lane[2].row [47:16], rval = 0).
+Adding SRST signal on $flatten\inputs_q.$procdff$254 ($dff) from module tinytensor (D = $flatten\inputs_q.$procmux$164_Y [15:0], Q = \inputs_q.lane[2].row [15:0], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$324 ($sdff) from module tinytensor (D = $flatten\inputs_q.$shr$rtl/skew.v:17$53_Y [15:0], Q = \inputs_q.lane[2].row [15:0]).
+Adding EN signal on $auto$ff.cc:266:slice$323 ($sdff) from module tinytensor (D = $flatten\inputs_q.$procmux$167_Y [47:16], Q = \inputs_q.lane[2].row [47:16]).
+Adding SRST signal on $flatten\inputs_q.$procdff$255 ($dff) from module tinytensor (D = $flatten\inputs_q.$procmux$159_Y [47:16], Q = \inputs_q.lane[2].col [47:16], rval = 0).
+Adding SRST signal on $flatten\inputs_q.$procdff$255 ($dff) from module tinytensor (D = $flatten\inputs_q.$procmux$156_Y [15:0], Q = \inputs_q.lane[2].col [15:0], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$332 ($sdff) from module tinytensor (D = $flatten\inputs_q.$shr$rtl/skew.v:18$54_Y [15:0], Q = \inputs_q.lane[2].col [15:0]).
+Adding EN signal on $auto$ff.cc:266:slice$331 ($sdff) from module tinytensor (D = $flatten\inputs_q.$procmux$159_Y [47:16], Q = \inputs_q.lane[2].col [47:16]).
+Adding SRST signal on $flatten\inputs_q.$procdff$258 ($dff) from module tinytensor (D = $flatten\inputs_q.$procmux$199_Y, Q = \inputs_q.lane[0].row, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$339 ($sdff) from module tinytensor (D = $flatten\inputs_q.$procmux$199_Y, Q = \inputs_q.lane[0].row).
+Adding SRST signal on $flatten\inputs_q.$procdff$259 ($dff) from module tinytensor (D = $flatten\inputs_q.$procmux$191_Y, Q = \inputs_q.lane[0].col, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$343 ($sdff) from module tinytensor (D = $flatten\inputs_q.$procmux$191_Y, Q = \inputs_q.lane[0].col).
+Adding SRST signal on $flatten\inputs_q.$procdff$253 ($dff) from module tinytensor (D = $flatten\inputs_q.$procmux$143_Y [55:24], Q = \inputs_q.lane[3].col [55:24], rval = 0).
+Adding SRST signal on $flatten\inputs_q.$procdff$253 ($dff) from module tinytensor (D = $flatten\inputs_q.$procmux$140_Y [23:0], Q = \inputs_q.lane[3].col [23:0], rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$348 ($sdff) from module tinytensor (D = $flatten\inputs_q.$shr$rtl/skew.v:18$57_Y [23:0], Q = \inputs_q.lane[3].col [23:0]).
+Adding EN signal on $auto$ff.cc:266:slice$347 ($sdff) from module tinytensor (D = $flatten\inputs_q.$procmux$143_Y [55:24], Q = \inputs_q.lane[3].col [55:24]).
+Adding SRST signal on $flatten\array_q.\row[3].col[3].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[3].col[3].u_pe.$procmux$214_Y, Q = \array_q.row[3].col[3].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$355 ($sdff) from module tinytensor (D = \array_q.row[3].col[3].u_pe.west, Q = \array_q.row[3].col[3].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[3].col[3].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[3].col[3].u_pe.$procmux$209_Y, Q = \array_q.row[3].col[3].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$357 ($sdff) from module tinytensor (D = \array_q.row[3].col[3].u_pe.north, Q = \array_q.row[3].col[3].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[3].col[3].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[3].col[3].u_pe.$procmux$204_Y, Q = \array_q.row[3].col[3].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$359 ($sdff) from module tinytensor (D = $flatten\array_q.\row[3].col[3].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[3].col[3].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[3].col[2].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[3].col[2].u_pe.$procmux$214_Y, Q = \array_q.row[3].col[2].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$361 ($sdff) from module tinytensor (D = \array_q.row[3].col[2].u_pe.west, Q = \array_q.row[3].col[2].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[3].col[2].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[3].col[2].u_pe.$procmux$209_Y, Q = \array_q.row[3].col[2].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$363 ($sdff) from module tinytensor (D = \array_q.row[3].col[2].u_pe.north, Q = \array_q.row[3].col[2].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[3].col[2].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[3].col[2].u_pe.$procmux$204_Y, Q = \array_q.row[3].col[2].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$365 ($sdff) from module tinytensor (D = $flatten\array_q.\row[3].col[2].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[3].col[2].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[3].col[1].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[3].col[1].u_pe.$procmux$214_Y, Q = \array_q.row[3].col[1].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$367 ($sdff) from module tinytensor (D = \array_q.row[3].col[1].u_pe.west, Q = \array_q.row[3].col[1].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[3].col[1].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[3].col[1].u_pe.$procmux$209_Y, Q = \array_q.row[3].col[1].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$369 ($sdff) from module tinytensor (D = \array_q.row[3].col[1].u_pe.north, Q = \array_q.row[3].col[1].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[3].col[1].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[3].col[1].u_pe.$procmux$204_Y, Q = \array_q.row[3].col[1].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$371 ($sdff) from module tinytensor (D = $flatten\array_q.\row[3].col[1].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[3].col[1].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[3].col[0].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[3].col[0].u_pe.$procmux$214_Y, Q = \array_q.row[3].col[0].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$373 ($sdff) from module tinytensor (D = \array_q.row[3].col[0].u_pe.west, Q = \array_q.row[3].col[0].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[3].col[0].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[3].col[0].u_pe.$procmux$209_Y, Q = \array_q.row[3].col[0].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$375 ($sdff) from module tinytensor (D = \array_q.row[3].col[0].u_pe.north, Q = \array_q.row[3].col[0].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[3].col[0].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[3].col[0].u_pe.$procmux$204_Y, Q = \array_q.row[3].col[0].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$377 ($sdff) from module tinytensor (D = $flatten\array_q.\row[3].col[0].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[3].col[0].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[2].col[3].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[2].col[3].u_pe.$procmux$214_Y, Q = \array_q.row[2].col[3].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$379 ($sdff) from module tinytensor (D = \array_q.row[2].col[3].u_pe.west, Q = \array_q.row[2].col[3].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[2].col[3].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[2].col[3].u_pe.$procmux$209_Y, Q = \array_q.row[2].col[3].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$381 ($sdff) from module tinytensor (D = \array_q.row[2].col[3].u_pe.north, Q = \array_q.row[2].col[3].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[2].col[3].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[2].col[3].u_pe.$procmux$204_Y, Q = \array_q.row[2].col[3].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$383 ($sdff) from module tinytensor (D = $flatten\array_q.\row[2].col[3].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[2].col[3].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[2].col[2].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[2].col[2].u_pe.$procmux$214_Y, Q = \array_q.row[2].col[2].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$385 ($sdff) from module tinytensor (D = \array_q.row[2].col[2].u_pe.west, Q = \array_q.row[2].col[2].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[2].col[2].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[2].col[2].u_pe.$procmux$209_Y, Q = \array_q.row[2].col[2].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$387 ($sdff) from module tinytensor (D = \array_q.row[2].col[2].u_pe.north, Q = \array_q.row[2].col[2].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[2].col[2].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[2].col[2].u_pe.$procmux$204_Y, Q = \array_q.row[2].col[2].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$389 ($sdff) from module tinytensor (D = $flatten\array_q.\row[2].col[2].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[2].col[2].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[2].col[1].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[2].col[1].u_pe.$procmux$214_Y, Q = \array_q.row[2].col[1].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$391 ($sdff) from module tinytensor (D = \array_q.row[2].col[1].u_pe.west, Q = \array_q.row[2].col[1].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[2].col[1].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[2].col[1].u_pe.$procmux$209_Y, Q = \array_q.row[2].col[1].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$393 ($sdff) from module tinytensor (D = \array_q.row[2].col[1].u_pe.north, Q = \array_q.row[2].col[1].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[2].col[1].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[2].col[1].u_pe.$procmux$204_Y, Q = \array_q.row[2].col[1].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$395 ($sdff) from module tinytensor (D = $flatten\array_q.\row[2].col[1].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[2].col[1].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[2].col[0].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[2].col[0].u_pe.$procmux$214_Y, Q = \array_q.row[2].col[0].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$397 ($sdff) from module tinytensor (D = \array_q.row[2].col[0].u_pe.west, Q = \array_q.row[2].col[0].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[2].col[0].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[2].col[0].u_pe.$procmux$209_Y, Q = \array_q.row[2].col[0].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$399 ($sdff) from module tinytensor (D = \array_q.row[2].col[0].u_pe.north, Q = \array_q.row[2].col[0].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[2].col[0].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[2].col[0].u_pe.$procmux$204_Y, Q = \array_q.row[2].col[0].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$401 ($sdff) from module tinytensor (D = $flatten\array_q.\row[2].col[0].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[2].col[0].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[1].col[3].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[1].col[3].u_pe.$procmux$214_Y, Q = \array_q.row[1].col[3].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$403 ($sdff) from module tinytensor (D = \array_q.row[1].col[3].u_pe.west, Q = \array_q.row[1].col[3].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[1].col[3].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[1].col[3].u_pe.$procmux$209_Y, Q = \array_q.row[1].col[3].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$405 ($sdff) from module tinytensor (D = \array_q.row[1].col[3].u_pe.north, Q = \array_q.row[1].col[3].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[1].col[3].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[1].col[3].u_pe.$procmux$204_Y, Q = \array_q.row[1].col[3].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$407 ($sdff) from module tinytensor (D = $flatten\array_q.\row[1].col[3].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[1].col[3].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[1].col[2].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[1].col[2].u_pe.$procmux$214_Y, Q = \array_q.row[1].col[2].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$409 ($sdff) from module tinytensor (D = \array_q.row[1].col[2].u_pe.west, Q = \array_q.row[1].col[2].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[1].col[2].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[1].col[2].u_pe.$procmux$209_Y, Q = \array_q.row[1].col[2].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$411 ($sdff) from module tinytensor (D = \array_q.row[1].col[2].u_pe.north, Q = \array_q.row[1].col[2].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[1].col[2].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[1].col[2].u_pe.$procmux$204_Y, Q = \array_q.row[1].col[2].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$413 ($sdff) from module tinytensor (D = $flatten\array_q.\row[1].col[2].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[1].col[2].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[1].col[1].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[1].col[1].u_pe.$procmux$214_Y, Q = \array_q.row[1].col[1].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$415 ($sdff) from module tinytensor (D = \array_q.row[1].col[1].u_pe.west, Q = \array_q.row[1].col[1].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[1].col[1].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[1].col[1].u_pe.$procmux$209_Y, Q = \array_q.row[1].col[1].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$417 ($sdff) from module tinytensor (D = \array_q.row[1].col[1].u_pe.north, Q = \array_q.row[1].col[1].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[1].col[1].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[1].col[1].u_pe.$procmux$204_Y, Q = \array_q.row[1].col[1].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$419 ($sdff) from module tinytensor (D = $flatten\array_q.\row[1].col[1].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[1].col[1].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[1].col[0].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[1].col[0].u_pe.$procmux$214_Y, Q = \array_q.row[1].col[0].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$421 ($sdff) from module tinytensor (D = \array_q.row[1].col[0].u_pe.west, Q = \array_q.row[1].col[0].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[1].col[0].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[1].col[0].u_pe.$procmux$209_Y, Q = \array_q.row[1].col[0].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$423 ($sdff) from module tinytensor (D = \array_q.row[1].col[0].u_pe.north, Q = \array_q.row[1].col[0].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[1].col[0].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[1].col[0].u_pe.$procmux$204_Y, Q = \array_q.row[1].col[0].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$425 ($sdff) from module tinytensor (D = $flatten\array_q.\row[1].col[0].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[1].col[0].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[0].col[3].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[0].col[3].u_pe.$procmux$214_Y, Q = \array_q.row[0].col[3].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$427 ($sdff) from module tinytensor (D = \array_q.row[0].col[3].u_pe.west, Q = \array_q.row[0].col[3].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[0].col[3].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[0].col[3].u_pe.$procmux$209_Y, Q = \array_q.row[0].col[3].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$429 ($sdff) from module tinytensor (D = \array_q.row[0].col[3].u_pe.north, Q = \array_q.row[0].col[3].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[0].col[3].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[0].col[3].u_pe.$procmux$204_Y, Q = \array_q.row[0].col[3].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$431 ($sdff) from module tinytensor (D = $flatten\array_q.\row[0].col[3].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[0].col[3].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[0].col[2].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[0].col[2].u_pe.$procmux$214_Y, Q = \array_q.row[0].col[2].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$433 ($sdff) from module tinytensor (D = \array_q.row[0].col[2].u_pe.west, Q = \array_q.row[0].col[2].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[0].col[2].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[0].col[2].u_pe.$procmux$209_Y, Q = \array_q.row[0].col[2].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$435 ($sdff) from module tinytensor (D = \array_q.row[0].col[2].u_pe.north, Q = \array_q.row[0].col[2].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[0].col[2].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[0].col[2].u_pe.$procmux$204_Y, Q = \array_q.row[0].col[2].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$437 ($sdff) from module tinytensor (D = $flatten\array_q.\row[0].col[2].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[0].col[2].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[0].col[1].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[0].col[1].u_pe.$procmux$214_Y, Q = \array_q.row[0].col[1].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$439 ($sdff) from module tinytensor (D = \array_q.row[0].col[1].u_pe.west, Q = \array_q.row[0].col[1].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[0].col[1].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[0].col[1].u_pe.$procmux$209_Y, Q = \array_q.row[0].col[1].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$441 ($sdff) from module tinytensor (D = \array_q.row[0].col[1].u_pe.north, Q = \array_q.row[0].col[1].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[0].col[1].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[0].col[1].u_pe.$procmux$204_Y, Q = \array_q.row[0].col[1].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$443 ($sdff) from module tinytensor (D = $flatten\array_q.\row[0].col[1].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[0].col[1].u_pe.sum).
+Adding SRST signal on $flatten\array_q.\row[0].col[0].u_pe.$procdff$260 ($dff) from module tinytensor (D = $flatten\array_q.\row[0].col[0].u_pe.$procmux$214_Y, Q = \array_q.row[0].col[0].u_pe.east, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$445 ($sdff) from module tinytensor (D = \array_q.row[0].col[0].u_pe.west, Q = \array_q.row[0].col[0].u_pe.east).
+Adding SRST signal on $flatten\array_q.\row[0].col[0].u_pe.$procdff$261 ($dff) from module tinytensor (D = $flatten\array_q.\row[0].col[0].u_pe.$procmux$209_Y, Q = \array_q.row[0].col[0].u_pe.south, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$447 ($sdff) from module tinytensor (D = \array_q.row[0].col[0].u_pe.north, Q = \array_q.row[0].col[0].u_pe.south).
+Adding SRST signal on $flatten\array_q.\row[0].col[0].u_pe.$procdff$262 ($dff) from module tinytensor (D = $flatten\array_q.\row[0].col[0].u_pe.$procmux$204_Y, Q = \array_q.row[0].col[0].u_pe.sum, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$449 ($sdff) from module tinytensor (D = $flatten\array_q.\row[0].col[0].u_pe.$add$rtl/pe.v:15$11_Y, Q = \array_q.row[0].col[0].u_pe.sum).
+
+10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+Removed 120 unused cells and 457 unused wires.
+<suppressed ~129 debug messages>
+
+10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+<suppressed ~8 debug messages>
+
+10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinytensor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinytensor.
+Performed a total of 0 changes.
+
+10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+<suppressed ~39 debug messages>
+Removed a total of 13 cells.
+
+10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+Removed 0 unused cells and 21 unused wires.
+<suppressed ~9 debug messages>
+
+10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinytensor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinytensor.
+Performed a total of 0 changes.
+
+10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+Removed a total of 0 cells.
+
+10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+
+10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+10.23. Finished OPT passes. (There is nothing left to do.)
+
+11. Printing statistics.
+
+=== tinytensor ===
+
+   Number of wires:                256
+   Number of wire bits:           4867
+   Number of public wires:         209
+   Number of public wire bits:    3631
+   Number of ports:                  8
+   Number of port bits:            773
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                141
+     $add_32                        16
+     $add_6                          1
+     $eq_6                           1
+     $logic_and_1                    2
+     $logic_not_1                    2
+     $mul_16                        16
+     $mux_1                          4
+     $mux_32                         4
+     $mux_40                         4
+     $mux_48                         4
+     $mux_56                         4
+     $not_1                          2
+     $or_1                           1
+     $reduce_and_2                   1
+     $reduce_bool_2                  1
+     $reduce_or_2                    1
+     $reduce_or_3                    1
+     $scopeinfo                     19
+     $sdff_1                         2
+     $sdffe_16                       2
+     $sdffe_24                       2
+     $sdffe_32                      24
+     $sdffe_6                        1
+     $sdffe_8                       26
+
+12. Executing SYNTH pass.
+
+12.1. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1.1. Analyzing design hierarchy..
+Top module:  \tinytensor
+
+12.1.2. Analyzing design hierarchy..
+Top module:  \tinytensor
+Removed 0 unused modules.
+
+12.2. Executing PROC pass (convert processes to netlists).
+
+12.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+12.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+12.2.4. Executing PROC_INIT pass (extract init attributes).
+
+12.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+12.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+12.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+12.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+12.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+12.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+12.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+12.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+12.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+
+12.5. Executing CHECK pass (checking for obvious problems).
+Checking module tinytensor...
+Found and reported 0 problems.
+
+12.6. Executing OPT pass (performing simple optimizations).
+
+12.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+12.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+Removed a total of 0 cells.
+
+12.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinytensor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+12.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinytensor.
+Performed a total of 0 changes.
+
+12.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+Removed a total of 0 cells.
+
+12.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+
+12.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+12.6.9. Finished OPT passes. (There is nothing left to do.)
+
+12.7. Executing FSM pass (extract and optimize FSM).
+
+12.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+12.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+12.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+12.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+
+12.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+12.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+12.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+12.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+12.8. Executing OPT pass (performing simple optimizations).
+
+12.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+12.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+Removed a total of 0 cells.
+
+12.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinytensor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+12.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinytensor.
+Performed a total of 0 changes.
+
+12.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+Removed a total of 0 cells.
+
+12.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+
+12.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+12.8.9. Finished OPT passes. (There is nothing left to do.)
+
+12.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 6) from port B of cell tinytensor.$flatten\ctrl.$eq$rtl/control.v:18$6 ($eq).
+
+12.10. Executing PEEPOPT pass (run peephole optimizers).
+
+12.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+
+12.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module tinytensor:
+  creating $macc model for $flatten\array_q.\row[0].col[0].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[0].col[0].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[0].col[1].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[0].col[1].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[0].col[2].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[0].col[2].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[0].col[3].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[0].col[3].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[1].col[0].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[1].col[0].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[1].col[1].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[1].col[1].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[1].col[2].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[1].col[2].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[1].col[3].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[1].col[3].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[2].col[0].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[2].col[0].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[2].col[1].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[2].col[1].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[2].col[2].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[2].col[2].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[2].col[3].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[2].col[3].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[3].col[0].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[3].col[0].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[3].col[1].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[3].col[1].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[3].col[2].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[3].col[2].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\array_q.\row[3].col[3].u_pe.$add$rtl/pe.v:15$11 ($add).
+  creating $macc model for $flatten\array_q.\row[3].col[3].u_pe.$mul$rtl/pe.v:6$9 ($mul).
+  creating $macc model for $flatten\ctrl.$add$rtl/control.v:21$7 ($add).
+  creating $alu model for $macc $flatten\ctrl.$add$rtl/control.v:21$7.
+  creating $alu model for $macc $flatten\array_q.\row[3].col[3].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[3].col[2].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[3].col[1].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[3].col[0].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[2].col[3].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[2].col[2].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[2].col[1].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[2].col[0].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[1].col[3].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[1].col[2].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[1].col[1].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[1].col[0].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[0].col[3].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[0].col[2].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[0].col[1].u_pe.$add$rtl/pe.v:15$11.
+  creating $alu model for $macc $flatten\array_q.\row[0].col[0].u_pe.$add$rtl/pe.v:15$11.
+  creating $macc cell for $flatten\array_q.\row[1].col[3].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$451
+  creating $macc cell for $flatten\array_q.\row[3].col[0].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$452
+  creating $macc cell for $flatten\array_q.\row[1].col[2].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$453
+  creating $macc cell for $flatten\array_q.\row[2].col[1].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$454
+  creating $macc cell for $flatten\array_q.\row[1].col[1].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$455
+  creating $macc cell for $flatten\array_q.\row[3].col[1].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$456
+  creating $macc cell for $flatten\array_q.\row[1].col[0].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$457
+  creating $macc cell for $flatten\array_q.\row[2].col[3].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$458
+  creating $macc cell for $flatten\array_q.\row[0].col[3].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$459
+  creating $macc cell for $flatten\array_q.\row[3].col[2].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$460
+  creating $macc cell for $flatten\array_q.\row[0].col[2].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$461
+  creating $macc cell for $flatten\array_q.\row[2].col[0].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$462
+  creating $macc cell for $flatten\array_q.\row[0].col[1].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$463
+  creating $macc cell for $flatten\array_q.\row[3].col[3].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$464
+  creating $macc cell for $flatten\array_q.\row[0].col[0].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$465
+  creating $macc cell for $flatten\array_q.\row[2].col[2].u_pe.$mul$rtl/pe.v:6$9: $auto$alumacc.cc:365:replace_macc$466
+  creating $alu cell for $flatten\array_q.\row[0].col[0].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$467
+  creating $alu cell for $flatten\array_q.\row[0].col[1].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$470
+  creating $alu cell for $flatten\array_q.\row[0].col[2].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$473
+  creating $alu cell for $flatten\array_q.\row[0].col[3].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$476
+  creating $alu cell for $flatten\array_q.\row[1].col[0].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$479
+  creating $alu cell for $flatten\array_q.\row[1].col[1].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$482
+  creating $alu cell for $flatten\array_q.\row[1].col[2].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$485
+  creating $alu cell for $flatten\array_q.\row[1].col[3].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$488
+  creating $alu cell for $flatten\array_q.\row[2].col[0].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$491
+  creating $alu cell for $flatten\array_q.\row[2].col[1].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$494
+  creating $alu cell for $flatten\array_q.\row[2].col[2].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$497
+  creating $alu cell for $flatten\array_q.\row[2].col[3].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$500
+  creating $alu cell for $flatten\array_q.\row[3].col[0].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$503
+  creating $alu cell for $flatten\array_q.\row[3].col[1].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$506
+  creating $alu cell for $flatten\array_q.\row[3].col[2].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$509
+  creating $alu cell for $flatten\array_q.\row[3].col[3].u_pe.$add$rtl/pe.v:15$11: $auto$alumacc.cc:495:replace_alu$512
+  creating $alu cell for $flatten\ctrl.$add$rtl/control.v:21$7: $auto$alumacc.cc:495:replace_alu$515
+  created 17 $alu and 16 $macc cells.
+
+12.13. Executing SHARE pass (SAT-based resource sharing).
+
+12.14. Executing OPT pass (performing simple optimizations).
+
+12.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+12.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+Removed a total of 0 cells.
+
+12.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinytensor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+12.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinytensor.
+Performed a total of 0 changes.
+
+12.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+Removed a total of 0 cells.
+
+12.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+
+12.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+12.14.9. Finished OPT passes. (There is nothing left to do.)
+
+12.15. Executing MEMORY pass.
+
+12.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+12.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+12.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+12.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+12.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+12.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+
+12.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+12.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+12.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+
+12.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+12.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+
+12.17. Executing OPT pass (performing simple optimizations).
+
+12.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+<suppressed ~6 debug messages>
+
+12.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+12.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+12.17.5. Finished fast OPT passes.
+
+12.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+12.19. Executing OPT pass (performing simple optimizations).
+
+12.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+12.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+Removed a total of 0 cells.
+
+12.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinytensor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+12.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinytensor.
+    Consolidated identical input bits for $mux cell $flatten\inputs_q.$procmux$140:
+      Old ports: A={ 32'x \inputs_q.lane[3].col [23:0] }, B={ 8'00000000 \inputs_q.lane[3].col [55:8] }, Y=$flatten\inputs_q.$procmux$140_Y
+      New ports: A={ 25'x \inputs_q.lane[3].col [23:0] }, B={ 1'0 \inputs_q.lane[3].col [55:8] }, Y=$flatten\inputs_q.$procmux$140_Y [48:0]
+      New connections: $flatten\inputs_q.$procmux$140_Y [55:49] = { $flatten\inputs_q.$procmux$140_Y [48] $flatten\inputs_q.$procmux$140_Y [48] $flatten\inputs_q.$procmux$140_Y [48] $flatten\inputs_q.$procmux$140_Y [48] $flatten\inputs_q.$procmux$140_Y [48] $flatten\inputs_q.$procmux$140_Y [48] $flatten\inputs_q.$procmux$140_Y [48] }
+    Consolidated identical input bits for $mux cell $flatten\inputs_q.$procmux$148:
+      Old ports: A={ 32'x \inputs_q.lane[3].row [23:0] }, B={ 8'00000000 \inputs_q.lane[3].row [55:8] }, Y=$flatten\inputs_q.$procmux$148_Y
+      New ports: A={ 25'x \inputs_q.lane[3].row [23:0] }, B={ 1'0 \inputs_q.lane[3].row [55:8] }, Y=$flatten\inputs_q.$procmux$148_Y [48:0]
+      New connections: $flatten\inputs_q.$procmux$148_Y [55:49] = { $flatten\inputs_q.$procmux$148_Y [48] $flatten\inputs_q.$procmux$148_Y [48] $flatten\inputs_q.$procmux$148_Y [48] $flatten\inputs_q.$procmux$148_Y [48] $flatten\inputs_q.$procmux$148_Y [48] $flatten\inputs_q.$procmux$148_Y [48] $flatten\inputs_q.$procmux$148_Y [48] }
+    Consolidated identical input bits for $mux cell $flatten\inputs_q.$procmux$156:
+      Old ports: A={ 32'x \inputs_q.lane[2].col [15:0] }, B={ 8'00000000 \inputs_q.lane[2].col [47:8] }, Y=$flatten\inputs_q.$procmux$156_Y
+      New ports: A={ 25'x \inputs_q.lane[2].col [15:0] }, B={ 1'0 \inputs_q.lane[2].col [47:8] }, Y=$flatten\inputs_q.$procmux$156_Y [40:0]
+      New connections: $flatten\inputs_q.$procmux$156_Y [47:41] = { $flatten\inputs_q.$procmux$156_Y [40] $flatten\inputs_q.$procmux$156_Y [40] $flatten\inputs_q.$procmux$156_Y [40] $flatten\inputs_q.$procmux$156_Y [40] $flatten\inputs_q.$procmux$156_Y [40] $flatten\inputs_q.$procmux$156_Y [40] $flatten\inputs_q.$procmux$156_Y [40] }
+    Consolidated identical input bits for $mux cell $flatten\inputs_q.$procmux$164:
+      Old ports: A={ 32'x \inputs_q.lane[2].row [15:0] }, B={ 8'00000000 \inputs_q.lane[2].row [47:8] }, Y=$flatten\inputs_q.$procmux$164_Y
+      New ports: A={ 25'x \inputs_q.lane[2].row [15:0] }, B={ 1'0 \inputs_q.lane[2].row [47:8] }, Y=$flatten\inputs_q.$procmux$164_Y [40:0]
+      New connections: $flatten\inputs_q.$procmux$164_Y [47:41] = { $flatten\inputs_q.$procmux$164_Y [40] $flatten\inputs_q.$procmux$164_Y [40] $flatten\inputs_q.$procmux$164_Y [40] $flatten\inputs_q.$procmux$164_Y [40] $flatten\inputs_q.$procmux$164_Y [40] $flatten\inputs_q.$procmux$164_Y [40] $flatten\inputs_q.$procmux$164_Y [40] }
+    Consolidated identical input bits for $mux cell $flatten\inputs_q.$procmux$172:
+      Old ports: A={ 32'x \inputs_q.lane[1].col [7:0] }, B={ 8'00000000 \inputs_q.lane[1].col [39:8] }, Y=$flatten\inputs_q.$procmux$172_Y
+      New ports: A={ 25'x \inputs_q.lane[1].col [7:0] }, B={ 1'0 \inputs_q.lane[1].col [39:8] }, Y=$flatten\inputs_q.$procmux$172_Y [32:0]
+      New connections: $flatten\inputs_q.$procmux$172_Y [39:33] = { $flatten\inputs_q.$procmux$172_Y [32] $flatten\inputs_q.$procmux$172_Y [32] $flatten\inputs_q.$procmux$172_Y [32] $flatten\inputs_q.$procmux$172_Y [32] $flatten\inputs_q.$procmux$172_Y [32] $flatten\inputs_q.$procmux$172_Y [32] $flatten\inputs_q.$procmux$172_Y [32] }
+    Consolidated identical input bits for $mux cell $flatten\inputs_q.$procmux$180:
+      Old ports: A={ 32'x \inputs_q.lane[1].row [7:0] }, B={ 8'00000000 \inputs_q.lane[1].row [39:8] }, Y=$flatten\inputs_q.$procmux$180_Y
+      New ports: A={ 25'x \inputs_q.lane[1].row [7:0] }, B={ 1'0 \inputs_q.lane[1].row [39:8] }, Y=$flatten\inputs_q.$procmux$180_Y [32:0]
+      New connections: $flatten\inputs_q.$procmux$180_Y [39:33] = { $flatten\inputs_q.$procmux$180_Y [32] $flatten\inputs_q.$procmux$180_Y [32] $flatten\inputs_q.$procmux$180_Y [32] $flatten\inputs_q.$procmux$180_Y [32] $flatten\inputs_q.$procmux$180_Y [32] $flatten\inputs_q.$procmux$180_Y [32] $flatten\inputs_q.$procmux$180_Y [32] }
+  Optimizing cells in module \tinytensor.
+Performed a total of 6 changes.
+
+12.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+Removed a total of 0 cells.
+
+12.19.6. Executing OPT_SHARE pass.
+
+12.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+
+12.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+12.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinytensor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+12.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinytensor.
+Performed a total of 0 changes.
+
+12.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+Removed a total of 0 cells.
+
+12.19.14. Executing OPT_SHARE pass.
+
+12.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+
+12.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+12.19.18. Finished OPT passes. (There is nothing left to do.)
+
+12.20. Executing TECHMAP pass (map to technology primitives).
+
+12.20.1. Executing Verilog-2005 frontend: /tmp/hdl/usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/tmp/hdl/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+12.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \array_q.row[1].col[2].u_pe.east * \array_q.row[0].col[3].u_pe.south (8x8 bits, signed)
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+  add \inputs_q.lane[0].row [7:0] * \inputs_q.lane[0].col [7:0] (8x8 bits, signed)
+  add \array_q.row[0].col[1].u_pe.east * \inputs_q.lane[2].col [7:0] (8x8 bits, signed)
+  add \inputs_q.lane[1].row [7:0] * \array_q.row[0].col[0].u_pe.south (8x8 bits, signed)
+  add \array_q.row[1].col[1].u_pe.east * \array_q.row[0].col[2].u_pe.south (8x8 bits, signed)
+  add \array_q.row[0].col[2].u_pe.east * \inputs_q.lane[3].col [7:0] (8x8 bits, signed)
+  add \array_q.row[1].col[0].u_pe.east * \array_q.row[0].col[1].u_pe.south (8x8 bits, signed)
+  add \array_q.row[0].col[0].u_pe.east * \inputs_q.lane[1].col [7:0] (8x8 bits, signed)
+  add \inputs_q.lane[3].row [7:0] * \array_q.row[2].col[0].u_pe.south (8x8 bits, signed)
+  add \array_q.row[2].col[0].u_pe.east * \array_q.row[1].col[1].u_pe.south (8x8 bits, signed)
+  add \array_q.row[3].col[0].u_pe.east * \array_q.row[2].col[1].u_pe.south (8x8 bits, signed)
+  add \array_q.row[2].col[2].u_pe.east * \array_q.row[1].col[3].u_pe.south (8x8 bits, signed)
+  add \array_q.row[3].col[1].u_pe.east * \array_q.row[2].col[2].u_pe.south (8x8 bits, signed)
+  add \inputs_q.lane[2].row [7:0] * \array_q.row[1].col[0].u_pe.south (8x8 bits, signed)
+  add \array_q.row[3].col[2].u_pe.east * \array_q.row[2].col[3].u_pe.south (8x8 bits, signed)
+  add \array_q.row[2].col[1].u_pe.east * \array_q.row[1].col[2].u_pe.south (8x8 bits, signed)
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~5056 debug messages>
+
+12.21. Executing OPT pass (performing simple optimizations).
+
+12.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+<suppressed ~4962 debug messages>
+
+12.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+<suppressed ~6135 debug messages>
+Removed a total of 2045 cells.
+
+12.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+Removed 1226 unused cells and 2560 unused wires.
+<suppressed ~1227 debug messages>
+
+12.21.5. Finished fast OPT passes.
+
+12.22. Executing ABC pass (technology mapping using ABC).
+
+12.22.1. Extracting gate netlist of module `\tinytensor' to `<abc-temp-dir>/input.blif'..
+Replacing 145 occurrences of constant undef bits with constant zero bits
+Extracted 10779 gates and 12006 wires to a netlist network with 1225 inputs and 780 outputs.
+
+12.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+12.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      940
+ABC RESULTS:            ANDNOT cells:     3149
+ABC RESULTS:               MUX cells:      193
+ABC RESULTS:              NAND cells:      501
+ABC RESULTS:               NOR cells:      649
+ABC RESULTS:               NOT cells:      242
+ABC RESULTS:                OR cells:     1402
+ABC RESULTS:             ORNOT cells:      521
+ABC RESULTS:              XNOR cells:      539
+ABC RESULTS:               XOR cells:     2751
+ABC RESULTS:        internal signals:    10001
+ABC RESULTS:           input signals:     1225
+ABC RESULTS:          output signals:      780
+Removing temp directory.
+
+12.23. Executing OPT pass (performing simple optimizations).
+
+12.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinytensor.
+
+12.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinytensor'.
+Removed a total of 0 cells.
+
+12.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinytensor..
+Removed 0 unused cells and 4512 unused wires.
+<suppressed ~20 debug messages>
+
+12.23.5. Finished fast OPT passes.
+
+12.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `tinytensor'. Setting top module to tinytensor.
+
+12.24.1. Analyzing design hierarchy..
+Top module:  \tinytensor
+
+12.24.2. Analyzing design hierarchy..
+Top module:  \tinytensor
+Removed 0 unused modules.
+
+12.25. Printing statistics.
+
+=== tinytensor ===
+
+   Number of wires:              10592
+   Number of wire bits:          14776
+   Number of public wires:         190
+   Number of public wire bits:    3372
+   Number of ports:                  8
+   Number of port bits:            773
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              11970
+     $_ANDNOT_                    3149
+     $_AND_                        940
+     $_MUX_                        193
+     $_NAND_                       501
+     $_NOR_                        649
+     $_NOT_                        242
+     $_ORNOT_                      521
+     $_OR_                        1402
+     $_SDFFE_PP0P_                1062
+     $_SDFF_PP0_                     2
+     $_XNOR_                       539
+     $_XOR_                       2751
+     $scopeinfo                     19
+
+12.26. Executing CHECK pass (checking for obvious problems).
+Checking module tinytensor...
+Found and reported 0 problems.
+
+13. Executing CHECK pass (checking for obvious problems).
+Checking module tinytensor...
+Found and reported 0 problems.
+
+14. Printing statistics.
+
+=== tinytensor ===
+
+   Number of wires:              10592
+   Number of wire bits:          14776
+   Number of public wires:         190
+   Number of public wire bits:    3372
+   Number of ports:                  8
+   Number of port bits:            773
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              11970
+     $_ANDNOT_                    3149
+     $_AND_                        940
+     $_MUX_                        193
+     $_NAND_                       501
+     $_NOR_                        649
+     $_NOT_                        242
+     $_ORNOT_                      521
+     $_OR_                        1402
+     $_SDFFE_PP0P_                1062
+     $_SDFF_PP0_                     2
+     $_XNOR_                       539
+     $_XOR_                       2751
+     $scopeinfo                     19
+
+15. Executing Verilog backend.
+
+15.1. Executing BMUXMAP pass.
+
+15.2. Executing DEMUXMAP pass.
+Dumping module `\tinytensor'.
+
+End of script. Logfile hash: 805d05acd6, CPU: user 1.24s system 0.15s, MEM: 62.07 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 31% 1x abc (0 sec), 14% 25x opt_expr (0 sec), ...
