@@ -1,0 +1,29 @@
+name: Import semiconductor portfolio
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify and restore the original project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat part-small-{00..11} > /tmp/portfolio.tar.gz
+          echo '631d0bd64f8dc145e9bb52ac702e345235c1c9fc91b6d1572973df53b0f9a305  /tmp/portfolio.tar.gz' | sha256sum -c -
+          test "$(tar tzf /tmp/portfolio.tar.gz | grep -v '/$' | wc -l)" -eq 644
+          tar xzf /tmp/portfolio.tar.gz
+          git add -f -- .gitignore README.md NanoCore-RV32 SiliconFlow SoCLink TinyTensor VerifyCore
+          test "$(git ls-files -- .gitignore README.md NanoCore-RV32 SiliconFlow SoCLink TinyTensor VerifyCore | wc -l)" -eq 644
+          git rm -- part-small-{00..11}
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Restore all five semiconductor learning projects (644 files)'
+          git push origin HEAD:main
